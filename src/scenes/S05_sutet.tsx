@@ -16,13 +16,6 @@ const SCENE_END = 1461;
 
 const makeTower = (cx: number, height: number, detail: boolean): Polygon[] => {
   const polys: Polygon[] = [];
-
-  // === V4 AMBIENT FILL (density boost) ===
-  polys.push(...buildFillSky(g, { count: 10, seed: 401 }));
-  polys.push(...buildFillCity(g, { count: 14, seed: 402 }));
-  polys.push(...buildFillCrowd(g, { count: 12, seed: 403 }));
-  polys.push(...buildFillGround(g, { count: 14, seed: 404 }));
-
   const sections = detail ? 3 : 1;
   const baseHalf = detail ? 0.65 : 0.4;
   const topHalf  = detail ? 0.18 : 0.3;
@@ -70,6 +63,13 @@ export const S05_Sutet: React.FC = () => {
   });
 
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 401 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 402 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 403 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 404 }));
+
 
   // Ground (rice field color)
   polys.push(...makePlane(v3(0, -0.02, 0), v3(40, 0, 30), "#B8C89A", 0));

@@ -40,13 +40,6 @@ const lerpCam = (a: Camera, b: Camera, t: number): Camera => ({
 // ====== KAMPUNG BUILDER ======
 const buildKampungHouses = (): Polygon[] => {
   const polys: Polygon[] = [];
-
-  // === V4 AMBIENT FILL (density boost) ===
-  polys.push(...buildFillSky(g, { count: 10, seed: 101 }));
-  polys.push(...buildFillCity(g, { count: 14, seed: 102 }));
-  polys.push(...buildFillCrowd(g, { count: 12, seed: 103 }));
-  polys.push(...buildFillGround(g, { count: 14, seed: 104 }));
-
   const houses: { x: number; z: number; w: number; h: number; color: string }[] = [
     { x: -6, z: -10, w: 1.4, h: 1.1, color: "#E8C8A0" },
     { x: -4, z: -10, w: 1.2, h: 1.0, color: "#D9C8A8" },
@@ -140,6 +133,13 @@ export const S01_Hook: React.FC = () => {
 
   // ====== GEOMETRY ======
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 101 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 102 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 103 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 104 }));
+
 
   // Lantai / tanah
   polys.push(...makePlane(v3(0, -0.02, -6), v3(40, 0, 30), "#F2E6CC", 0));
