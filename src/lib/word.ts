@@ -5,13 +5,10 @@ export type Word = { w: string; t0: number; t1: number; k: boolean; ph: number }
 export const FPS = 30;
 export const WORDS = timingJson as Word[];
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9.]/g, "");
+// Buang SEMUA karakter non-alfanumerik (termasuk titik, koma, tanda tanya).
+// Konsisten dengan is_kw() di Python. Angka 500.000 → 500000, "detik." → "detik".
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-/**
- * Lookup kata di timing.json, kembalikan frame range global.
- * Contoh: word("listrik") → { start: 32, end: 43, t0: 1.066, t1: 1.428 }
- * occurrence 0 = kemunculan pertama.
- */
 export const word = (text: string, occurrence = 0) => {
   const target = norm(text);
   let count = 0;

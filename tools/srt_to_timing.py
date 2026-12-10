@@ -47,7 +47,7 @@ def syllables(word):
     return max(1, len(groups))
 
 def is_kw(word):
-    w = re.sub(r"[^a-z0-9.]", "", word.lower())
+    w = re.sub(r"[^a-z0-9]", "", word.lower())
     return w in KEYWORDS
 
 def build(srt, phrases):
