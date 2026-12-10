@@ -1,0 +1,59 @@
+Coba bayangkan, listrik yang kamu pakai untuk nyalain
+lampu kamar sekarang ini, mungkin baru saja melakukan
+perjalanan ribuan kilometer dari PLTA di tengah hutan,
+melewati gunung, sungai, sampai akhirnya nyampe ke rumahmu
+dalam waktu kurang dari satu detik.
+Dan yang paling gila, sepanjang perjalanan itu, dia
+nggak pernah istirahat, nggak pernah nyasar, nggak pernah
+error.
+Gimana caranya?
+Ini rahasianya.
+Oke, first thing first, listrik nggak dikirim kayak
+paket, dia mengalir, kayak air di pipa raksasa.
+Jaringan listrik antar provinsi di Indonesia itu disebut
+grid.
+Bayangkan grid sebagai jalan tol listrik.
+Ada jalan tol utama yang disebut transmisi, tegangannya
+super tinggi, 150 ribu sampai 500 ribu volt.
+Kenapa harus setinggi itu?
+Karena semakin tinggi tegangannya, semakin sedikit listrik yang
+bocor jadi panas di sepanjang perjalanan.
+Nah, menara-menara tinggi yang sering kamu lihat
+di pinggir tol, itu bukan sekadar besi.
+Itu adalah gateway, tempat listrik melompat dari satu
+kota ke kota lain.
+Melintasi sungai, lembah, bahkan laut.
+Tapi nih, listrik 500 ribu volt nggak bisa
+langsung masuk ke rumahmu, kamu bakal meledak.
+Makanya ada yang namanya trafo.
+Trafo adalah penerjemah bahasa listrik.
+Di gardu induk, biasanya di pinggiran kota, trafo
+raksasa menurunkan tegangan dari 500 ribu volt ke
+150 ribu ke 20 ribu volt.
+Setelah itu, listrik masuk ke jaringan distribusi.
+Kabel-kabel yang menggantung di jalanan kampungmu itu.
+Dan trafo terakhir, yang kecil, yang ada tulisan
+PLN di tiang depan rumahmu, menurunkannya jadi 220
+volt.
+Siap dipakai TV, kulkas, dan charger HP kamu.
+Sekarang bayangkan skalanya.
+Pulau Jawa saja punya lebih dari 500 gardu
+induk dan puluhan ribu kilometer kabel transmisi.
+Sumatra, Kalimantan, Sulawesi, semuanya punya jaringan raksasa sendiri.
+Dan di balik semua itu ada ruangan bernama
+Control Center, mirip ruang kendali NASA.
+Di sana, operator memantau detak listrik setiap detik.
+Kalau satu gardu mati, sistem otomatis mengalihkan beban
+ke jalur lain dalam hitungan milidetik.
+Itulah kenapa kamu jarang mati lampu, padahal kabelnya
+sepanjang pulau.
+Jadi setiap kali kamu pencet saklar, ingat, ada
+ribuan orang, ratusan menara, dan perjalanan ribuan kilometer
+yang baru saja terjadi, hanya dalam sepersekian detik.
+Listrik bukan cuma soal tombol.
+Ini soal jaringan raksasa yang bikin sebuah negara
+tetap hidup.
+Kamu tinggal di pulau mana?
+Komentar di bawah.
+Besok aku bahas kenapa listrik di pulau kamu
+bisa lebih mahal dari yang lain.

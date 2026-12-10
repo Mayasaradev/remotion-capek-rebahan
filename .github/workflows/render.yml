@@ -1,32 +1,99 @@
-name: Render Remotion Video
+name: Render Explainer Video
 
 on:
-  workflow_dispatch: # Memungkinkan kamu memicu render secara manual dari GitHub
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 300   # 5 jam — aman untuk 4971 frame CPU-only
 
     steps:
-      - name: 📥 Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: ⚙️ Setup Node.js
+      - name: Setup Node 20
         uses: actions/setup-node@v4
         with:
-          node-version: "20" # Gunakan versi Node yang stabil
-          cache: "npm"
+          node-version: '20'
+          cache: 'npm'
 
-      - name: 📦 Install dependencies
-        run: npm install
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: 🎬 Render Video
-        # Memanggil perintah render spesifik untuk komposisimu
-        run: npx remotion render CapekRebahan out/video.mp4 --codec=h264 --audio-codec=aac
+      - name: Install system deps (Chromium + ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2 \
+            libgl1-mesa-glx
 
-      - name: 📤 Upload Video Artifact
+      - name: Install Python deps
+        run: pip install --quiet numpy scipy
+
+      - name: Generate SFX
+        run: python3 tools/gen_sfx.py
+
+      - name: Generate ambient music
+        run: python3 tools/gen_music.py
+
+      - name: Verify audio assets
+        run: |
+          echo "── SFX ──"
+          ls -lh public/audio/sfx/ || true
+          echo "── Music ──"
+          ls -lh public/audio/music/ || true
+          if [ -f public/audio/voiceover.wav ] || [ -f public/audio/voiceover.mp3 ]; then
+            echo "✓ voiceover ditemukan"
+            ls -lh public/audio/voiceover.* || true
+          else
+            echo "⚠️  WARNING: voiceover.{mp3,wav} belum ada — mix akan skip voice"
+          fi
+
+      - name: npm install
+        run: npm install --no-audit --no-fund
+
+      - name: Render (Remotion → video + SFX baked)
+        run: npx remotion render src/index.ts ElectricityComposition out/video.mp4 --log=info
+
+      - name: Verify render output
+        run: |
+          test -f out/video.mp4 || { echo "❌ out/video.mp4 tidak ada"; exit 1; }
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/video.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of default=noprint_wrappers=1 out/video.mp4
+
+      - name: Mix audio (voice + music + SFX)
+        run: bash tools/mix.sh
+
+      - name: Final verify
+        run: |
+          test -f out/video_final.mp4 || { echo "❌ final tidak ada"; exit 1; }
+          ffprobe -v error -show_entries format=duration,size,bit_rate -of default=noprint_wrappers=1 out/video_final.mp4
+          ffprobe -v error -select_streams a -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 out/video_final.mp4
+
+      - name: Upload final MP4
         uses: actions/upload-artifact@v4
         with:
-          name: video-final-capek-rebahan
+          name: video-final-${{ github.run_id }}
+          path: out/video_final.mp4
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload intermediate (video+SFX, untuk debug)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-intermediate-${{ github.run_id }}
           path: out/video.mp4
-          retention-days: 7 # File akan disimpan di GitHub selama 7 hari
+          retention-days: 7
+          if-no-files-found: ignore

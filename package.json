@@ -1,21 +1,26 @@
 {
-  "name": "capek-rebahan",
-  "version": "1.0.0",
+  "name": "electricity-explainer",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "remotion studio",
-    "build": "remotion render CapekRebahan out/video.mp4",
-    "upgrade": "remotion upgrade"
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts ElectricityComposition",
+    "render": "remotion render src/index.ts ElectricityComposition out/video.mp4",
+    "timing": "python3 tools/srt_to_timing.py",
+    "sfx": "python3 tools/gen_sfx.py",
+    "mix": "bash tools/mix.sh",
+    "qa": "python3 tools/contact_sheet.py"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.230",
-    "@remotion/google-fonts": "4.0.230",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "remotion": "4.0.230"
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
   },
   "devDependencies": {
-    "@types/react": "18.3.3",
-    "typescript": "5.5.4"
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.4"
   }
 }
