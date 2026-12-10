@@ -13,7 +13,7 @@ import { breathe, sway, wobble, flicker } from "../lib/motion";
 const SCENE_START = 792;
 const SCENE_END = 1113;
 
-const buildRootBranch = (
+const makeRootBranch = (
   startX: number, startY: number, startZ: number,
   endX: number, endY: number, endZ: number,
   thickness: number, color: string, layer: number
