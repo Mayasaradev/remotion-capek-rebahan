@@ -42,3 +42,10 @@ export const project = (p: Vec3, cam: Camera): Vec2 & { depth: number } => {
   const sy = (-y / depth) * scale + cam.height / 2;
   return { x: sx, y: sy, depth };
 };
+
+// === Polygon type (geometric primitive, sejajar dengan Vec3/Camera) ===
+export type Polygon = {
+  points: Vec3[];
+  color: string;
+  layer?: number;
+};

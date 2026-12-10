@@ -1,10 +1,4 @@
-import { Vec3, v3 } from "./projector";
-
-export type Polygon = {
-  points: Vec3[];
-  color: string;
-  layer?: number;
-};
+import { Vec3, Polygon, v3 } from "./projector";
 
 export const makeBox = (
   center: Vec3,
