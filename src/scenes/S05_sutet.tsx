@@ -64,12 +64,12 @@ export const S05_Sutet: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Ground (rice field color)
-  polys.push(...makePlane(v3(0, -0.02, 0), v3(40, 0, 30), "#A8B88A", 0));
+  polys.push(...makePlane(v3(0, -0.02, 0), v3(40, 0, 30), "#B8C89A", 0));
 
   // Rice field patches (paddy grid)
   for (let i = 0; i < 6; i++) {
     const x = -12 + i * 4;
-    polys.push(...makePlane(v3(x, -0.01, -8), v3(3.5, 0, 3), "#8A9A6A", 1));
+    polys.push(...makePlane(v3(x, -0.01, -8), v3(3.5, 0, 3), "#9AAE7A", 1));
   }
 
   // Water reflection strip
@@ -82,7 +82,7 @@ export const S05_Sutet: React.FC = () => {
 
   // Distant mountains
   for (let i = 0; i < 4; i++) {
-    polys.push(...makeCone(v3(-10 + i * 6, 0, -14), 3.5, 3 + i * 0.5, 6, "#6A6A5E", 1));
+    polys.push(...makeCone(v3(-10 + i * 6, 0, -14), 3.5, 3 + i * 0.5, 6, "#7A6A55", 1));
   }
 
   // Main tower (center) + side towers
@@ -110,7 +110,7 @@ export const S05_Sutet: React.FC = () => {
     const x = -10 + i * 3.5;
     const z = -4;
     const h = 0.6 + (i % 2) * 0.2;
-    polys.push(...makeBox(v3(x, h / 2, z), v3(1.2, h, 1.2), "#B8B2A2", 3));
+    polys.push(...makeBox(v3(x, h / 2, z), v3(1.2, h, 1.2), "#E8C8A0", 3));
     polys.push(...makeCone(v3(x, h, z), 0.95, 0.4, 4, COLORS.ink, 4));
     polys.push(...makeBox(v3(x, h * 0.55, z + 0.61), v3(0.22, 0.22, 0.02), "rgba(228,87,46,0.75)", 5));
   }
@@ -118,23 +118,23 @@ export const S05_Sutet: React.FC = () => {
   // Trucks on road (ambient motion)
   for (let i = 0; i < 3; i++) {
     const tx = -6 + i * 4 + (g * 0.03 + i * 20) % 12 - 6;
-    polys.push(...makeBox(v3(tx, 0.3, 2), v3(1.0, 0.6, 0.5), i % 2 ? "#A83A2E" : "#2A5A7F", 4));
+    polys.push(...makeBox(v3(tx, 0.3, 2), v3(1.0, 0.6, 0.5), i % 2 ? "#B84A3A" : "#3A6A8F", 4));
   }
 
   // Birds (ambient flying)
   for (let i = 0; i < 4; i++) {
     const bx = -4 + i * 2 + drift(g, 0.8, 0.03, i);
     const by = 4 + Math.sin(g * 0.05 + i) * 0.3;
-    polys.push(...makeBox(v3(bx - 0.08, by, -2), v3(0.16, 0.04, 0.02), "#3A3A44", 2));
-    polys.push(...makeBox(v3(bx + 0.08, by, -2), v3(0.16, 0.04, 0.02), "#3A3A44", 2));
+    polys.push(...makeBox(v3(bx - 0.08, by, -2), v3(0.16, 0.04, 0.02), "#3A3042", 2));
+    polys.push(...makeBox(v3(bx + 0.08, by, -2), v3(0.16, 0.04, 0.02), "#3A3042", 2));
   }
 
   // Trees (sawit/kelapa)
   for (let i = 0; i < 8; i++) {
     const tx = -12 + i * 3.2;
     const tz = 4 + (i % 3) * 0.5;
-    polys.push(...makeCylinder(v3(tx, 0, tz), 0.08, 0.8, 4, "#5A4A3A", 3));
-    polys.push(...makeCone(v3(tx + sway(g + i * 8, 0.04, 0.05), 0.8, tz), 0.45, 1.0, 5, "#4A6A3A", 4));
+    polys.push(...makeCylinder(v3(tx, 0, tz), 0.08, 0.8, 4, "#7A5A3A", 3));
+    polys.push(...makeCone(v3(tx + sway(g + i * 8, 0.04, 0.05), 0.8, tz), 0.45, 1.0, 5, "#6A8A5A", 4));
   }
 
   // Wind turbines (extra detail)

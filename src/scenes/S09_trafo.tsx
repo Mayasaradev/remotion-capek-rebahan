@@ -15,7 +15,7 @@ const SCENE_END = 2619;
 
 // 3 menara menurun: 500kV (tinggi), 150kV (sedang), 20kV (rendah)
 const TOWERS = [
-  { x: -5, height: 4.5, label: "500 kV", color: "#A83A2E" },
+  { x: -5, height: 4.5, label: "500 kV", color: "#B84A3A" },
   { x: 0,  height: 3.0, label: "150 kV", color: COLORS.orange },
   { x: 5,  height: 1.8, label: "20 kV",  color: COLORS.ink },
 ];
@@ -23,7 +23,7 @@ const TOWERS = [
 const buildTower = (x: number, height: number, color: string): Polygon[] => {
   const out: Polygon[] = [];
   // Base
-  out.push(...makeBox(v3(x, 0.15, 0), v3(1.2, 0.3, 1.2), "#8A7A6A", 3));
+  out.push(...makeBox(v3(x, 0.15, 0), v3(1.2, 0.3, 1.2), "#A08A6A", 3));
   // Body (tapered box)
   const bodyH = height - 0.3;
   const topW = 0.7;
@@ -66,10 +66,10 @@ export const S09_Trafo: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Ground
-  polys.push(...makePlane(v3(0, -0.02, 0), v3(28, 0, 14), "#DDD6C8", 0));
+  polys.push(...makePlane(v3(0, -0.02, 0), v3(28, 0, 14), "#EDDEC3", 0));
 
   // Base platform
-  polys.push(...makeBox(v3(0, -0.15, 0), v3(20, 0.3, 4), "#B8B2A2", 1));
+  polys.push(...makeBox(v3(0, -0.15, 0), v3(20, 0.3, 4), "#E8C8A0", 1));
 
   // 3 towers
   TOWERS.forEach((t) => {
@@ -122,7 +122,7 @@ export const S09_Trafo: React.FC = () => {
   for (let i = 0; i < 6; i++) {
     const bx = -10 + i * 3.5;
     const h = 0.6 + (i % 3) * 0.3;
-    polys.push(...makeBox(v3(bx, h / 2, -3), v3(1.0, h, 1.0), "#9A9A8C", 2));
+    polys.push(...makeBox(v3(bx, h / 2, -3), v3(1.0, h, 1.0), "#B0A080", 2));
     polys.push(...makeBox(v3(bx, h * 0.6, -3 + 0.51), v3(0.2, 0.2, 0.02), "rgba(228,87,46,0.6)", 3));
   }
 
@@ -130,8 +130,8 @@ export const S09_Trafo: React.FC = () => {
   for (let i = 0; i < 4; i++) {
     const tx = -8 + i * 5;
     const tz = 2 + (i % 2) * 0.5;
-    polys.push(...makeCylinder(v3(tx, 0, tz), 0.08, 0.6, 4, "#5A4A3A", 3));
-    polys.push(...makeBox(v3(tx + sway(g + i * 10, 0.04, 0.05), 0.7, tz), v3(0.6, 0.4, 0.6), "#4A6A3A", 4));
+    polys.push(...makeCylinder(v3(tx, 0, tz), 0.08, 0.6, 4, "#7A5A3A", 3));
+    polys.push(...makeBox(v3(tx + sway(g + i * 10, 0.04, 0.05), 0.7, tz), v3(0.6, 0.4, 0.6), "#6A8A5A", 4));
   }
 
   return (

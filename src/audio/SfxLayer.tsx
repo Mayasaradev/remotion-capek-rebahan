@@ -24,23 +24,23 @@ const addFrame = (frame: number, file: string, volume: number) => {
   .forEach((f) => addFrame(f, "whoosh.wav", 0.42));
 
 // Kata kunci → SFX
-addWord("rahasianya", "ding.wav", 0.32);
-addWord("mengalir",   "rumble.wav", 0.24);
-addWord("transmisi",  "thunk.wav", 0.45);
-addWord("meledak",    "spark.wav", 0.42);
+addWord("rahasianya", "ding.wav", 0.26);
+addWord("mengalir",   "rumble.wav", 0.20);
+addWord("transmisi",  "thunk.wav", 0.34);
+addWord("meledak",    "spark.wav", 0.22);
 addWord("trafo",      "pop.wav",   0.35);
 addWord("220",        "ding.wav",  0.36);
 addWord("Pulau",      "ding.wav",  0.32);
-addWord("Control",    "spark.wav", 0.32);
+addWord("Control",    "spark.wav", 0.26);
 addWord("milidetik",  "tick.wav",  0.32);
-addWord("saklar",     "thunk.wav", 0.42);
+addWord("saklar",     "thunk.wav", 0.22);
 addWord("tinggal",    "ding.wav",  0.36);
 
 // Tick kecil beruntun untuk counter kartu
-addWord("500", "tick.wav", 0.30, 0);
-addWord("500", "tick.wav", 0.30, 1);
-addWord("150", "tick.wav", 0.30, 0);
-addWord("20",  "tick.wav", 0.30, 0);
+addWord("500", "tick.wav", 0.26, 0);
+addWord("500", "tick.wav", 0.26, 1);
+addWord("150", "tick.wav", 0.26, 0);
+addWord("20",  "tick.wav", 0.26, 0);
 
 export const SFX_CUES = cues;
 

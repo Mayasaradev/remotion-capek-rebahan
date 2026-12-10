@@ -33,11 +33,19 @@ def env_adsr(n, a=0.01, d=0.1, s=0.7, r=0.2):
     return e
 
 def whoosh():
-    dur = 0.40; n = int(dur * SR); t = np.arange(n) / SR
+    # More airy, smoother swell (0.7s) — fade-in 0.15, hold, fade-out 0.35
+    dur = 0.70; n = int(dur * SR); t = np.arange(n) / SR
     noise = np.random.randn(n)
-    env = np.exp(-t * 6) * (1 - np.exp(-t * 60))
-    sos = butter(2, [400, 2200], btype="band", fs=SR, output="sos")
-    return sosfilt(sos, noise) * env
+    # Band-pass 200-1800 Hz (lebih airy, tidak terlalu "pop")
+    sos = butter(2, [200, 1800], btype="band", fs=SR, output="sos")
+    filtered = sosfilt(sos, noise)
+    # Envelope: fade-in 0.15s, hold 0.2s, fade-out 0.35s
+    env = np.ones(n)
+    fade_in = int(0.15 * SR)
+    fade_out = int(0.35 * SR)
+    env[:fade_in] = np.linspace(0, 1, fade_in) ** 1.5
+    env[-fade_out:] = np.linspace(1, 0, fade_out) ** 1.2
+    return filtered * env * 0.8
 
 def thunk():
     dur = 0.30; n = int(dur * SR); t = np.arange(n) / SR

@@ -236,7 +236,7 @@ export const S13_Penutup: React.FC = () => {
     ];
     for (const m of mtnWorld) {
       const w = toWorld(m.x, m.z);
-      polys.push(...makeCone(v3(w.x, 0.05, w.z), 0.25, 0.5, 5, "#7A7A6E", 3));
+      polys.push(...makeCone(v3(w.x, 0.05, w.z), 0.25, 0.5, 5, "#9A8A70", 3));
     }
   }
 

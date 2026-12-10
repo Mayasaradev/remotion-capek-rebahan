@@ -1,9 +1,9 @@
 export const COLORS = {
-  paper:  "#F2EFE8",
+  paper:  "#F7F1E3",
   ink:    "#14202E",
   orange: "#E4572E",
   teal:   "#2A7F7F",
-  muted:  "#8A8A80",
+  muted:  "#9A8F7A",
   white:  "#FFFFFF",
   shadow: "rgba(20, 32, 46, 0.15)",
 } as const;

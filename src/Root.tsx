@@ -18,6 +18,7 @@ import { S12_ControlCenter } from "./scenes/S12_control_center";
 import { S13_Penutup }      from "./scenes/S13_penutup";
 
 import { SfxLayer } from "./audio/SfxLayer";
+import { SceneTransition } from "./ui/SceneTransition";
 import { Caption } from "./ui/Caption";
 import { Header }  from "./ui/Header";
 
@@ -50,6 +51,7 @@ const Main: React.FC = () => (
   >
     <SceneLayer />
     <SfxLayer />
+    <SceneTransition />
     <Header text="Perjalanan Listrik" sub="Episode 01" />
     <Caption />
   </AbsoluteFill>

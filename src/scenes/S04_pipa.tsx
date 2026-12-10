@@ -62,9 +62,9 @@ export const S04_Pipa: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Ground (grass tone)
-  polys.push(...makePlane(v3(0, -0.15, 0), v3(20, 0, 12), "#B8C0A0", 0));
+  polys.push(...makePlane(v3(0, -0.15, 0), v3(20, 0, 12), "#C8D0A8", 0));
   // Soil cross-section
-  polys.push(...makeBox(v3(0, -0.35, 0), v3(20, 0.4, 12), "#5A4A3A", 1));
+  polys.push(...makeBox(v3(0, -0.35, 0), v3(20, 0.4, 12), "#7A5A3A", 1));
 
   // Tree trunk (center back)
   polys.push(...makeCylinder(v3(-2, 0, -3), 0.22 * treeBreath, 1.6, 8, "#3A2A1A", 3));
@@ -76,7 +76,7 @@ export const S04_Pipa: React.FC = () => {
         0.7 - i * 0.12,
         0.7,
         6,
-        i % 2 ? "#4A6A3A" : "#5A7A4A",
+        i % 2 ? "#6A8A5A" : "#7AA06A",
         4
       )
     );
@@ -95,7 +95,7 @@ export const S04_Pipa: React.FC = () => {
   for (const h of houses) {
     polys.push(...makeRootBranch(h.x, -0.15, -3, h.x, 0.0, -3, 0.10, "#6A5A4A", 2));
     // House
-    polys.push(...makeBox(v3(h.x, h.h / 2, -3), v3(0.7, h.h, 0.7), "#B8B2A2", 4));
+    polys.push(...makeBox(v3(h.x, h.h / 2, -3), v3(0.7, h.h, 0.7), "#E8C8A0", 4));
     polys.push(...makeCone(v3(h.x, h.h, -3), 0.55, 0.35, 4, COLORS.ink, 5));
     // Window
     polys.push(...makeBox(v3(h.x, h.h * 0.55, -3 + 0.36), v3(0.18, 0.18, 0.02), "rgba(228,87,46,0.85)", 6));
@@ -114,7 +114,7 @@ export const S04_Pipa: React.FC = () => {
         -0.15 + Math.sin(i * 2) * 0.05,
         -3 + Math.sin(angle) * len,
         0.06,
-        "#8A7A6A",
+        "#A08A6A",
         2
       )
     );
@@ -141,7 +141,7 @@ export const S04_Pipa: React.FC = () => {
   // Grass tufts (static ambient)
   for (let i = 0; i < 10; i++) {
     const gx = -6 + i * 1.2;
-    polys.push(...makeCone(v3(gx, -0.1, -2), 0.08, 0.15 + Math.sin(i * 3) * 0.05, 3, "#6A7A4A", 1));
+    polys.push(...makeCone(v3(gx, -0.1, -2), 0.08, 0.15 + Math.sin(i * 3) * 0.05, 3, "#7A8E5A", 1));
   }
 
   // Emphasize "mengalir" — glow burst along root

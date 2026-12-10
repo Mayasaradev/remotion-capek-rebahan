@@ -36,11 +36,11 @@ export const S06_Loss: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Ground
-  polys.push(...makePlane(v3(0, -0.5, 0), v3(28, 0, 12), "#DDD6C8", 0));
+  polys.push(...makePlane(v3(0, -0.5, 0), v3(28, 0, 12), "#EDDEC3", 0));
 
   // Platforms under each cable
-  polys.push(...makeBox(v3(-4, 0.1, 0), v3(2.5, 0.2, 2), "#B8B2A2", 1));
-  polys.push(...makeBox(v3(4, 0.1, 0), v3(2.5, 0.2, 2), "#B8B2A2", 1));
+  polys.push(...makeBox(v3(-4, 0.1, 0), v3(2.5, 0.2, 2), "#E8C8A0", 1));
+  polys.push(...makeBox(v3(4, 0.1, 0), v3(2.5, 0.2, 2), "#E8C8A0", 1));
 
   // Left: THIN cable (with fire/loss particles)
   polys.push(...makeBox(v3(-4, 0.6, 0), v3(CABLE_LEN, 0.15, 0.15), "#8B2A1E", 3));
@@ -70,7 +70,7 @@ export const S06_Loss: React.FC = () => {
   }
 
   // Left heat gauge (visual)
-  polys.push(...makeBox(v3(-4, 1.5, 0.5), v3(0.4, 0.4, 0.1), "#2A2A33", 4));
+  polys.push(...makeBox(v3(-4, 1.5, 0.5), v3(0.4, 0.4, 0.1), "#2A2230", 4));
   polys.push(...makeSphere(v3(-4, 1.5, 0.55), 0.12 * breathe(g, 0.15, 0.1), 3, 6, COLORS.orange, 5));
 
   // Right: THICK cable (clean, no loss)
@@ -98,14 +98,14 @@ export const S06_Loss: React.FC = () => {
   }
 
   // Boxes/Houses at end of each cable (destination)
-  polys.push(...makeBox(v3(-9.5, 0.8, 0), v3(0.8, 0.5, 0.8), "#B8B2A2", 4));
+  polys.push(...makeBox(v3(-9.5, 0.8, 0), v3(0.8, 0.5, 0.8), "#E8C8A0", 4));
   polys.push(...makeCone(v3(-9.5, 1.05, 0), 0.7, 0.4, 4, COLORS.ink, 5));
-  polys.push(...makeBox(v3(9.5, 0.8, 0), v3(0.8, 0.5, 0.8), "#B8B2A2", 4));
+  polys.push(...makeBox(v3(9.5, 0.8, 0), v3(0.8, 0.5, 0.8), "#E8C8A0", 4));
   polys.push(...makeCone(v3(9.5, 1.05, 0), 0.7, 0.4, 4, COLORS.ink, 5));
 
   // Static background: pylons + sky
   for (let i = 0; i < 3; i++) {
-    polys.push(...makeBox(v3(-10 + i * 10, 0.9, -4), v3(0.08, 1.8, 0.08), "#3A3A44", 2));
+    polys.push(...makeBox(v3(-10 + i * 10, 0.9, -4), v3(0.08, 1.8, 0.08), "#3A3042", 2));
   }
 
   // Emphasis on "bocor"/"panas"

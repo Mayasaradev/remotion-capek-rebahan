@@ -114,7 +114,7 @@ export const S11_Peta: React.FC = () => {
   ];
   for (const m of mountains) {
     const w = toWorld(m.x, m.z);
-    polys.push(...makeCone(v3(w.x, 0.05, w.z), 0.2, m.h, 5, "#7A7A6E", 3));
+    polys.push(...makeCone(v3(w.x, 0.05, w.z), 0.2, m.h, 5, "#9A8A70", 3));
   }
 
   // Grid connections (animated dots along paths)
@@ -190,7 +190,7 @@ export const S11_Peta: React.FC = () => {
   for (let i = 0; i < 2; i++) {
     const shipX = -8 + ((g * 0.05 + i * 20) % 16);
     const shipZ = 4 + i * 2;
-    polys.push(...makeBox(v3(shipX, -0.05, shipZ), v3(0.4, 0.15, 0.6), "#3A3A44", 3));
+    polys.push(...makeBox(v3(shipX, -0.05, shipZ), v3(0.4, 0.15, 0.6), "#3A3042", 3));
     polys.push(...makeCone(v3(shipX + 0.4, 0.05, shipZ), 0.08, 0.2, 3, "#E0A030", 3));
   }
 

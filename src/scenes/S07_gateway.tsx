@@ -55,9 +55,9 @@ export const S07_Gateway: React.FC = () => {
   }
 
   // Ground platforms (left + right cliffs)
-  polys.push(...makeBox(v3(-6, -1.2, 0), v3(4, 3, 6), "#8B8B7E", 2));
+  polys.push(...makeBox(v3(-6, -1.2, 0), v3(4, 3, 6), "#B0A080", 2));
   polys.push(...makeBox(v3(-6, 0.4, 0), v3(4, 0.3, 6), "#6E6E64", 3));
-  polys.push(...makeBox(v3(6, -1.2, 0), v3(4, 3, 6), "#8B8B7E", 2));
+  polys.push(...makeBox(v3(6, -1.2, 0), v3(4, 3, 6), "#B0A080", 2));
   polys.push(...makeBox(v3(6, 0.4, 0), v3(4, 0.3, 6), "#6E6E64", 3));
 
   // Arch (main hero)
@@ -106,7 +106,7 @@ export const S07_Gateway: React.FC = () => {
   // Ships on water
   for (let i = 0; i < 3; i++) {
     const sx = -6 + i * 5 + drift(g, 0.3, 0.02, i);
-    polys.push(...makeBox(v3(sx, -2.3, 1), v3(0.5, 0.25, 0.8), "#3A3A44", 3));
+    polys.push(...makeBox(v3(sx, -2.3, 1), v3(0.5, 0.25, 0.8), "#3A3042", 3));
     polys.push(...makeCone(v3(sx + 0.6, -2.15, 1), 0.1, 0.3, 3, "#E0A030", 3));
   }
 
@@ -114,16 +114,16 @@ export const S07_Gateway: React.FC = () => {
   for (let i = 0; i < 6; i++) {
     const tx = -7.5 + (i % 3) * 0.7 + (i >= 3 ? 14.3 : 0);
     const tz = -1 + (i % 3) * 1.2;
-    polys.push(...makeCylinder(v3(tx, 0.55, tz), 0.06, 0.5, 4, "#5A4A3A", 3));
-    polys.push(...makeCone(v3(tx + sway(g + i * 8, 0.04, 0.05), 1.0, tz), 0.35, 0.8, 5, "#4A6A3A", 4));
+    polys.push(...makeCylinder(v3(tx, 0.55, tz), 0.06, 0.5, 4, "#7A5A3A", 3));
+    polys.push(...makeCone(v3(tx + sway(g + i * 8, 0.04, 0.05), 1.0, tz), 0.35, 0.8, 5, "#6A8A5A", 4));
   }
 
   // Birds
   for (let i = 0; i < 4; i++) {
     const bx = -3 + i * 2 + drift(g, 0.6, 0.03, i);
     const by = 5 + Math.sin(g * 0.06 + i) * 0.4;
-    polys.push(...makeBox(v3(bx - 0.1, by, -1), v3(0.2, 0.03, 0.02), "#3A3A44", 2));
-    polys.push(...makeBox(v3(bx + 0.1, by, -1), v3(0.2, 0.03, 0.02), "#3A3A44", 2));
+    polys.push(...makeBox(v3(bx - 0.1, by, -1), v3(0.2, 0.03, 0.02), "#3A3042", 2));
+    polys.push(...makeBox(v3(bx + 0.1, by, -1), v3(0.2, 0.03, 0.02), "#3A3042", 2));
   }
 
   // Clouds

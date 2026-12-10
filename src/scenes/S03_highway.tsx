@@ -22,7 +22,7 @@ const buildHouseRow = (): Polygon[] => {
     const x = -9 + i * 2;
     const z = ROAD_Z + ROAD_LEN + 2 + (i % 2) * 2;
     const h = 1.2 + (i % 3) * 0.3;
-    out.push(...makeBox(v3(x, h / 2, z), v3(1.4, h, 1.4), i % 2 ? "#B8B2A2" : "#ADA796", 2));
+    out.push(...makeBox(v3(x, h / 2, z), v3(1.4, h, 1.4), i % 2 ? "#E8C8A0" : "#D9C8A8", 2));
     out.push(...makeCone(v3(x, h, z), 1.1, 0.6, 4, COLORS.ink, 3));
     // window
     out.push(...makeBox(v3(x, h * 0.55, z + 0.71), v3(0.3, 0.3, 0.02), "rgba(228,87,46,0.75)", 4));
@@ -35,9 +35,9 @@ const buildTreesRoadside = (g: number): Polygon[] => {
   for (let i = 0; i < 8; i++) {
     const x = -9 + i * 2.4;
     for (const zSide of [ROAD_Z + ROAD_LEN + 6, ROAD_Z - 3]) {
-      out.push(...makeCylinder(v3(x, 0, zSide), 0.06, 0.5, 4, "#5A4A3A", 3));
+      out.push(...makeCylinder(v3(x, 0, zSide), 0.06, 0.5, 4, "#7A5A3A", 3));
       const swayAmt = sway(g + i * 10, 0.05, 0.05, zSide);
-      out.push(...makeCone(v3(x + swayAmt, 0.5, zSide), 0.4, 0.9, 4, "#4A5A3A", 4));
+      out.push(...makeCone(v3(x + swayAmt, 0.5, zSide), 0.4, 0.9, 4, "#6A8A5A", 4));
     }
   }
   return out;
@@ -70,8 +70,8 @@ export const S03_Highway: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Ground + road
-  polys.push(...makePlane(v3(0, -0.02, 0), v3(40, 0, 40), "#DDD6C8", 0));
-  polys.push(...makePlane(v3(0, 0, ROAD_Z + ROAD_LEN / 2), v3(6, 0, ROAD_LEN), "#2A2A33", 1));
+  polys.push(...makePlane(v3(0, -0.02, 0), v3(40, 0, 40), "#EDDEC3", 0));
+  polys.push(...makePlane(v3(0, 0, ROAD_Z + ROAD_LEN / 2), v3(6, 0, ROAD_LEN), "#2A2230", 1));
 
   // Hero center line (pulsing orange flow)
   polys.push(...makeBox(v3(0, 0.02, ROAD_Z + ROAD_LEN / 2), v3(0.15, 0.03, ROAD_LEN), COLORS.orange, 2));
@@ -85,21 +85,21 @@ export const S03_Highway: React.FC = () => {
 
   // Guardrails
   for (const side of [-3.0, 3.0]) {
-    polys.push(...makeBox(v3(side, 0.35, ROAD_Z + ROAD_LEN / 2), v3(0.15, 0.7, ROAD_LEN), "#8B8B7E", 3));
+    polys.push(...makeBox(v3(side, 0.35, ROAD_Z + ROAD_LEN / 2), v3(0.15, 0.7, ROAD_LEN), "#B0A080", 3));
   }
 
   // Lighting poles with glow
   for (let i = 0; i < 5; i++) {
     const z = ROAD_Z + i * 5.5 + 2;
     for (const side of [-3.8, 3.8]) {
-      polys.push(...makeCylinder(v3(side, 0, z), 0.06, 1.6, 5, "#3A3A44", 3));
+      polys.push(...makeCylinder(v3(side, 0, z), 0.06, 1.6, 5, "#3A3042", 3));
       polys.push(...makeSphere(v3(side, 1.65, z), 0.12, 3, 5, COLORS.orange, 5));
       polys.push(...makeSphere(v3(side, 1.65, z), 0.24, 3, 5, "rgba(228,87,46,0.25)", 5));
     }
   }
 
   // Sign boards (with text via card — but keep physical sign)
-  polys.push(...makeBox(v3(-3.5, 1.5, ROAD_Z + 8), v3(0.1, 1.2, 0.1), "#3A3A44", 3));
+  polys.push(...makeBox(v3(-3.5, 1.5, ROAD_Z + 8), v3(0.1, 1.2, 0.1), "#3A3042", 3));
   polys.push(...makeBox(v3(-3.5, 2.2, ROAD_Z + 8), v3(1.4, 0.9, 0.05), COLORS.orange, 4));
 
   // Houses + trees alongside
@@ -112,8 +112,8 @@ export const S03_Highway: React.FC = () => {
     const zCycle = ((g * speed + i * 6) % ROAD_LEN);
     const z = ROAD_Z + zCycle;
     const lane = i % 2 === 0 ? -0.7 : 0.7;
-    polys.push(...makeBox(v3(lane, 0.15, z), v3(0.4, 0.22, 0.7), i % 2 ? "#A83A2E" : "#2A5A7F", 4));
-    polys.push(...makeBox(v3(lane, 0.32, z), v3(0.3, 0.15, 0.35), "#2A2A33", 5));
+    polys.push(...makeBox(v3(lane, 0.15, z), v3(0.4, 0.22, 0.7), i % 2 ? "#B84A3A" : "#3A6A8F", 4));
+    polys.push(...makeBox(v3(lane, 0.32, z), v3(0.3, 0.15, 0.35), "#2A2230", 5));
     // headlight glow
     polys.push(...makeSphere(v3(lane, 0.18, z + 0.35), 0.1, 2, 4, "rgba(255,240,180,0.7)", 5));
   }

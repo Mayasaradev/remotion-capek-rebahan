@@ -36,7 +36,7 @@ const toWorld = (x: number, z: number) => ({
 const buildPalmTree = (x: number, z: number, g: number, seed: number): Polygon[] => {
   const out: Polygon[] = [];
   const swayAmt = sway(g + seed * 20, 0.08, 0.06, seed);
-  out.push(...makeBox(v3(x, 0.15, z), v3(0.05, 0.3, 0.05), "#5A4A3A", 3));
+  out.push(...makeBox(v3(x, 0.15, z), v3(0.05, 0.3, 0.05), "#7A5A3A", 3));
   // 3 fronds swinging
   for (let i = 0; i < 3; i++) {
     const a = (i / 3) * Math.PI * 2 + swayAmt;
@@ -44,7 +44,7 @@ const buildPalmTree = (x: number, z: number, g: number, seed: number): Polygon[]
       ...makeBox(
         v3(x + Math.cos(a) * 0.15, 0.35, z + Math.sin(a) * 0.15),
         v3(0.22, 0.04, 0.04),
-        "#4A5A3A",
+        "#6A8A5A",
         3
       )
     );
@@ -93,7 +93,7 @@ export const S02_SatuDetik: React.FC = () => {
   for (const m of mtnWorld) {
     const w = toWorld(m.x, m.z);
     const h = 0.5 + (Math.sin(w.x * 7 + w.z * 11) + 1) * 0.25;
-    polys.push(...makeCone(v3(w.x, 0.05, w.z), 0.22, h, 6, "#7A7A6E", 3));
+    polys.push(...makeCone(v3(w.x, 0.05, w.z), 0.22, h, 6, "#9A8A70", 3));
   }
 
   // Palm trees scattered

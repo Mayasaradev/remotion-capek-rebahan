@@ -64,12 +64,12 @@ export const S08_Orb: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Ground
-  polys.push(...makePlane(v3(0, -0.02, 0), v3(24, 0, 12), "#DDD6C8", 0));
+  polys.push(...makePlane(v3(0, -0.02, 0), v3(24, 0, 12), "#EDDEC3", 0));
 
   // Detail rumah (right)
   const houseX = 2.5;
   // Body
-  polys.push(...makeBox(v3(houseX, 0.9, 0), v3(2.2, 1.8, 2.0), "#B8B2A2", 2));
+  polys.push(...makeBox(v3(houseX, 0.9, 0), v3(2.2, 1.8, 2.0), "#E8C8A0", 2));
   // Roof
   polys.push(...makeCone(v3(houseX, 1.8, 0), 1.7, 1.0, 4, COLORS.ink, 3));
   // Windows (3)
@@ -77,9 +77,9 @@ export const S08_Orb: React.FC = () => {
   polys.push(...makeBox(v3(houseX, 1.2, 1.01), v3(0.35, 0.35, 0.02), "rgba(228,87,46,0.85)", 4));
   polys.push(...makeBox(v3(houseX + 0.6, 1.2, 1.01), v3(0.35, 0.35, 0.02), "rgba(228,87,46,0.75)", 4));
   // Door
-  polys.push(...makeBox(v3(houseX, 0.55, 1.01), v3(0.4, 1.1, 0.02), "#2A2A33", 4));
+  polys.push(...makeBox(v3(houseX, 0.55, 1.01), v3(0.4, 1.1, 0.02), "#2A2230", 4));
   // Chimney
-  polys.push(...makeBox(v3(houseX + 0.6, 2.2, -0.4), v3(0.3, 0.7, 0.3), "#8A7A6A", 4));
+  polys.push(...makeBox(v3(houseX + 0.6, 2.2, -0.4), v3(0.3, 0.7, 0.3), "#A08A6A", 4));
   // Smoke
   for (let i = 0; i < 3; i++) {
     const sy = 2.7 + i * 0.25;
@@ -90,11 +90,11 @@ export const S08_Orb: React.FC = () => {
   // Front yard fence
   for (let i = 0; i < 8; i++) {
     const fx = houseX - 1.4 + i * 0.4;
-    polys.push(...makeBox(v3(fx, 0.2, 1.3), v3(0.06, 0.4, 0.06), "#8A7A6A", 3));
+    polys.push(...makeBox(v3(fx, 0.2, 1.3), v3(0.06, 0.4, 0.06), "#A08A6A", 3));
   }
   // Tree in yard
-  polys.push(...makeBox(v3(houseX + 1.6, 0.4, 1.2), v3(0.08, 0.8, 0.08), "#5A4A3A", 3));
-  polys.push(...makeCone(v3(houseX + 1.6 + sway(g, 0.04, 0.04), 1.0, 1.2), 0.6, 1.0, 5, "#4A6A3A", 4));
+  polys.push(...makeBox(v3(houseX + 1.6, 0.4, 1.2), v3(0.08, 0.8, 0.08), "#7A5A3A", 3));
+  polys.push(...makeCone(v3(houseX + 1.6 + sway(g, 0.04, 0.04), 1.0, 1.2), 0.6, 1.0, 5, "#6A8A5A", 4));
 
   // Force field (protective ring around house)
   const fieldP = interpolate(g, [SCENE_START + 15, SCENE_START + 50], [0, 1], {

@@ -63,9 +63,9 @@ export const S12_ControlCenter: React.FC = () => {
   const polys: Polygon[] = [];
 
   // Room
-  polys.push(...makePlane(v3(0, -0.02, 0), v3(20, 0, 12), "#DDD6C8", 0));
+  polys.push(...makePlane(v3(0, -0.02, 0), v3(20, 0, 12), "#EDDEC3", 0));
   // Back wall
-  polys.push(...makeBox(v3(0, 2.5, -3), v3(18, 5, 0.1), "#E8E3D6", 1));
+  polys.push(...makeBox(v3(0, 2.5, -3), v3(18, 5, 0.1), "#F2E6CC", 1));
 
   // === MAIN BIG SCREEN (center, largest) ===
   const mainW = 7.2;
@@ -172,21 +172,21 @@ export const S12_ControlCenter: React.FC = () => {
   // === OPERATOR ROW (3 operators, foreground) ===
   for (const ox of [-2.5, 0, 2.5]) {
     // Chair base
-    polys.push(...makeCylinder(v3(ox, 0.05, 0.4), 0.35, 0.15, 8, "#2A2A33", 6));
+    polys.push(...makeCylinder(v3(ox, 0.05, 0.4), 0.35, 0.15, 8, "#2A2230", 6));
     // Chair back
-    polys.push(...makeBox(v3(ox, 0.65, 0.75), v3(0.7, 0.9, 0.15), "#3E3E48", 6));
+    polys.push(...makeBox(v3(ox, 0.65, 0.75), v3(0.7, 0.9, 0.15), "#443A4A", 6));
     // Operator body (silhouette)
-    polys.push(...makeBox(v3(ox, 0.85, 0.4), v3(0.5, 0.9, 0.4), "#2A2A33", 7));
+    polys.push(...makeBox(v3(ox, 0.85, 0.4), v3(0.5, 0.9, 0.4), "#2A2230", 7));
     // Head
-    polys.push(...makeSphere(v3(ox, 1.5, 0.4), 0.2, 4, 6, "#2A2A33", 7));
+    polys.push(...makeSphere(v3(ox, 1.5, 0.4), 0.2, 4, 6, "#2A2230", 7));
     // Headphones
-    polys.push(...makeBox(v3(ox - 0.18, 1.55, 0.4), v3(0.1, 0.15, 0.3), "#1A1A22", 7));
-    polys.push(...makeBox(v3(ox + 0.18, 1.55, 0.4), v3(0.1, 0.15, 0.3), "#1A1A22", 7));
+    polys.push(...makeBox(v3(ox - 0.18, 1.55, 0.4), v3(0.1, 0.15, 0.3), "#1A1420", 7));
+    polys.push(...makeBox(v3(ox + 0.18, 1.55, 0.4), v3(0.1, 0.15, 0.3), "#1A1420", 7));
 
     // Desk in front
-    polys.push(...makeBox(v3(ox, 0.35, -0.3), v3(1.0, 0.1, 0.5), "#8B8B7E", 5));
+    polys.push(...makeBox(v3(ox, 0.35, -0.3), v3(1.0, 0.1, 0.5), "#B0A080", 5));
     // Small monitor on desk
-    polys.push(...makeBox(v3(ox, 0.55, -0.5), v3(0.5, 0.3, 0.05), "#1A1A22", 6));
+    polys.push(...makeBox(v3(ox, 0.55, -0.5), v3(0.5, 0.3, 0.05), "#1A1420", 6));
     polys.push(...makeBox(v3(ox, 0.55, -0.47), v3(0.44, 0.25, 0.01), `rgba(42,127,127,${(0.7 * screenOn).toFixed(3)})`, 6));
   }
 
@@ -233,7 +233,7 @@ export const S12_ControlCenter: React.FC = () => {
           label="Satu gardu mati — node jadi merah"
           body="Sistem langsung mendeteksi. Tidak perlu operator untuk mencari."
           position="mid"
-          accent="#A83A2E"
+          accent="#B84A3A"
         />
       )}
 
