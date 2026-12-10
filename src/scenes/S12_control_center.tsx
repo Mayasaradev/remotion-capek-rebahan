@@ -1,192 +1,252 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate, Easing } from "remotion";
 import { Render3D } from "../engine/Render3D";
+import { AmbientLayer } from "../engine/AmbientLayer";
 import { makeCamera } from "../engine/camera";
-import { makeBox, makePlane, makeSphere } from "../engine/primitives";
+import { makeBox, makePlane, makeSphere, makeCylinder } from "../engine/primitives";
 import { v3, Polygon } from "../engine/projector";
 import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
+import { InfoCard } from "../ui/InfoCard";
+import { breathe, pulse } from "../lib/motion";
 
 const SCENE_START = 3588;
 const SCENE_END = 4194;
 
-// Node positions on the big screen (local coords, mapped to screen plane)
-const SCREEN_NODES: Array<{ x: number; y: number; id: number }> = [
-  { x: -1.2, y: 0.6, id: 0 },
-  { x: -0.4, y: 1.0, id: 1 },
-  { x:  0.4, y: 0.5, id: 2 },
-  { x:  1.2, y: 0.9, id: 3 },
-  { x: -0.9, y: -0.6, id: 4 },
-  { x:  0.0, y: -0.9, id: 5 },
-  { x:  1.0, y: -0.4, id: 6 },
+// Node positions on main screen (relative to screen center)
+const MAIN_NODES = [
+  { x: -1.8, y: 0.8 }, { x: -0.6, y: 1.2 }, { x: 0.6, y: 1.0 }, { x: 1.8, y: 0.7 },
+  { x: -1.5, y: -0.2 }, { x: -0.3, y: -0.5 }, { x: 0.9, y: -0.3 }, { x: 2.0, y: 0.0 },
+  { x: -1.2, y: -1.1 }, { x: 0.0, y: -1.2 }, { x: 1.2, y: -1.0 },
 ];
 
-const SCREEN_CONNECTIONS: Array<[number, number]> = [
-  [0, 1], [1, 2], [2, 3],
-  [0, 4], [4, 5], [5, 6], [6, 3],
-  [1, 5], [2, 6],
+const MAIN_CONNECTIONS: Array<[number, number]> = [
+  [0, 1], [1, 2], [2, 3], [0, 4], [1, 4], [1, 5], [2, 5], [2, 6],
+  [3, 6], [3, 7], [4, 5], [4, 8], [5, 8], [5, 9], [6, 9], [6, 10],
+  [7, 10], [8, 9], [9, 10], [0, 8], [3, 10],
 ];
 
-const FAIL_NODE = 2;       // node yang mati
-const REROUTE_FROM = 1;    // jalur alternatif
-const REROUTE_TO = 6;
+const FAIL_NODE = 5; // node yang mati
 
 export const S12_ControlCenter: React.FC = () => {
   const g = useCurrentFrame();
   if (g < SCENE_START || g >= SCENE_END) return null;
 
   const wControl = word("Control");
-  const wMati = word("mati");         // "gardu mati"
+  const wOperator = word("operator");
+  const wMati = word("mati");
   const wMengalihkan = word("mengalihkan");
   const wMilidetik = word("milidetik");
 
-  // Screen active
-  const screenOn = interpolate(g, [wControl.start, wControl.start + 20], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
+  const screenOn = interpolate(g, [wControl.start, wControl.start + 25], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic),
   });
 
-  // Node 2 mati (merah)
   const failP = interpolate(g, [wMati.start, wMati.start + 15], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
   });
 
-  // Reroute animation
   const rerouteP = interpolate(g, [wMengalihkan.start, wMilidetik.end], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.cubic),
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
   });
 
+  // Camera very slow push-in
+  const pushP = interpolate(g, [SCENE_START, SCENE_END], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
+  });
   const cam = makeCamera({
-    position: { x: 0, y: 2.0, z: 7 },
-    target:   { x: 0, y: 1.0, z: -1 },
-    fov: 48,
+    position: { x: 0, y: 2.2, z: 7.5 - pushP * 0.8 },
+    target:   { x: 0, y: 1.5, z: -1 },
+    fov: 50,
   });
 
   const polys: Polygon[] = [];
 
-  // === ROOM ===
-  // Floor
+  // Room
   polys.push(...makePlane(v3(0, -0.02, 0), v3(20, 0, 12), "#DDD6C8", 0));
+  // Back wall
+  polys.push(...makeBox(v3(0, 2.5, -3), v3(18, 5, 0.1), "#E8E3D6", 1));
 
-  // Back wall (slightly darker paper)
-  polys.push(...makeBox(v3(0, 2.5, -3), v3(16, 5, 0.1), "#E8E3D6", 1));
+  // === MAIN BIG SCREEN (center, largest) ===
+  const mainW = 7.2;
+  const mainH = 3.6;
+  const mainY = 2.6;
+  const mainZ = -2.85;
 
-  // === BIG SCREEN ===
-  const screenW = 6.2;
-  const screenH = 3.0;
-  const screenY = 2.4;
-  const screenZ = -2.8;
+  // Main frame
+  polys.push(...makeBox(v3(0, mainY, mainZ), v3(mainW + 0.25, mainH + 0.25, 0.15), COLORS.ink, 3));
+  // Main surface
+  polys.push(...makeBox(v3(0, mainY, mainZ + 0.09), v3(mainW, mainH, 0.02), `rgba(20,32,46,${(0.92 * screenOn).toFixed(3)})`, 4));
 
-  // Screen frame
-  polys.push(
-    ...makeBox(v3(0, screenY, screenZ), v3(screenW + 0.2, screenH + 0.2, 0.15), COLORS.ink, 3)
-  );
-  // Screen surface
-  polys.push(
-    ...makeBox(
-      v3(0, screenY, screenZ + 0.09),
-      v3(screenW, screenH, 0.02),
-      `rgba(20,32,46,${(0.9 * screenOn).toFixed(3)})`,
-      4
-    )
-  );
+  // === 2 SIDE SCREENS (smaller) ===
+  const sideW = 2.4;
+  const sideH = 1.6;
+  const sideY = 3.4;
 
-  // === SCREEN CONTENT: node network ===
-  if (screenOn > 0.05) {
-    // Connection lines (as tiny spheres)
-    for (const [a, b] of SCREEN_CONNECTIONS) {
-      const na = SCREEN_NODES[a], nb = SCREEN_NODES[b];
-      const ax = na.x, ay = na.y + screenY, az = screenZ + 0.11;
-      const bx = nb.x, by = nb.y + screenY, bz = screenZ + 0.11;
-      const dx = bx - ax, dy = by - ay;
-      const len = Math.sqrt(dx * dx + dy * dy);
-      const segs = Math.max(3, Math.round(len * 8));
-      for (let i = 0; i <= segs; i++) {
-        const t = i / segs;
-        const px = ax + dx * t;
-        const py = ay + dy * t;
-        // Reroute highlight on alternate path
-        const isReroutePath = (a === REROUTE_FROM && b === REROUTE_TO) || (a === REROUTE_TO && b === REROUTE_FROM);
-        const rerouteAlpha = isReroutePath ? 0.9 * rerouteP : 0.4;
-        const color = `rgba(228,87,46,${(screenOn * rerouteAlpha).toFixed(3)})`;
-        polys.push(
-          ...makeSphere(v3(px, py, az), 0.025, 2, 3, color, 5)
-        );
-        void bz;
-      }
-    }
+  for (const sx of [-6.5, 6.5]) {
+    polys.push(...makeBox(v3(sx, sideY, -2.9), v3(sideW + 0.15, sideH + 0.15, 0.1), COLORS.ink, 3));
+    polys.push(...makeBox(v3(sx, sideY, -2.83), v3(sideW, sideH, 0.02), `rgba(20,32,46,${(0.88 * screenOn).toFixed(3)})`, 4));
 
-    // Node dots
-    SCREEN_NODES.forEach((n) => {
-      const nx = n.x;
-      const ny = n.y + screenY;
-      const nz = screenZ + 0.12;
-      let color: string;
-      if (n.id === FAIL_NODE && failP > 0.3) {
-        // Merah (fail)
-        color = `rgba(228,87,46,${(screenOn * failP).toFixed(3)})`;
-      } else {
-        color = `rgba(42,127,127,${(screenOn * 0.85).toFixed(3)})`; // teal sehat
-      }
+    // Side screen bars (like monitoring graph)
+    for (let i = 0; i < 6; i++) {
+      const barX = sx - sideW / 2 + 0.3 + i * 0.35;
+      const barH = (0.3 + Math.sin(g * 0.08 + i) * 0.15 + 0.15) * screenOn;
       polys.push(
-        ...makeSphere(v3(nx, ny, nz), 0.09, 3, 5, color, 6)
-      );
-      if (n.id === FAIL_NODE && failP > 0.3) {
-        // Red glow pulse
-        polys.push(
-          ...makeSphere(v3(nx, ny, nz), 0.18 + 0.04 * Math.sin(g * 0.3), 3, 5,
-            `rgba(228,87,46,${(screenOn * failP * 0.35).toFixed(3)})`, 6)
-        );
-      }
-    });
-
-    // Reroute pulse travelling from REROUTE_FROM to REROUTE_TO (via 5)
-    if (rerouteP > 0.02 && rerouteP < 0.98) {
-      const from = SCREEN_NODES[REROUTE_FROM];
-      const via = SCREEN_NODES[5];
-      const to = SCREEN_NODES[REROUTE_TO];
-      let px, py;
-      if (rerouteP < 0.5) {
-        const t = rerouteP / 0.5;
-        px = from.x + (via.x - from.x) * t;
-        py = from.y + (via.y - from.y) * t + screenY;
-      } else {
-        const t = (rerouteP - 0.5) / 0.5;
-        px = via.x + (to.x - via.x) * t;
-        py = via.y + (to.y - via.y) * t + screenY;
-      }
-      polys.push(
-        ...makeSphere(v3(px, py, screenZ + 0.14), 0.08, 3, 5, COLORS.orange, 7)
-      );
-      polys.push(
-        ...makeSphere(v3(px, py, screenZ + 0.14), 0.16, 3, 5, "rgba(228,87,46,0.35)", 7)
+        ...makeBox(
+          v3(barX, sideY - sideH / 2 + 0.2 + barH / 2, -2.82),
+          v3(0.22, barH, 0.01),
+          `rgba(42,127,127,${(0.8 * screenOn).toFixed(3)})`,
+          5
+        )
       );
     }
   }
 
-  // === OPERATOR SILHOUETTES (foreground, 2 chairs) ===
-  for (const ox of [-1.8, 1.8]) {
-    // Chair
-    polys.push(
-      ...makeBox(v3(ox, 0.35, 0.5), v3(0.9, 0.7, 0.9), "#3E3E48", 6)
-    );
+  // === MAIN SCREEN CONTENT: map node network ===
+  if (screenOn > 0.05) {
+    // Connection lines
+    MAIN_CONNECTIONS.forEach(([a, b]) => {
+      const na = MAIN_NODES[a], nb = MAIN_NODES[b];
+      const ax = na.x, ay = na.y + mainY, az = mainZ + 0.12;
+      const bx = nb.x, by = nb.y + mainY, bz = mainZ + 0.12;
+      const dx = bx - ax, dy = by - ay;
+      const len = Math.sqrt(dx * dx + dy * dy);
+      const segs = Math.max(3, Math.round(len * 10));
+
+      // Check if this connection is used for reroute
+      const isReroute = (a === 3 && b === 7) || (b === 3 && a === 7);
+
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const px = ax + dx * t;
+        const py = ay + dy * t;
+        let color = `rgba(42,127,127,${(0.55 * screenOn).toFixed(3)})`;
+        if (isReroute && rerouteP > 0.1) {
+          color = `rgba(228,87,46,${(0.85 * rerouteP * screenOn).toFixed(3)})`;
+        }
+        polys.push(...makeSphere(v3(px, py, az), 0.02, 2, 3, color, 5));
+        void bz;
+      }
+    });
+
+    // Nodes
+    MAIN_NODES.forEach((n, i) => {
+      const nx = n.x;
+      const ny = n.y + mainY;
+      const nz = mainZ + 0.13;
+
+      let color: string;
+      if (i === FAIL_NODE && failP > 0.3) {
+        // Merah fail (pulsing)
+        const failPulse = pulse(g, 0.5, 0.15);
+        color = `rgba(228,87,46,${(0.9 * screenOn).toFixed(3)})`;
+        polys.push(
+          ...makeSphere(v3(nx, ny, nz), 0.13 + 0.06 * failPulse, 3, 5,
+            `rgba(228,87,46,${(0.4 * screenOn * failP * failPulse).toFixed(3)})`, 6)
+        );
+      } else {
+        color = `rgba(42,127,127,${(0.85 * screenOn).toFixed(3)})`;
+      }
+
+      polys.push(...makeSphere(v3(nx, ny, nz), 0.1, 3, 6, color, 6));
+
+      // Small pulse ring on every node
+      const nodePulse = pulse(g + i * 15, 0.3, 0.08);
+      polys.push(
+        ...makeSphere(v3(nx, ny, nz), 0.16 + 0.05 * nodePulse, 3, 5,
+          `rgba(42,127,127,${(0.15 * screenOn * (1 - nodePulse)).toFixed(3)})`, 6)
+      );
+    });
+
+    // Reroute traveling pulse (from node 3 via node 7)
+    if (rerouteP > 0.02 && rerouteP < 0.98) {
+      const from = MAIN_NODES[3];
+      const to = MAIN_NODES[7];
+      const px = from.x + (to.x - from.x) * rerouteP;
+      const py = from.y + (to.y - from.y) * rerouteP + mainY;
+      polys.push(...makeSphere(v3(px, py, mainZ + 0.15), 0.1, 3, 5, COLORS.orange, 7));
+      polys.push(...makeSphere(v3(px, py, mainZ + 0.15), 0.22, 3, 5, "rgba(228,87,46,0.35)", 7));
+    }
+  }
+
+  // === OPERATOR ROW (3 operators, foreground) ===
+  for (const ox of [-2.5, 0, 2.5]) {
+    // Chair base
+    polys.push(...makeCylinder(v3(ox, 0.05, 0.4), 0.35, 0.15, 8, "#2A2A33", 6));
+    // Chair back
+    polys.push(...makeBox(v3(ox, 0.65, 0.75), v3(0.7, 0.9, 0.15), "#3E3E48", 6));
     // Operator body (silhouette)
-    polys.push(
-      ...makeBox(v3(ox, 1.15, 0.5), v3(0.6, 1.0, 0.5), "#2A2A33", 6)
-    );
+    polys.push(...makeBox(v3(ox, 0.85, 0.4), v3(0.5, 0.9, 0.4), "#2A2A33", 7));
     // Head
-    polys.push(
-      ...makeSphere(v3(ox, 1.85, 0.5), 0.18, 4, 6, "#2A2A33", 6)
-    );
+    polys.push(...makeSphere(v3(ox, 1.5, 0.4), 0.2, 4, 6, "#2A2A33", 7));
+    // Headphones
+    polys.push(...makeBox(v3(ox - 0.18, 1.55, 0.4), v3(0.1, 0.15, 0.3), "#1A1A22", 7));
+    polys.push(...makeBox(v3(ox + 0.18, 1.55, 0.4), v3(0.1, 0.15, 0.3), "#1A1A22", 7));
+
+    // Desk in front
+    polys.push(...makeBox(v3(ox, 0.35, -0.3), v3(1.0, 0.1, 0.5), "#8B8B7E", 5));
+    // Small monitor on desk
+    polys.push(...makeBox(v3(ox, 0.55, -0.5), v3(0.5, 0.3, 0.05), "#1A1A22", 6));
+    polys.push(...makeBox(v3(ox, 0.55, -0.47), v3(0.44, 0.25, 0.01), `rgba(42,127,127,${(0.7 * screenOn).toFixed(3)})`, 6));
+  }
+
+  // Wall clocks / status boards
+  for (let i = 0; i < 4; i++) {
+    const bx = -5 + i * 3.3;
+    polys.push(...makeBox(v3(bx, 4.3, -2.92), v3(0.9, 0.5, 0.02), `rgba(20,32,46,${(0.6 * screenOn).toFixed(3)})`, 4));
+    polys.push(...makeBox(v3(bx, 4.3, -2.9), v3(0.7, 0.3, 0.01), `rgba(42,127,127,${(0.5 * screenOn).toFixed(3)})`, 5));
+  }
+
+  // Ceiling light panels
+  for (let i = 0; i < 3; i++) {
+    polys.push(...makeBox(v3(-4 + i * 4, 4.8, -1), v3(1.5, 0.05, 0.8), `rgba(255,240,200,${(0.5 * screenOn).toFixed(3)})`, 2));
   }
 
   return (
     <AbsoluteFill>
       <Render3D polys={polys} camera={cam} />
+      <AmbientLayer camera={cam} count={22} spread={14} seed={12} opacity={0.18} />
+
+      <InfoCard
+        from={wControl.start}
+        to={wOperator.start}
+        eyebrow="CONTROL CENTER"
+        label="Ruangan mirip NASA"
+        body="Operator memantau detak listrik setiap detik — dari layar utama, status board, sampai layar kecil di meja."
+        position="top"
+      />
+
+      <InfoCard
+        from={wOperator.start}
+        to={wMati.start}
+        eyebrow="REAL-TIME MONITORING"
+        label="Setiap node = kota atau gardu induk"
+        body="Hijau = normal, merah = gangguan. Perubahan status terdeteksi dalam hitungan detik."
+        position="top"
+      />
+
+      {failP > 0.3 && (
+        <InfoCard
+          from={wMati.start}
+          to={wMengalihkan.start + 5}
+          eyebrow="GANGGUAN TERDETEKSI"
+          label="Satu gardu mati — node jadi merah"
+          body="Sistem langsung mendeteksi. Tidak perlu operator untuk mencari."
+          position="mid"
+          accent="#A83A2E"
+        />
+      )}
+
+      <InfoCard
+        from={wMengalihkan.start}
+        to={SCENE_END - 5}
+        eyebrow="AUTO REROUTE"
+        value="< 1"
+        unit="DETIK"
+        label="Beban dialihkan otomatis ke jalur lain"
+        body="Itulah kenapa kamu jarang mati lampu, padahal kabelnya sepanjang pulau."
+        position="mid"
+      />
     </AbsoluteFill>
   );
 };
