@@ -9,6 +9,7 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { breathe, sway, drift } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 1665;
 const SCENE_END = 2025;
@@ -46,6 +47,13 @@ export const S07_Gateway: React.FC = () => {
   });
 
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 601 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 602 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 603 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 604 }));
+
 
   // Water below (teal with ripples)
   polys.push(...makePlane(v3(0, -2.5, 0), v3(30, 0, 12), COLORS.teal, 0));

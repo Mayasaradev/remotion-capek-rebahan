@@ -188,6 +188,15 @@ export const S02_SatuDetik: React.FC = () => {
         source="Fisika jaringan transmisi (gelombang elektromagnetik ≈ kecepatan cahaya)"
         position="top"
       />
+
+      <InfoCard
+        from={SCENE_START + 30}
+        to={word("kurang").start - 5}
+        eyebrow="PERJALANAN · RIBUAN KM"
+        label="Dari PLTA di hutan → rumahmu"
+        body="Melewati gunung, sungai, dan garis pantai — sebelum sampai dalam waktu kurang dari satu detik."
+        position="mid"
+      />
     </AbsoluteFill>
   );
 };

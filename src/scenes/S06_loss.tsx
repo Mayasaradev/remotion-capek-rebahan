@@ -9,6 +9,7 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { breathe, jitter } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 1461;
 const SCENE_END = 1665;
@@ -34,6 +35,13 @@ export const S06_Loss: React.FC = () => {
   });
 
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 501 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 502 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 503 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 504 }));
+
 
   // Ground
   polys.push(...makePlane(v3(0, -0.5, 0), v3(28, 0, 12), "#EDDEC3", 0));
@@ -124,11 +132,20 @@ export const S06_Loss: React.FC = () => {
       <AmbientLayer camera={cam} count={20} spread={14} seed={6} opacity={0.22} />
       <InfoCard
         from={wSemakin.start}
-        to={SCENE_END - 5}
+        to={word("bocor").start - 5}
         eyebrow="KENAPA TEGANGAN TINGGI?"
         label="Kabel tipis → energi bocor jadi panas"
         body="Kabel tebal → energi utuh sampai tujuan. Transmisi pakai tegangan tinggi agar arus kecil, sehingga energi tidak terbuang jadi panas di sepanjang perjalanan."
         position="top"
+      />
+
+      <InfoCard
+        from={word("bocor").start}
+        to={SCENE_END - 5}
+        eyebrow="ENERGI BOCOR JADI PANAS"
+        label="Kabel tipis → energi hilang di sepanjang jalan"
+        body="Karena itu transmisi pakai tegangan tinggi: arus kecil, energi tidak terbuang jadi panas."
+        position="mid"
       />
     </AbsoluteFill>
   );

@@ -9,6 +9,7 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { breathe, sway, wobble, flicker, drift } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 0;
 const SCENE_END = 240;
@@ -39,6 +40,13 @@ const lerpCam = (a: Camera, b: Camera, t: number): Camera => ({
 // ====== KAMPUNG BUILDER ======
 const buildKampungHouses = (): Polygon[] => {
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 101 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 102 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 103 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 104 }));
+
   const houses: { x: number; z: number; w: number; h: number; color: string }[] = [
     { x: -6, z: -10, w: 1.4, h: 1.1, color: "#E8C8A0" },
     { x: -4, z: -10, w: 1.2, h: 1.0, color: "#D9C8A8" },

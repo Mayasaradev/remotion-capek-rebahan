@@ -9,6 +9,7 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { breathe, sway, jitter } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 2277;
 const SCENE_END = 2619;
@@ -64,6 +65,13 @@ export const S09_Trafo: React.FC = () => {
   });
 
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 801 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 802 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 803 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 804 }));
+
 
   // Ground
   polys.push(...makePlane(v3(0, -0.02, 0), v3(28, 0, 14), "#EDDEC3", 0));

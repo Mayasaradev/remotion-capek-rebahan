@@ -9,6 +9,7 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { breathe, sway, wobble, flicker } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 792;
 const SCENE_END = 1113;
@@ -60,6 +61,13 @@ export const S04_Pipa: React.FC = () => {
   });
 
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 301 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 302 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 303 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 304 }));
+
 
   // Ground (grass tone)
   polys.push(...makePlane(v3(0, -0.15, 0), v3(20, 0, 12), "#C8D0A8", 0));
@@ -170,6 +178,15 @@ export const S04_Pipa: React.FC = () => {
         label="Listrik mengalir seperti air di akar pohon"
         body="Bukan 'dikirim' seperti paket — melainkan 'mengalir' lewat jaringan yang saling terhubung. Dari sumber, ke setiap rumah."
         position="top"
+      />
+
+      <InfoCard
+        from={SCENE_START + 40}
+        to={word("mengalir").start - 5}
+        eyebrow="JARINGAN AKAR"
+        label="Setiap rumah terhubung ke akar utama"
+        body="Energi mengalir dari sumber besar, lalu bercabang ke setiap rumah — bukan dikirim, tapi mengalir."
+        position="mid"
       />
     </AbsoluteFill>
   );

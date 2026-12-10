@@ -9,12 +9,20 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { sway, drift, breathe } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 1113;
 const SCENE_END = 1461;
 
 const makeTower = (cx: number, height: number, detail: boolean): Polygon[] => {
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 401 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 402 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 403 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 404 }));
+
   const sections = detail ? 3 : 1;
   const baseHalf = detail ? 0.65 : 0.4;
   const topHalf  = detail ? 0.18 : 0.3;
@@ -159,6 +167,15 @@ export const S05_Sutet: React.FC = () => {
         body="Semakin tinggi tegangan, semakin sedikit energi yang 'bocor' jadi panas di sepanjang perjalanan."
         source="PLN RUPTL — tegangan 150kV, 275kV, 500kV"
         position="top"
+      />
+
+      <InfoCard
+        from={SCENE_START + 30}
+        to={word("transmisi").start - 5}
+        eyebrow="JALUR UTAMA"
+        label="Menara SUTET = jalur transmisi antar provinsi"
+        body="Kabel yang menggantung tinggi ini membawa listrik tegangan ekstra-tinggi antar kota."
+        position="mid"
       />
     </AbsoluteFill>
   );

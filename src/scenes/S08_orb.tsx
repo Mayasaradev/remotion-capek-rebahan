@@ -9,6 +9,7 @@ import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
 import { InfoCard } from "../ui/InfoCard";
 import { breathe, sway } from "../lib/motion";
+import { buildFillSky, buildFillCity, buildFillCrowd, buildFillGround } from "../lib/ambient-fill";
 
 const SCENE_START = 2049;
 const SCENE_END = 2262;
@@ -62,6 +63,13 @@ export const S08_Orb: React.FC = () => {
   });
 
   const polys: Polygon[] = [];
+
+  // === V4 AMBIENT FILL (density boost) ===
+  polys.push(...buildFillSky(g, { count: 10, seed: 701 }));
+  polys.push(...buildFillCity(g, { count: 14, seed: 702 }));
+  polys.push(...buildFillCrowd(g, { count: 12, seed: 703 }));
+  polys.push(...buildFillGround(g, { count: 14, seed: 704 }));
+
 
   // Ground
   polys.push(...makePlane(v3(0, -0.02, 0), v3(24, 0, 12), "#EDDEC3", 0));
