@@ -28,15 +28,23 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install system deps (Chromium + ffmpeg)
+      - name: Install system deps (ffmpeg + audio + fonts)
         run: |
           sudo apt-get update
+          # Remotion 4 pakai chrome-headless-shell yang sudah bundled
+          # semua shared library Chromium. Cukup ffmpeg untuk mux audio,
+          # libasound2t64 untuk audio ops, fonts untuk emoji fallback.
           sudo apt-get install -y --no-install-recommends \
             ffmpeg \
-            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
-            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
-            libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2 \
-            libgl1-mesa-glx
+            libasound2t64 \
+            fonts-noto-color-emoji \
+            fonts-noto-cjk \
+          || sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libasound2t64 \
+          || sudo apt-get install -y --no-install-recommends ffmpeg
+          echo "── verify ──"
+          ffmpeg -version | head -1
 
       - name: Install Python deps
         run: pip install --quiet numpy scipy
