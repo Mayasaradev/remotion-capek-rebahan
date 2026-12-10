@@ -71,6 +71,12 @@ jobs:
       - name: npm install
         run: npm install --no-audit --no-fund
 
+      - name: TypeScript check (fail fast — catch typo / undefined refs)
+        run: npx tsc --noEmit
+
+      - name: Bundle check (fail fast — catch missing modules / bad imports)
+        run: npx remotion bundle src/index.ts --out-dir=/tmp/_bundle_check --log=error
+
       - name: Render (Remotion → video + SFX baked)
         run: npx remotion render src/index.ts ElectricityComposition out/video.mp4 --log=info
 
