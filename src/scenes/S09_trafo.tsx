@@ -1,38 +1,47 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate, Easing } from "remotion";
 import { Render3D } from "../engine/Render3D";
+import { AmbientLayer } from "../engine/AmbientLayer";
 import { makeCamera } from "../engine/camera";
-import { makeBox, makePlane, makeSphere } from "../engine/primitives";
+import { makeBox, makePlane, makeSphere, makeCylinder } from "../engine/primitives";
 import { v3, Polygon } from "../engine/projector";
 import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
-import { NumberCard } from "../ui/NumberCard";
+import { InfoCard } from "../ui/InfoCard";
+import { breathe, sway, jitter } from "../lib/motion";
 
 const SCENE_START = 2277;
 const SCENE_END = 2619;
 
-const STEPS = [
-  { x: -4, y: 2.4, label: "500 kV", color: COLORS.orange },
-  { x:  0, y: 1.4, label: "150 kV", color: COLORS.orange },
-  { x:  4, y: 0.4, label: "20 kV",  color: COLORS.ink },
+// 3 menara menurun: 500kV (tinggi), 150kV (sedang), 20kV (rendah)
+const TOWERS = [
+  { x: -5, height: 4.5, label: "500 kV", color: "#A83A2E" },
+  { x: 0,  height: 3.0, label: "150 kV", color: COLORS.orange },
+  { x: 5,  height: 1.8, label: "20 kV",  color: COLORS.ink },
 ];
 
-const makeTrafo = (cx: number, baseY: number, scale: number, color: string): Polygon[] => {
-  const polys: Polygon[] = [];
-  const w = 0.9 * scale;
-  const h = 1.1 * scale;
-  const d = 0.7 * scale;
-  // Body
-  polys.push(...makeBox(v3(cx, baseY + h / 2, 0), v3(w, h, d), color, 4));
-  // Top cap
-  polys.push(...makeBox(v3(cx, baseY + h + 0.05 * scale, 0), v3(w * 1.1, 0.1 * scale, d * 1.1), COLORS.ink, 5));
-  // Side insulators
-  for (const side of [-1, 1]) {
-    polys.push(
-      ...makeBox(v3(cx + side * w * 0.55, baseY + h * 0.65, 0), v3(0.1 * scale, h * 0.5, 0.1 * scale), COLORS.ink, 5)
-    );
+const buildTower = (x: number, height: number, color: string): Polygon[] => {
+  const out: Polygon[] = [];
+  // Base
+  out.push(...makeBox(v3(x, 0.15, 0), v3(1.2, 0.3, 1.2), "#8A7A6A", 3));
+  // Body (tapered box)
+  const bodyH = height - 0.3;
+  const topW = 0.7;
+  // Simple approximation: 3 stacked boxes tapering
+  for (let i = 0; i < 3; i++) {
+    const segH = bodyH / 3;
+    const w = 1.0 - (i * (1.0 - topW)) / 3;
+    out.push(...makeBox(v3(x, 0.3 + segH * (i + 0.5), 0), v3(w, segH * 0.95, w), color, 4));
   }
-  return polys;
+  // Top cap
+  out.push(...makeBox(v3(x, height, 0), v3(0.6, 0.15, 0.6), COLORS.ink, 5));
+  // Insulators on top
+  for (let i = 0; i < 3; i++) {
+    out.push(...makeCylinder(v3(x - 0.3 + i * 0.3, height + 0.1, 0), 0.06, 0.3, 4, "#DDDDDD", 5));
+  }
+  // Gauge/side detail
+  out.push(...makeBox(v3(x + 0.55, height * 0.4, 0.4), v3(0.15, 0.25, 0.15), COLORS.orange, 5));
+  return out;
 };
 
 export const S09_Trafo: React.FC = () => {
@@ -40,18 +49,17 @@ export const S09_Trafo: React.FC = () => {
   if (g < SCENE_START || g >= SCENE_END) return null;
 
   const wTrafo = word("trafo");
+  const wVolt  = word("volt");
+  const w150   = word("150");
+  const w20    = word("20");
 
-  // Camera pan kiri → kanan mengikuti tangga
+  // Camera pan kanan
   const panP = interpolate(g, [SCENE_START, SCENE_END], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.cubic),
+    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic),
   });
-  const camX = -2 + 4 * panP;
-
   const cam = makeCamera({
-    position: { x: camX, y: 3.2, z: 9 },
-    target:   { x: camX * 0.4, y: 1.6, z: 0 },
+    position: { x: -3 + 6 * panP, y: 3.2, z: 10 },
+    target:   { x: -3 + 6 * panP, y: 1.6, z: 0 },
     fov: 48,
   });
 
@@ -60,78 +68,108 @@ export const S09_Trafo: React.FC = () => {
   // Ground
   polys.push(...makePlane(v3(0, -0.02, 0), v3(28, 0, 14), "#DDD6C8", 0));
 
-  // Steps (staircase)
-  for (let i = 0; i < STEPS.length; i++) {
-    const s = STEPS[i];
-    polys.push(
-      ...makeBox(v3(s.x, s.y / 2, 0), v3(2.4, s.y, 3.2), "#B8B2A2", 2)
-    );
-    // Step top highlight
-    polys.push(
-      ...makeBox(v3(s.x, s.y + 0.02, 0), v3(2.5, 0.04, 3.3), "#DDD6C8", 3)
-    );
-  }
+  // Base platform
+  polys.push(...makeBox(v3(0, -0.15, 0), v3(20, 0.3, 4), "#B8B2A2", 1));
 
-  // Trafo di tiap step
-  for (let i = 0; i < STEPS.length; i++) {
-    const s = STEPS[i];
-    polys.push(...makeTrafo(s.x, s.y + 0.05, 0.55, s.color));
-  }
+  // 3 towers
+  TOWERS.forEach((t) => {
+    polys.push(...buildTower(t.x, t.height, t.color));
+  });
 
-  // Pulse bergerak dari step 0 → step 1 → step 2 setelah "trafo"
-  if (g >= wTrafo.start) {
-    const pulseP = interpolate(
-      g,
-      [wTrafo.start, SCENE_END - 30],
-      [0, 2],
-      { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }
-    );
-    const seg = Math.min(1, pulseP % 1);
-    const idx = Math.floor(pulseP);
-    if (idx < STEPS.length - 1) {
-      const a = STEPS[idx];
-      const b = STEPS[idx + 1];
-      const px = a.x + (b.x - a.x) * seg;
-      const py = a.y + (b.y - a.y) * seg + 0.4;
+  // Kabel penghubung antar tower (menurun)
+  for (let i = 0; i < TOWERS.length - 1; i++) {
+    const a = TOWERS[i];
+    const b = TOWERS[i + 1];
+    const segs = 10;
+    for (let s = 0; s <= segs; s++) {
+      const t = s / segs;
+      const x = a.x + (b.x - a.x) * t;
+      const y = a.height + (b.height - a.height) * t;
       polys.push(
-        ...makeSphere(v3(px, py, 0.4), 0.18, 3, 6, COLORS.orange, 7)
-      );
-      polys.push(
-        ...makeSphere(v3(px, py, 0.4), 0.34, 3, 6, "rgba(228,87,46,0.3)", 7)
+        ...makeBox(v3(x, y + 0.2, 0), v3(0.08, 0.04, 0.04),
+          "rgba(228,87,46,0.75)", 5)
       );
     }
+  }
+
+  // Hero pulse travels dari tower 1 → 2 → 3
+  const pulsePhase = interpolate(g, [wTrafo.start, SCENE_END - 30], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
+  });
+  const towerSeg = Math.floor(pulsePhase * 2);
+  const towerT = pulsePhase * 2 - towerSeg;
+  if (towerSeg < 2) {
+    const a = TOWERS[towerSeg];
+    const b = TOWERS[towerSeg + 1];
+    const px = a.x + (b.x - a.x) * towerT;
+    const py = a.height + (b.height - a.height) * towerT + 0.2;
+    polys.push(...makeSphere(v3(px, py, 0.15), 0.2 * breathe(g, 0.2, 0.12), 4, 8, COLORS.orange, 6));
+    polys.push(...makeSphere(v3(px, py, 0.15), 0.4, 3, 6, "rgba(228,87,46,0.32)", 6));
+  }
+
+  // Spark effects around tower tops (electric arcs)
+  for (let i = 0; i < 3; i++) {
+    const t = TOWERS[i];
+    for (let s = 0; s < 4; s++) {
+      const angle = (s / 4) * Math.PI * 2 + g * 0.08;
+      const spx = t.x + Math.cos(angle) * 0.5 + jitter(g + i * 10 + s, 0.05, s);
+      const spy = t.height + 0.3 + Math.sin(angle * 0.5) * 0.15 + jitter(g + s, 0.03, i);
+      polys.push(...makeBox(v3(spx, spy, 0), v3(0.06, 0.03, 0.03), "rgba(255,220,120,0.85)", 7));
+    }
+  }
+
+  // Ambient buildings behind (small)
+  for (let i = 0; i < 6; i++) {
+    const bx = -10 + i * 3.5;
+    const h = 0.6 + (i % 3) * 0.3;
+    polys.push(...makeBox(v3(bx, h / 2, -3), v3(1.0, h, 1.0), "#9A9A8C", 2));
+    polys.push(...makeBox(v3(bx, h * 0.6, -3 + 0.51), v3(0.2, 0.2, 0.02), "rgba(228,87,46,0.6)", 3));
+  }
+
+  // Trees around
+  for (let i = 0; i < 4; i++) {
+    const tx = -8 + i * 5;
+    const tz = 2 + (i % 2) * 0.5;
+    polys.push(...makeCylinder(v3(tx, 0, tz), 0.08, 0.6, 4, "#5A4A3A", 3));
+    polys.push(...makeBox(v3(tx + sway(g + i * 10, 0.04, 0.05), 0.7, tz), v3(0.6, 0.4, 0.6), "#4A6A3A", 4));
   }
 
   return (
     <AbsoluteFill>
       <Render3D polys={polys} camera={cam} />
-      {/* Label kV di tiap step */}
-      {STEPS.map((s, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: `calc(50% + ${(s.x - camX * 0.4) * 26}px - 60px)`,
-            top: `calc(50% - ${s.y * 90 + 110}px)`,
-            width: 120,
-            textAlign: "center",
-            color: s.color,
-            fontSize: 34,
-            fontWeight: 700,
-            letterSpacing: "-0.01em",
-            pointerEvents: "none",
-          }}
-        >
-          {s.label}
-        </div>
-      ))}
-      <NumberCard
+      <AmbientLayer camera={cam} count={24} spread={14} seed={9} opacity={0.22} />
+
+      {/* Card per step-down, muncul sesuai timing kata */}
+      <InfoCard
         from={wTrafo.start}
-        to={SCENE_END - 20}
-        value="500 → 150 → 20"
+        to={w150.start - 5}
+        eyebrow="STEP 1 — GARDU INDUK"
+        value="500 → 150"
         unit="kV"
-        label="STEP-DOWN TRAFO"
+        label="Trafo raksasa di gardu induk"
         source="Standar trafo GI PLN"
+        position="top"
+      />
+      <InfoCard
+        from={w150.start}
+        to={w20.start - 5}
+        eyebrow="STEP 2 — DISTRIBUSI"
+        value="150 → 20"
+        unit="kV"
+        label="Tegangan turun ke jaringan distribusi"
+        source="Standar distribusi primer PLN"
+        position="top"
+      />
+      <InfoCard
+        from={w20.start}
+        to={SCENE_END - 5}
+        eyebrow="STEP 3 — TRAFO TIANG"
+        value="20 → 220"
+        unit="V"
+        label="Trafo kecil di tiang depan rumahmu"
+        body="Tegangan turun ke 220 volt — siap untuk peralatan rumah tangga."
+        source="Standar fase-netral PLN"
+        position="top"
       />
     </AbsoluteFill>
   );

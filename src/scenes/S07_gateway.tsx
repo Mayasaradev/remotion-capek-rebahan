@@ -1,56 +1,30 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate, Easing } from "remotion";
 import { Render3D } from "../engine/Render3D";
+import { AmbientLayer } from "../engine/AmbientLayer";
 import { makeCamera } from "../engine/camera";
-import { makeBox, makePlane, makeSphere } from "../engine/primitives";
+import { makeBox, makePlane, makeSphere, makeCone, makeCylinder } from "../engine/primitives";
 import { v3, Polygon } from "../engine/projector";
 import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
+import { InfoCard } from "../ui/InfoCard";
+import { breathe, sway, drift } from "../lib/motion";
 
 const SCENE_START = 1665;
 const SCENE_END = 2025;
 
-const makeSimpleTower = (
-  cx: number,
-  baseY: number,
-  height: number,
-  color: string,
-  layer: number
-): Polygon[] => {
-  const polys: Polygon[] = [];
-  const sections = 2;
-  const baseHalf = 0.5;
-  const topHalf  = 0.2;
-  const corners: [number, number][] = [[-1,-1],[1,-1],[1,1],[-1,1]];
-
-  for (let s = 0; s < sections; s++) {
-    const y0 = baseY + (height * s) / sections;
-    const y1 = baseY + (height * (s + 1)) / sections;
-    const half0 = baseHalf + (topHalf - baseHalf) * (s / sections);
-    const half1 = baseHalf + (topHalf - baseHalf) * ((s + 1) / sections);
-    const yMid = (y0 + y1) / 2;
-    const halfMid = (half0 + half1) / 2;
-    for (const [dx, dz] of corners) {
-      polys.push(
-        ...makeBox(
-          v3(cx + dx * halfMid, yMid, dz * halfMid),
-          v3(0.1, y1 - y0, 0.1),
-          color,
-          layer
-        )
-      );
-    }
+const buildArch = (): Polygon[] => {
+  // Arch dibuat dari seri kotak kecil menyusun kurva parabolik
+  const out: Polygon[] = [];
+  const segments = 24;
+  for (let i = 0; i <= segments; i++) {
+    const t = i / segments;
+    // Parabola: x from -5 to 5, y = 4 - (x^2 / 6)
+    const x = -5 + 10 * t;
+    const y = 4.5 - (x * x) / 6;
+    out.push(...makeBox(v3(x, y, 0), v3(0.5, 0.35, 0.5), COLORS.ink, 3));
   }
-  // Cross arm
-  polys.push(
-    ...makeBox(
-      v3(cx, baseY + height * 0.85, 0),
-      v3(1.6, 0.1, 0.1),
-      color,
-      layer
-    )
-  );
-  return polys;
+  return out;
 };
 
 export const S07_Gateway: React.FC = () => {
@@ -59,92 +33,129 @@ export const S07_Gateway: React.FC = () => {
 
   const wGateway   = word("gateway");
   const wMelintasi = word("melintasi");
+  const wLaut     = word("laut");
 
-  // Wire aktif sejak "gateway"
-  const wireActive = g >= wGateway.start;
-  const wireGlow = interpolate(
-    g,
-    [wGateway.start, wGateway.start + 15],
-    [0.35, 1.0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }
-  );
-
-  // Pulse jump saat "melintasi"
-  const pulseP = interpolate(
-    g,
-    [wMelintasi.start, wMelintasi.end + 40],
-    [0, 1],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }
-  );
-  const pulseX = -5 + 10 * pulseP;
-  const pulseVisible = g >= wMelintasi.start - 5;
-
-  // Camera slight pan
+  // Camera slow pan
   const panP = interpolate(g, [SCENE_START, SCENE_END], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
   });
-
   const cam = makeCamera({
-    position: { x: -1 + 2 * panP, y: 3.5, z: 11 },
-    target:   { x: 0, y: 2.5, z: 0 },
-    fov: 50,
+    position: { x: -1.5 + 3 * panP + drift(g, 0.4, 0.02), y: 3.5, z: 10 },
+    target:   { x: -1 + 2 * panP, y: 2.2, z: 0 },
+    fov: 48,
   });
 
   const polys: Polygon[] = [];
 
-  // Void / deep background
-  polys.push(...makePlane(v3(0, -3, 0), v3(30, 0, 20), "#0F1722", 0));
-
-  // River below (teal)
-  polys.push(...makePlane(v3(0, -2.7, 0), v3(30, 0, 2.5), COLORS.teal, 1));
-
-  // Left cliff
-  polys.push(...makeBox(v3(-5, 0.3, 0), v3(4.5, 4.5, 6), "#8B8B7E", 2));
-  polys.push(...makeBox(v3(-5, 2.5, 0), v3(4.5, 0.5, 6), "#6E6E64", 3)); // top highlight
-
-  // Right cliff
-  polys.push(...makeBox(v3( 5, 0.3, 0), v3(4.5, 4.5, 6), "#8B8B7E", 2));
-  polys.push(...makeBox(v3( 5, 2.5, 0), v3(4.5, 0.5, 6), "#6E6E64", 3));
-
-  // Towers on cliffs
-  polys.push(...makeSimpleTower(-5, 2.75, 3.2, COLORS.ink, 4));
-  polys.push(...makeSimpleTower( 5, 2.75, 3.2, COLORS.ink, 4));
-
-  // Wire spanning gap
-  const wireY = 2.75 + 3.2 * 0.85;
-  const wireColor = wireActive
-    ? `rgba(228,87,46,${wireGlow.toFixed(3)})`
-    : "rgba(20,32,46,0.65)";
-  polys.push(
-    ...makeBox(v3(0, wireY, 0), v3(10, 0.06, 0.06), wireColor, 5)
-  );
-
-  // Wire glow halo saat aktif
-  if (wireActive && wireGlow > 0.5) {
-    polys.push(
-      ...makeBox(
-        v3(0, wireY, 0),
-        v3(10, 0.2, 0.2),
-        `rgba(228,87,46,${((wireGlow - 0.5) * 0.5).toFixed(3)})`,
-        6
-      )
-    );
+  // Water below (teal with ripples)
+  polys.push(...makePlane(v3(0, -2.5, 0), v3(30, 0, 12), COLORS.teal, 0));
+  for (let i = 0; i < 8; i++) {
+    const wx = -8 + i * 2.5;
+    polys.push(...makeBox(v3(wx + sway(g + i * 10, 0.4, 0.03), -2.45, 0), v3(0.5, 0.02, 1.8), "rgba(255,255,255,0.35)", 1));
   }
 
-  // Pulse traveling across wire
-  if (pulseVisible) {
-    polys.push(
-      ...makeSphere(v3(pulseX, wireY, 0.1), 0.18, 3, 6, COLORS.orange, 7)
-    );
-    polys.push(
-      ...makeSphere(v3(pulseX, wireY, 0.1), 0.34, 3, 6, "rgba(228,87,46,0.3)", 7)
-    );
+  // Ground platforms (left + right cliffs)
+  polys.push(...makeBox(v3(-6, -1.2, 0), v3(4, 3, 6), "#8B8B7E", 2));
+  polys.push(...makeBox(v3(-6, 0.4, 0), v3(4, 0.3, 6), "#6E6E64", 3));
+  polys.push(...makeBox(v3(6, -1.2, 0), v3(4, 3, 6), "#8B8B7E", 2));
+  polys.push(...makeBox(v3(6, 0.4, 0), v3(4, 0.3, 6), "#6E6E64", 3));
+
+  // Arch (main hero)
+  polys.push(...buildArch());
+
+  // Tower pads at arch ends
+  polys.push(...makeBox(v3(-4.8, 0.7, 0), v3(0.6, 1.4, 0.6), COLORS.ink, 4));
+  polys.push(...makeBox(v3(4.8, 0.7, 0), v3(0.6, 1.4, 0.6), COLORS.ink, 4));
+
+  // Energy line at top of arch (wire)
+  const wireActive = g >= wGateway.start;
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24;
+    const x = -5 + 10 * t;
+    const y = 4.5 - (x * x) / 6 - 0.3;
+    if (i > 0 && i < 24) {
+      polys.push(
+        ...makeBox(
+          v3(x, y, 0.15),
+          v3(0.42, 0.06, 0.06),
+          wireActive ? "rgba(228,87,46,0.85)" : "rgba(20,32,46,0.55)",
+          5
+        )
+      );
+    }
   }
+
+  // Pulse traveling through arch
+  const pulseP = interpolate(g, [wGateway.start, wMelintasi.end + 30], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
+  });
+  const px = -5 + 10 * pulseP;
+  const py = 4.5 - (px * px) / 6 - 0.3;
+  if (pulseP > 0.02 && pulseP < 0.98) {
+    polys.push(...makeSphere(v3(px, py, 0.2), 0.18 * breathe(g, 0.2, 0.1), 4, 8, COLORS.orange, 6));
+    polys.push(...makeSphere(v3(px, py, 0.2), 0.36, 3, 6, "rgba(228,87,46,0.32)", 6));
+    // Trail
+    for (let i = 1; i <= 5; i++) {
+      const tp = Math.max(0, pulseP - i * 0.03);
+      const tx = -5 + 10 * tp;
+      const ty = 4.5 - (tx * tx) / 6 - 0.3;
+      polys.push(...makeSphere(v3(tx, ty, 0.2), 0.05, 2, 4, `rgba(228,87,46,${0.6 - i * 0.1})`, 5));
+    }
+  }
+
+  // Ships on water
+  for (let i = 0; i < 3; i++) {
+    const sx = -6 + i * 5 + drift(g, 0.3, 0.02, i);
+    polys.push(...makeBox(v3(sx, -2.3, 1), v3(0.5, 0.25, 0.8), "#3A3A44", 3));
+    polys.push(...makeCone(v3(sx + 0.6, -2.15, 1), 0.1, 0.3, 3, "#E0A030", 3));
+  }
+
+  // Trees on cliffs
+  for (let i = 0; i < 6; i++) {
+    const tx = -7.5 + (i % 3) * 0.7 + (i >= 3 ? 14.3 : 0);
+    const tz = -1 + (i % 3) * 1.2;
+    polys.push(...makeCylinder(v3(tx, 0.55, tz), 0.06, 0.5, 4, "#5A4A3A", 3));
+    polys.push(...makeCone(v3(tx + sway(g + i * 8, 0.04, 0.05), 1.0, tz), 0.35, 0.8, 5, "#4A6A3A", 4));
+  }
+
+  // Birds
+  for (let i = 0; i < 4; i++) {
+    const bx = -3 + i * 2 + drift(g, 0.6, 0.03, i);
+    const by = 5 + Math.sin(g * 0.06 + i) * 0.4;
+    polys.push(...makeBox(v3(bx - 0.1, by, -1), v3(0.2, 0.03, 0.02), "#3A3A44", 2));
+    polys.push(...makeBox(v3(bx + 0.1, by, -1), v3(0.2, 0.03, 0.02), "#3A3A44", 2));
+  }
+
+  // Clouds
+  for (let i = 0; i < 3; i++) {
+    polys.push(...makeSphere(v3(-6 + i * 4, 5.5, -5), 0.6, 3, 6, "rgba(255,255,255,0.45)", 1));
+    polys.push(...makeSphere(v3(-5.4 + i * 4, 5.8, -5.1), 0.45, 3, 5, "rgba(255,255,255,0.35)", 1));
+  }
+
+  const showLaut = g >= wLaut.start;
 
   return (
     <AbsoluteFill>
       <Render3D polys={polys} camera={cam} />
+      <AmbientLayer camera={cam} count={26} spread={16} seed={7} opacity={0.22} />
+      <InfoCard
+        from={wGateway.start}
+        to={wMelintasi.start + 40}
+        eyebrow="GATEWAY"
+        label="Menara = pintu antar kota"
+        body="Listrik 'melompat' dari satu menara ke menara lain — melewati lembah, sungai, bahkan laut."
+        position="top"
+      />
+      {showLaut && (
+        <InfoCard
+          from={wLaut.start}
+          to={SCENE_END - 5}
+          eyebrow="LINTAS LAUT"
+          label="Kabel bawah laut menghubungkan pulau"
+          body="Sumatra – Jawa – Bali terhubung kabel laut yang menyalurkan listrik antar pulau."
+          position="mid"
+        />
+      )}
     </AbsoluteFill>
   );
 };

@@ -1,161 +1,135 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, interpolate, Easing } from "remotion";
 import { Render3D } from "../engine/Render3D";
+import { AmbientLayer } from "../engine/AmbientLayer";
 import { makeCamera } from "../engine/camera";
-import { makeBox, makePlane, makeSphere } from "../engine/primitives";
+import { makeBox, makePlane, makeSphere, makeCone } from "../engine/primitives";
 import { v3, Polygon } from "../engine/projector";
 import { COLORS } from "../style/tokens";
 import { word } from "../lib/word";
+import { InfoCard } from "../ui/InfoCard";
+import { breathe, jitter } from "../lib/motion";
 
 const SCENE_START = 1461;
 const SCENE_END = 1665;
 
-const PIPE_HALF_LEN = 6;
-
-const makePipe = (
-  cx: number,
-  halfHeight: number,
-  wallColor: string,
-  fluidColor: string,
-  layer: number
-): Polygon[] => {
-  const polys: Polygon[] = [];
-  const wallT = 0.15;
-  const depth = 1.0;
-
-  // Top wall
-  polys.push(
-    ...makeBox(
-      v3(cx, halfHeight + wallT / 2, 0),
-      v3(PIPE_HALF_LEN * 2, wallT, depth),
-      wallColor,
-      layer
-    )
-  );
-  // Bottom wall
-  polys.push(
-    ...makeBox(
-      v3(cx, -halfHeight - wallT / 2, 0),
-      v3(PIPE_HALF_LEN * 2, wallT, depth),
-      wallColor,
-      layer
-    )
-  );
-  // Back wall
-  polys.push(
-    ...makeBox(
-      v3(cx, 0, -depth / 2),
-      v3(PIPE_HALF_LEN * 2, halfHeight * 2 + wallT * 2, 0.05),
-      "#0F1722",
-      layer - 1
-    )
-  );
-  // Fluid interior
-  polys.push(
-    ...makeBox(
-      v3(cx, 0, 0),
-      v3(PIPE_HALF_LEN * 2 - 0.1, halfHeight * 2, depth - 0.1),
-      fluidColor,
-      layer + 1
-    )
-  );
-  return polys;
-};
+const CABLE_LEN = 10;
 
 export const S06_Loss: React.FC = () => {
   const g = useCurrentFrame();
   if (g < SCENE_START || g >= SCENE_END) return null;
 
   const wSemakin = word("semakin");
+  const wBocor = word("bocor");
+  const wPanas = word("panas");
 
-  // Left pipe (narrow) highlight saat "semakin"
-  const emphasis = interpolate(
-    g,
-    [wSemakin.start, wSemakin.start + 10, wSemakin.end + 15],
-    [0, 1, 0.6],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }
-  );
-
+  // Camera pans from thin cable to thick cable
+  const panP = interpolate(g, [SCENE_START, SCENE_END], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic),
+  });
   const cam = makeCamera({
-    position: { x: 0, y: 2.2, z: 10 },
-    target:   { x: 0, y: 0,   z: 0 },
+    position: { x: -3 + 6 * panP, y: 2.2, z: 8 },
+    target:   { x: -3 + 6 * panP, y: 0.3, z: 0 },
     fov: 45,
   });
 
   const polys: Polygon[] = [];
 
-  // Ground/backdrop
-  polys.push(...makePlane(v3(0, -3, 0), v3(30, 0, 12), "#DDD6C8", 0));
+  // Ground
+  polys.push(...makePlane(v3(0, -0.5, 0), v3(28, 0, 12), "#DDD6C8", 0));
 
-  // Left pipe (narrow) — high loss
-  polys.push(...makePipe(-3.5, 0.5, "#8B2A1E", "rgba(228,87,46,0.55)", 3));
+  // Platforms under each cable
+  polys.push(...makeBox(v3(-4, 0.1, 0), v3(2.5, 0.2, 2), "#B8B2A2", 1));
+  polys.push(...makeBox(v3(4, 0.1, 0), v3(2.5, 0.2, 2), "#B8B2A2", 1));
 
-  // Right pipe (wide) — low loss
-  polys.push(...makePipe( 3.5, 1.0, COLORS.ink, "rgba(228,87,46,0.55)", 3));
-
-  // Energy leak particles on left pipe (escaping heat)
-  for (let i = 0; i < 14; i++) {
-    const seed = (i * 37) % 100;
-    const cycle = 75; // frames per particle cycle
+  // Left: THIN cable (with fire/loss particles)
+  polys.push(...makeBox(v3(-4, 0.6, 0), v3(CABLE_LEN, 0.15, 0.15), "#8B2A1E", 3));
+  // Fire particles escaping (jitter)
+  for (let i = 0; i < 15; i++) {
+    const seed = i * 37;
+    const cycle = 60;
     const t = ((g + seed) % cycle) / cycle;
-    const along = (i / 14) * 10 - 5; // x along pipe
-    const startY = i % 2 === 0 ? 0.6 : -0.6;
+    const xAlong = -4 - CABLE_LEN / 2 + (i / 15) * CABLE_LEN;
     const dirY = i % 2 === 0 ? 1 : -1;
-    const px = -3.5 + along + Math.sin(t * Math.PI * 3) * 0.15;
-    const py = startY + dirY * t * 1.5;
-    const alpha = (1 - t) * 0.85;
-    if (t < 0.92) {
-      polys.push(
-        ...makeBox(
-          v3(px, py, 0.2),
-          v3(0.1, 0.1, 0.1),
-          `rgba(228,87,46,${alpha.toFixed(3)})`,
-          6
-        )
-      );
+    const px = xAlong + jitter(g + seed, 0.15, i);
+    const py = 0.6 + dirY * t * 1.2;
+    const alpha = (1 - t) * 0.9;
+    if (t < 0.9) {
+      // Flame triangle
+      const s = 0.08 * (1 - t * 0.5);
+      polys.push(...makeCone(v3(px, py, 0.2), s, s * 2, 4, `rgba(228,87,46,${alpha.toFixed(3)})`, 6));
+      polys.push(...makeCone(v3(px, py + s * 0.5, 0.2), s * 0.5, s, 4, `rgba(255,220,120,${(alpha * 0.8).toFixed(3)})`, 6));
     }
   }
+  // Ember particles
+  for (let i = 0; i < 8; i++) {
+    const t = ((g * 0.02 + i * 0.3) % 1);
+    const px = -4 - CABLE_LEN / 2 + t * CABLE_LEN;
+    const py = 0.6 + Math.sin(t * Math.PI) * 0.6 + (1 - t) * 0.3;
+    polys.push(...makeBox(v3(px, py, 0.3), v3(0.04, 0.04, 0.04), `rgba(255,180,80,${(1 - t).toFixed(3)})`, 7));
+  }
 
-  // Pulses inside both pipes
+  // Left heat gauge (visual)
+  polys.push(...makeBox(v3(-4, 1.5, 0.5), v3(0.4, 0.4, 0.1), "#2A2A33", 4));
+  polys.push(...makeSphere(v3(-4, 1.5, 0.55), 0.12 * breathe(g, 0.15, 0.1), 3, 6, COLORS.orange, 5));
+
+  // Right: THICK cable (clean, no loss)
+  polys.push(...makeBox(v3(4, 0.6, 0), v3(CABLE_LEN, 0.55, 0.55), COLORS.ink, 3));
+  // Right flow orbs (smooth, no escape)
+  for (let i = 0; i < 8; i++) {
+    const px = 4 - CABLE_LEN / 2 + ((g * 0.03 + i * 0.4) % 1) * CABLE_LEN;
+    polys.push(...makeSphere(v3(px, 0.6, 0.28), 0.06, 2, 4, "rgba(228,87,46,0.85)", 5));
+  }
+
+  // Hero pulses
   const pulseP = interpolate(g, [SCENE_START, SCENE_END], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
   });
-  const leftPulseX  = -3.5 - PIPE_HALF_LEN + 0.5 + (PIPE_HALF_LEN * 2 - 1) * pulseP;
-  const rightPulseX =  3.5 - PIPE_HALF_LEN + 0.5 + (PIPE_HALF_LEN * 2 - 1) * pulseP;
+  const heroX = -9 + 18 * pulseP;
+  // Left pulse shrinks (loss)
+  if (heroX < 0) {
+    const size = 0.18 * (1 - (heroX + 9) / 9 * 0.5);
+    polys.push(...makeSphere(v3(heroX, 0.6, 0.3), size, 3, 6, COLORS.orange, 6));
+  }
+  // Right pulse stays full
+  if (heroX > 0) {
+    polys.push(...makeSphere(v3(heroX, 0.6, 0.3), 0.18, 3, 6, COLORS.orange, 6));
+    polys.push(...makeSphere(v3(heroX, 0.6, 0.3), 0.34, 3, 6, "rgba(228,87,46,0.3)", 6));
+  }
 
-  // Left pulse (gets smaller — energy loss)
-  const leftSize = 0.2 * (1 - pulseP * 0.55);
-  polys.push(
-    ...makeSphere(v3(leftPulseX, 0, 0.4), leftSize, 3, 6, COLORS.orange, 5)
-  );
-  polys.push(
-    ...makeSphere(v3(leftPulseX, 0, 0.4), leftSize * 1.8, 3, 6, "rgba(228,87,46,0.25)", 5)
-  );
+  // Boxes/Houses at end of each cable (destination)
+  polys.push(...makeBox(v3(-9.5, 0.8, 0), v3(0.8, 0.5, 0.8), "#B8B2A2", 4));
+  polys.push(...makeCone(v3(-9.5, 1.05, 0), 0.7, 0.4, 4, COLORS.ink, 5));
+  polys.push(...makeBox(v3(9.5, 0.8, 0), v3(0.8, 0.5, 0.8), "#B8B2A2", 4));
+  polys.push(...makeCone(v3(9.5, 1.05, 0), 0.7, 0.4, 4, COLORS.ink, 5));
 
-  // Right pulse (stays same)
-  polys.push(
-    ...makeSphere(v3(rightPulseX, 0, 0.4), 0.22, 3, 6, COLORS.orange, 5)
-  );
-  polys.push(
-    ...makeSphere(v3(rightPulseX, 0, 0.4), 0.4, 3, 6, "rgba(228,87,46,0.28)", 5)
-  );
+  // Static background: pylons + sky
+  for (let i = 0; i < 3; i++) {
+    polys.push(...makeBox(v3(-10 + i * 10, 0.9, -4), v3(0.08, 1.8, 0.08), "#3A3A44", 2));
+  }
 
-  // Extra glow on left pipe at "semakin"
-  if (emphasis > 0.05) {
+  // Emphasis on "bocor"/"panas"
+  const emphasis = interpolate(g, [wSemakin.start, wBocor.start, wPanas.end + 20], [0, 0.8, 0], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
+  });
+  if (emphasis > 0.02) {
     polys.push(
-      ...makeBox(
-        v3(-3.5, 0, 0.55),
-        v3(PIPE_HALF_LEN * 2, 1.4, 0.02),
-        `rgba(228,87,46,${(0.15 * emphasis).toFixed(3)})`,
-        7
-      )
+      ...makeBox(v3(-4, 0.85, 0), v3(CABLE_LEN + 0.4, 0.7, 0.7), `rgba(228,87,46,${(0.12 * emphasis).toFixed(3)})`, 7)
     );
   }
 
   return (
     <AbsoluteFill>
       <Render3D polys={polys} camera={cam} />
+      <AmbientLayer camera={cam} count={20} spread={14} seed={6} opacity={0.22} />
+      <InfoCard
+        from={wSemakin.start}
+        to={SCENE_END - 5}
+        eyebrow="KENAPA TEGANGAN TINGGI?"
+        label="Kabel tipis → energi bocor jadi panas"
+        body="Kabel tebal → energi utuh sampai tujuan. Transmisi pakai tegangan tinggi agar arus kecil, sehingga energi tidak terbuang jadi panas di sepanjang perjalanan."
+        position="top"
+      />
     </AbsoluteFill>
   );
 };
