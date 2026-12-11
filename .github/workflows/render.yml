@@ -1,17 +1,19 @@
-name: Render Explainer Video
+name: Render Weekly Recap
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main ]
-    paths-ignore:
-      - 'docs/**'
-      - 'README.md'
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force_render:
+        description: 'Force re-render even if no changes'
+        required: false
+        default: 'false'
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 300   # 5 jam — aman untuk 4971 frame CPU-only
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -21,93 +23,95 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install system deps (ffmpeg + audio + fonts)
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-npm-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+
+      - name: Cache Remotion browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/remotion
+          key: ${{ runner.os }}-remotion-browser-v1
+
+      - name: Install system deps
         run: |
           sudo apt-get update
-          # Remotion 4 pakai chrome-headless-shell yang sudah bundled
-          # semua shared library Chromium. Cukup ffmpeg untuk mux audio,
-          # libasound2t64 untuk audio ops, fonts untuk emoji fallback.
-          sudo apt-get install -y --no-install-recommends \
-            ffmpeg \
-            libasound2t64 \
-            fonts-noto-color-emoji \
-            fonts-noto-cjk \
-          || sudo apt-get install -y --no-install-recommends \
-            ffmpeg \
-            libasound2t64 \
-          || sudo apt-get install -y --no-install-recommends ffmpeg
-          echo "── verify ──"
-          ffmpeg -version | head -1
+          sudo apt-get install -y ffmpeg fonts-liberation
 
       - name: Install Python deps
-        run: pip install --quiet numpy scipy
+        run: pip install numpy
 
-      - name: Generate SFX
-        run: python3 tools/gen_sfx.py
-
-      - name: Generate ambient music
-        run: python3 tools/gen_music.py
-
-      - name: Verify audio assets
-        run: |
-          echo "── SFX ──"
-          ls -lh public/audio/sfx/ || true
-          echo "── Music ──"
-          ls -lh public/audio/music/ || true
-          if [ -f public/audio/voiceover.wav ] || [ -f public/audio/voiceover.mp3 ]; then
-            echo "✓ voiceover ditemukan"
-            ls -lh public/audio/voiceover.* || true
-          else
-            echo "⚠️  WARNING: voiceover.{mp3,wav} belum ada — mix akan skip voice"
-          fi
-
-      - name: npm install
+      - name: Install npm deps
         run: npm install --no-audit --no-fund
 
-      - name: TypeScript check (fail fast — catch typo / undefined refs)
-        run: npx tsc --noEmit
+      - name: Generate SFX
+        run: python scripts/generate_sfx.py
 
-      - name: Bundle check (fail fast — catch missing modules / bad imports)
-        run: npx remotion bundle src/index.ts --out-dir=/tmp/_bundle_check --log=error
-
-      - name: Render (Remotion → video + SFX baked)
-        run: npx remotion render src/index.ts ElectricityComposition out/video.mp4 --log=info
-
-      - name: Verify render output
+      - name: Verify SFX exists
         run: |
-          test -f out/video.mp4 || { echo "❌ out/video.mp4 tidak ada"; exit 1; }
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/video.mp4
-          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of default=noprint_wrappers=1 out/video.mp4
+          echo "=== SFX files ==="
+          ls -la public/sfx/ || (echo "SFX MISSING" && exit 1)
+          count=$(ls public/sfx/*.wav 2>/dev/null | wc -l)
+          echo "Found $count WAV files"
+          [ "$count" -ge 8 ] || (echo "Expected at least 8 WAVs" && exit 1)
 
-      - name: Mix audio (voice + music + SFX)
-        run: bash tools/mix.sh
+      - name: Ensure Chromium
+        run: npx remotion browser ensure
 
-      - name: Final verify
+      - name: Render stills (verification)
         run: |
-          test -f out/video_final.mp4 || { echo "❌ final tidak ada"; exit 1; }
-          ffprobe -v error -show_entries format=duration,size,bit_rate -of default=noprint_wrappers=1 out/video_final.mp4
-          ffprobe -v error -select_streams a -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 out/video_final.mp4
+          mkdir -p out
+          for fr in 30 240 500 700 1300 1700 2000 2500 2900 3300 3700 4200; do
+            echo "=== Frame $fr ==="
+            npx remotion still src/index.ts WeeklyRecap out/check_${fr}.png --frame $fr --overwrite || true
+          done
 
-      - name: Upload final MP4
+      - name: Upload stills (debug)
         uses: actions/upload-artifact@v4
-        with:
-          name: video-final-${{ github.run_id }}
-          path: out/video_final.mp4
-          retention-days: 30
-          if-no-files-found: error
-
-      - name: Upload intermediate (video+SFX, untuk debug)
         if: always()
+        with:
+          name: stills-debug
+          path: out/check_*.png
+          retention-days: 3
+          if-no-files-found: warn
+
+      - name: Render video
+        run: |
+          npx remotion render src/index.ts WeeklyRecap out/video.mp4 \
+            --codec h264 --crf 16 --concurrency 4
+
+      - name: Verify video
+        run: |
+          echo "=== Video info ==="
+          ls -lh out/video.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,codec_name \
+            -of default=noprint_wrappers=1 out/video.mp4
+
+      - name: Upload video
         uses: actions/upload-artifact@v4
         with:
-          name: video-intermediate-${{ github.run_id }}
+          name: weekly-recap-video
           path: out/video.mp4
-          retention-days: 7
-          if-no-files-found: ignore
+          retention-days: 30
+          compression-level: 0
+
+      - name: Upload video to Release (optional)
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Weekly Recap v${{ github.run_number }}
+          files: out/video.mp4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

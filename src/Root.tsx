@@ -1,69 +1,30 @@
 import React from "react";
-import { Composition, AbsoluteFill } from "remotion";
-import { loadFont } from "@remotion/google-fonts/FiraSans";
-import { VIDEO, COLORS, FONT } from "./style/tokens";
+import { AbsoluteFill, Composition, Sequence } from "remotion";
+import "./fonts";
+import { Scene01Hook } from "./scenes/Scene01Hook";
+import { Scene02Politik } from "./scenes/Scene02Politik";
+import { Scene03Ekonomi } from "./scenes/Scene03Ekonomi";
+import { Scene04Teknologi } from "./scenes/Scene04Teknologi";
+import { Scene05Sport } from "./scenes/Scene05Sport";
+import { Scene06Closing } from "./scenes/Scene06Closing";
+import { AudioLayer } from "./AudioLayer";
 
-import { S01_Hook }         from "./scenes/S01_hook";
-import { S02_SatuDetik }    from "./scenes/S02_satu_detik";
-import { S03_Highway }      from "./scenes/S03_highway";
-import { S04_Pipa }         from "./scenes/S04_pipa";
-import { S05_Sutet }        from "./scenes/S05_sutet";
-import { S06_Loss }         from "./scenes/S06_loss";
-import { S07_Gateway }      from "./scenes/S07_gateway";
-import { S08_Orb }          from "./scenes/S08_orb";
-import { S09_Trafo }        from "./scenes/S09_trafo";
-import { S10_220v }         from "./scenes/S10_220v";
-import { S11_Peta }         from "./scenes/S11_peta";
-import { S12_ControlCenter } from "./scenes/S12_control_center";
-import { S13_Penutup }      from "./scenes/S13_penutup";
+const DUR = [450, 840, 1125, 735, 510, 600];
+const START = DUR.reduce<number[]>((a, d, i) => { a.push(i===0 ? 0 : a[i-1]+DUR[i-1]); return a; }, []);
 
-import { SfxLayer } from "./audio/SfxLayer";
-import { SceneTransition } from "./ui/SceneTransition";
-import { Caption } from "./ui/Caption";
-import { Header }  from "./ui/Header";
-
-loadFont();
-
-const SceneLayer: React.FC = () => (
-  <>
-    <S01_Hook />
-    <S02_SatuDetik />
-    <S03_Highway />
-    <S04_Pipa />
-    <S05_Sutet />
-    <S06_Loss />
-    <S07_Gateway />
-    <S08_Orb />
-    <S09_Trafo />
-    <S10_220v />
-    <S11_Peta />
-    <S12_ControlCenter />
-    <S13_Penutup />
-  </>
-);
-
-const Main: React.FC = () => (
-  <AbsoluteFill
-    style={{
-      background: `radial-gradient(ellipse at 50% 42%, #F7F4EE 0%, ${COLORS.paper} 55%, #E3DDCE 100%)`,
-      fontFamily: FONT.family,
-    }}
-  >
-    <SceneLayer />
-    <SfxLayer />
-    <SceneTransition />
-    <Header text="Perjalanan Listrik" sub="Episode 01" />
-    <Caption />
+export const WeeklyRecap: React.FC = () => (
+  <AbsoluteFill>
+    <Sequence from={START[0]} durationInFrames={DUR[0]}><Scene01Hook /></Sequence>
+    <Sequence from={START[1]} durationInFrames={DUR[1]}><Scene02Politik /></Sequence>
+    <Sequence from={START[2]} durationInFrames={DUR[2]}><Scene03Ekonomi /></Sequence>
+    <Sequence from={START[3]} durationInFrames={DUR[3]}><Scene04Teknologi /></Sequence>
+    <Sequence from={START[4]} durationInFrames={DUR[4]}><Scene05Sport /></Sequence>
+    <Sequence from={START[5]} durationInFrames={DUR[5]}><Scene06Closing /></Sequence>
+    <AudioLayer />
   </AbsoluteFill>
 );
 
-export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="ElectricityComposition"
-    component={Main}
-    durationInFrames={Math.ceil(VIDEO.durationSec * VIDEO.fps)}
-    fps={VIDEO.fps}
-    width={VIDEO.width}
-    height={VIDEO.height}
-  />
+export const Root: React.FC = () => (
+  <Composition id="WeeklyRecap" component={WeeklyRecap}
+    durationInFrames={4260} fps={30} width={1080} height={1920} />
 );
