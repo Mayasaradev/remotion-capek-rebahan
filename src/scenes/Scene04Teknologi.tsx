@@ -2,103 +2,112 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { theme } from "../theme";
 import { SceneFrame } from "../components/SceneFrame";
-import { BrutalBox, BrutalTag, SnapIn, useWobble, ChevronStripe } from "../components/Brutal";
+import { BrutalBox, BrutalTag, SnapIn, useWobble } from "../components/Brutal";
 import { BrainIcon, EyeIcon } from "../components/Icons";
 import { NeuralWeb } from "../components/charts";
 import { Shockwave, Starburst, BurstLines, GridDots } from "../components/extras";
+import { MiniStat, MiniRow, SpeechBubble, DottedArrow, PictogramRow } from "../components/density";
+import { BEATS } from "../timings";
+
+const B = BEATS.teknologi;
 
 export const Scene04Teknologi: React.FC = () => {
   const f = useCurrentFrame();
-  const scanY = interpolate(f, [200, 380], [15, 85], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const scanY = interpolate(f, [B[1] + 20, B[1] + 200], [15, 85], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const w = useWobble(0, 0.6);
 
   return (
-    <SceneFrame sceneNum="04" sceneLabel="TEKNOLOGI" sceneColor={theme.colors.lime}>
+    <SceneFrame scene="teknologi" sceneNum="04" sceneLabel="TEKNOLOGI" sceneColor={theme.colors.lime}>
       <GridDots color={theme.colors.lime} />
       <BurstLines color={theme.colors.ink} count={14} opacity={0.1} />
 
-      {f < 180 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 22 }}>
+      {/* ── BEAT 1 (0-180): BRAIN DECODER ── */}
+      {f < B[1] && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 18 }}>
           <SnapIn delay={0} from="top">
             <BrutalTag bg={theme.colors.ink} size={20}>◆ META LAB</BrutalTag>
           </SnapIn>
           <SnapIn delay={30} from="bottom" rotate={-2}>
-            <BrutalBox bg={theme.colors.lime} padding="26px 34px" shadow={12} rotate={w}>
-              <div style={{ fontFamily: theme.fonts.display, fontSize: 120, letterSpacing: "-0.02em", lineHeight: 0.9, textAlign: "center" }}>
+            <BrutalBox bg={theme.colors.lime} padding="22px 30px" shadow={12} rotate={w}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 105, letterSpacing: "-0.02em", lineHeight: 0.9, textAlign: "center" }}>
                 BRAIN<br />PERCEPTION<br />DECODER
               </div>
             </BrutalBox>
           </SnapIn>
           <SnapIn delay={120} from="bottom">
-            <BrutalBox bg={theme.colors.white} padding="10px 22px" shadow={5}>
-              <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.12em" }}>TANPA IMPLANT · HANYA MRI</div>
-            </BrutalBox>
+            <MiniRow>
+              <MiniStat label="INPUT" value="MRI" sub="SCAN" bg={theme.colors.white} rotate={-2} w={150} />
+              <MiniStat label="IMPLANT" value="NO" sub="NEEDED" bg={theme.colors.pink} rotate={2} w={150} />
+            </MiniRow>
           </SnapIn>
         </AbsoluteFill>
       )}
 
-      {f >= 180 && f < 420 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 20 }}>
-          <Shockwave delay={200} color={theme.colors.lime} size={900} />
-          <SnapIn delay={180} from="top">
+      {/* ── BEAT 2 (180-420): MRI → RECON ── */}
+      {f >= B[1] && f < B[2] && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 12 }}>
+          <Shockwave delay={B[1] + 20} color={theme.colors.lime} size={900} />
+          <SnapIn delay={B[1]} from="top">
             <BrutalTag bg={theme.colors.pink}>● SCAN → RECONSTRUCTION</BrutalTag>
           </SnapIn>
-          <SnapIn delay={200} from="left">
-            <BrainIcon progress={1} scanY={scanY} size={320} />
+          <SnapIn delay={B[1] + 20} from="left">
+            <BrainIcon progress={1} scanY={scanY} size={260} />
           </SnapIn>
-          <SnapIn delay={300} from="right">
-            <NeuralWeb progress={Math.min(1, (f - 300) / 70)} size={280} />
+          <DottedArrow dir="down" length={40} />
+          <SnapIn delay={B[1] + 100} from="right">
+            <NeuralWeb progress={Math.min(1, (f - B[1] - 100) / 70)} size={220} />
           </SnapIn>
-          <SnapIn delay={360} from="scale">
-            <BrutalBox bg={theme.colors.pink} padding="28px 32px" shadow={10}>
-              <div style={{ fontFamily: theme.fonts.display, fontSize: 48, color: theme.colors.white, lineHeight: 1, textAlign: "center" }}>GAMBAR<br />TEREKONSTRUKSI</div>
+          <SnapIn delay={B[1] + 160} from="scale">
+            <BrutalBox bg={theme.colors.pink} padding="14px 26px" shadow={10}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 40, color: theme.colors.white, lineHeight: 1, textAlign: "center" }}>GAMBAR<br />TEREKONSTRUKSI</div>
             </BrutalBox>
           </SnapIn>
         </AbsoluteFill>
       )}
 
-      {f >= 420 && f < 570 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 22 }}>
-          <Starburst delay={440} color={theme.colors.yellow} count={16} />
-          <SnapIn delay={420} from="top">
+      {/* ── BEAT 3 (420-570): ZAMAN KEEMASAN ── */}
+      {f >= B[2] && f < B[3] && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 18 }}>
+          <Starburst delay={B[2] + 20} color={theme.colors.yellow} count={16} />
+          <SnapIn delay={B[2]} from="top">
             <BrutalTag bg={theme.colors.yellow}>★ META</BrutalTag>
           </SnapIn>
-          <SnapIn delay={435} from="bottom" rotate={-1.5}>
-            <BrutalBox bg={theme.colors.lime} padding="24px 36px" shadow={12}>
-              <div style={{ fontFamily: theme.fonts.display, fontSize: 100, textAlign: "center", lineHeight: 1 }}>
+          <SnapIn delay={B[2] + 15} from="bottom" rotate={-1.5}>
+            <BrutalBox bg={theme.colors.lime} padding="20px 30px" shadow={12}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 90, textAlign: "center", lineHeight: 1 }}>
                 ZAMAN<br />KEEMASAN<br />
                 <span style={{ color: theme.colors.blue }}>NEUROSCIENCE</span>
               </div>
             </BrutalBox>
           </SnapIn>
-          <SnapIn delay={510} from="bottom">
-            <BrutalBox bg={theme.colors.white} padding="10px 20px" shadow={4}>
-              <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.15em" }}>— DIGERAKKAN OLEH AI</div>
-            </BrutalBox>
+          <SnapIn delay={B[2] + 80} from="bottom">
+            <MiniRow>
+              <MiniStat label="DIGERAKKAN" value="AI" sub="POWERED" bg={theme.colors.white} rotate={-2} w={170} />
+              <MiniStat label="ERA" value="GOLDEN" sub="NEURO" bg={theme.colors.yellow} rotate={2} w={170} />
+            </MiniRow>
           </SnapIn>
         </AbsoluteFill>
       )}
 
-      {f >= 570 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 22 }}>
-          <SnapIn delay={570} from="top">
+      {/* ── BEAT 4 (570-735): PRIVASI ── */}
+      {f >= B[3] && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 14 }}>
+          <SnapIn delay={B[3]} from="top">
             <BrutalTag bg={theme.colors.pink}>⚠ ETIKA</BrutalTag>
           </SnapIn>
-          <SnapIn delay={590} from="scale">
-            <BrutalBox bg={theme.colors.white} padding="14px" shadow={8}>
-              <EyeIcon progress={Math.min(1, (f - 590) / 25)} size={220} />
+          <SnapIn delay={B[3] + 20} from="scale">
+            <BrutalBox bg={theme.colors.white} padding="12px" shadow={8}>
+              <EyeIcon progress={Math.min(1, (f - B[3] - 20) / 25)} size={180} />
             </BrutalBox>
           </SnapIn>
-          <SnapIn delay={620} from="bottom">
-            <div style={{ fontFamily: theme.fonts.display, fontSize: 120, textAlign: "center", lineHeight: 1, letterSpacing: "-0.02em" }}>
+          <SnapIn delay={B[3] + 50} from="bottom">
+            <div style={{ fontFamily: theme.fonts.display, fontSize: 100, textAlign: "center", lineHeight: 1, letterSpacing: "-0.02em" }}>
               PRIVASI<br />
               <span style={{ background: theme.colors.pink, border: "4px solid #0A0A0A", padding: "0 12px", display: "inline-block", color: theme.colors.white }}>PIKIRAN</span>?
             </div>
           </SnapIn>
-          <SnapIn delay={690} from="bottom">
-            <BrutalBox bg={theme.colors.white} padding="10px 22px" shadow={5}>
-              <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.1em" }}>JIKA OTAK BISA DIBACA,<br />DI MANA BATASNYA?</div>
-            </BrutalBox>
+          <SnapIn delay={B[3] + 110} from="bottom">
+            <SpeechBubble text="BATAS: DI MANA?" bg={theme.colors.yellow} rotate={-2} tailDir="up" />
           </SnapIn>
         </AbsoluteFill>
       )}
