@@ -68,6 +68,9 @@ jobs:
       - name: Ensure Chromium
         run: npx remotion browser ensure
 
+      - name: Type-check (fail fast)
+        run: npx tsc --noEmit
+
       - name: Render stills (verification)
         run: |
           mkdir -p out

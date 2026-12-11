@@ -2,11 +2,11 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { theme } from "../theme";
 import { SceneFrame } from "../components/SceneFrame";
-import { BrutalBox, BrutalTag, SnapIn, useWobble } from "../components/Brutal";
+import { BrutalBox, BrutalTag, SnapIn, useWobble, ChevronStripe } from "../components/Brutal";
 import { WordReveal } from "../components/WordReveal";
 import { Counter } from "../components/Counter";
 import { MapIndonesia } from "../components/charts";
-import { Shockwave, BurstLines, ChevronStripe } from "../components/extras";
+import { Shockwave, BurstLines } from "../components/extras";
 
 const MprSVG: React.FC<{ progress: number }> = ({ progress }) => (
   <svg width={280} height={180} viewBox="0 0 180 120" style={{ opacity: progress }}>

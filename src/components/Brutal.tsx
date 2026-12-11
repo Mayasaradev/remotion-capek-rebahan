@@ -2,7 +2,6 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { theme } from "../theme";
 
-/* Kotak dasar brutalist: border hitam, shadow keras, opsional rotate */
 export const BrutalBox: React.FC<{
   bg?: string;
   rotate?: number;
@@ -21,7 +20,6 @@ export const BrutalBox: React.FC<{
   }}>{children}</div>
 );
 
-/* Mono label */
 export const BrutalTag: React.FC<{
   bg?: string; size?: number; rotate?: number; children: React.ReactNode;
 }> = ({ bg = theme.colors.lime, size = 16, rotate = 0, children }) => (
@@ -41,7 +39,6 @@ export const BrutalTag: React.FC<{
   }}>{children}</span>
 );
 
-/* Stamp rotate besar */
 export const BrutalStamp: React.FC<{
   text: string; color?: string; rotate?: number; size?: number;
 }> = ({ text, color = theme.colors.pink, rotate = -6, size = 110 }) => (
@@ -61,7 +58,6 @@ export const BrutalStamp: React.FC<{
   }}>{text}</div>
 );
 
-/* Panah tebal */
 export const BrutalArrow: React.FC<{
   size?: number; direction?: "down" | "up" | "left" | "right"; color?: string; rotate?: number;
 }> = ({ size = 80, direction = "down", color = theme.colors.ink, rotate = 0 }) => {
@@ -75,13 +71,11 @@ export const BrutalArrow: React.FC<{
   );
 };
 
-/* Divider tebal */
 export const BrutalDivider: React.FC<{ width?: number; color?: string }> =
 ({ width = 200, color = theme.colors.ink }) => (
   <div style={{ width, height: 6, background: color }} />
 );
 
-/* Chevron stripes pattern */
 export const ChevronStripe: React.FC<{ count?: number; color?: string; size?: number }> =
 ({ count = 5, color = theme.colors.ink, size = 24 }) => (
   <div style={{ display: "flex", gap: size / 2 }}>
@@ -94,10 +88,11 @@ export const ChevronStripe: React.FC<{ count?: number; color?: string; size?: nu
   </div>
 );
 
-/* SnapIn entrance — brutalist */
+type Direction = "bottom" | "top" | "left" | "right" | "scale";
+
 export const SnapIn: React.FC<{
   delay?: number;
-  from?: "bottom" | "top" | "left" | "right";
+  from?: Direction;
   distance?: number;
   rotate?: number;
   children: React.ReactNode;
@@ -108,16 +103,16 @@ export const SnapIn: React.FC<{
   const p = spring({ frame: f - delay, fps, config: theme.spring.snap });
   const x = from === "left" ? (1 - p) * -distance : from === "right" ? (1 - p) * distance : 0;
   const y = from === "top" ? (1 - p) * -distance : from === "bottom" ? (1 - p) * distance : 0;
+  const s = from === "scale" ? 0.4 + p * 0.6 : 1;
   return (
     <div style={{
       opacity: interpolate(p, [0, 0.25], [0, 1], { extrapolateRight: "clamp" }),
-      transform: `translate(${x}px, ${y}px) rotate(${(1 - p) * rotate}deg)`,
+      transform: `translate(${x}px, ${y}px) scale(${s}) rotate(${(1 - p) * rotate}deg)`,
       ...style,
     }}>{children}</div>
   );
 };
 
-/* Wobble idle — micro rotate */
 export const useWobble = (delay = 0, amp = 0.6, speed = 40) => {
   const f = useCurrentFrame();
   return Math.sin((f + delay) / speed) * amp;
