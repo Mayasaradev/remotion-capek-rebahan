@@ -11,7 +11,7 @@ const Sfx: React.FC<{ src: string; at: number; volume?: number }> =
 export const AudioLayer: React.FC = () => (
   <>
     {/* ===== VOICEOVER — uncomment setelah file ada di public/vo/narration.wav ===== */}
-    {/* <Audio src={staticFile("vo/narration.wav")} volume={1.0} /> */}
+    <Audio src={staticFile("vo/narration.wav")} volume={1.0} />
 
     {/* S1 HOOK */}
     <Sfx src="whoosh" at={0} />

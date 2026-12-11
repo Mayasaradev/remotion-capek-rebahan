@@ -2,141 +2,178 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { theme } from "../theme";
 import { SceneFrame } from "../components/SceneFrame";
-import { BrutalBox, BrutalTag, BrutalStamp, SnapIn, useWobble, ChevronStripe } from "../components/Brutal";
+import { BrutalBox, BrutalTag, SnapIn, useWobble, ChevronStripe } from "../components/Brutal";
 import { WordReveal } from "../components/WordReveal";
 import { Counter } from "../components/Counter";
 import { Shockwave, Starburst, GridDots, BurstLines } from "../components/extras";
 
 export const Scene01Hook: React.FC = () => {
   const f = useCurrentFrame();
-  const w1 = useWobble(0, 0.5);
+  const w = useWobble(0, 0.5);
 
   return (
     <SceneFrame sceneNum="01" sceneLabel="HOOK" sceneColor={theme.colors.lime}>
       <GridDots />
       <BurstLines color={theme.colors.ink} opacity={0.08} />
 
-      {/* 0-90: MINGGU INI */}
-      {f < 90 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 30 }}>
+      {/* ===== BEAT 1: 0-119 — "Minggu ini, Indonesia bergerak di tiga garis sekaligus" ===== */}
+      {f < 119 && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center",
+          flexDirection: "column", gap: 30 }}>
           <SnapIn delay={0} from="top">
             <BrutalTag bg={theme.colors.pink} rotate={-4}>● WEEKLY RECAP · EP 01</BrutalTag>
           </SnapIn>
-          <SnapIn delay={6} from="bottom" rotate={-5}>
-            <BrutalBox bg={theme.colors.lime} rotate={w1} padding="24px 40px" shadow={12}>
-              <div style={{ fontFamily: theme.fonts.display, fontSize: 190, letterSpacing: "-0.02em", lineHeight: 0.9, color: theme.colors.ink }}>MINGGU<br />INI</div>
-            </BrutalBox>
-          </SnapIn>
-          <SnapIn delay={30} from="bottom">
-            <BrutalBox bg={theme.colors.white} rotate={2} padding="12px 24px">
-              <div style={{ fontFamily: theme.fonts.mono, fontSize: 22, fontWeight: 700, letterSpacing: "0.15em" }}>11 — 17 DES 2026</div>
-            </BrutalBox>
-          </SnapIn>
-          <SnapIn delay={45} from="bottom">
-            <ChevronStripe count={5} size={30} />
-          </SnapIn>
-        </AbsoluteFill>
-      )}
 
-      {/* 90-180: INDONESIA BERGERAK */}
-      {f >= 90 && f < 180 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 20 }}>
-          <SnapIn delay={90} from="left">
-            <BrutalTag bg={theme.colors.yellow}>◆ TOP STORIES</BrutalTag>
-          </SnapIn>
-          <WordReveal
-            text="INDONESIA BERGERAK"
-            delay={110}
-            per={5}
-            highlight="BERGERAK"
-            highlightBg={theme.colors.lime}
-            style={{ fontFamily: theme.fonts.display, fontSize: 130, justifyContent: "center", textAlign: "center", letterSpacing: "-0.02em", lineHeight: 1 }}
-          />
-          <SnapIn delay={170} from="bottom">
-            <BrutalBox bg={theme.colors.white} padding="10px 20px" shadow={4}>
-              <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.15em" }}>3 GARIS · SATU NAPAS</div>
-            </BrutalBox>
-          </SnapIn>
-        </AbsoluteFill>
-      )}
-
-      {/* 180-290: 3 pilar */}
-      {f >= 180 && f < 290 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 20 }}>
-          <SnapIn delay={180} from="top">
-            <div style={{ fontFamily: theme.fonts.mono, fontSize: 20, fontWeight: 700, letterSpacing: "0.3em" }}>— SEKTOR —</div>
-          </SnapIn>
-          {[
-            { label: "POLITIK", bg: theme.colors.lime, num: "01" },
-            { label: "UANG", bg: theme.colors.blue, num: "02", text: theme.colors.white },
-            { label: "TEKNOLOGI", bg: theme.colors.yellow, num: "03" },
-          ].map((o, i) => (
-            <SnapIn key={o.label} delay={200 + i * 12} from="left" rotate={i % 2 === 0 ? -2 : 2}>
-              <BrutalBox bg={o.bg} padding="16px 28px" shadow={8} style={{ width: 820 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <div style={{ fontFamily: theme.fonts.display, fontSize: 64, color: o.text ?? theme.colors.ink, letterSpacing: "-0.01em" }}>{o.label}</div>
-                  <div style={{ fontFamily: theme.fonts.mono, fontSize: 28, fontWeight: 700, color: o.text ?? theme.colors.ink }}>{o.num}</div>
+          {/* "MINGGU INI" 0-70 (VO: "Minggu ini, ...") */}
+          {f < 70 && (
+            <SnapIn delay={6} from="bottom" rotate={-5}>
+              <BrutalBox bg={theme.colors.lime} rotate={w} padding="24px 40px" shadow={12}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 190,
+                  letterSpacing: "-0.02em", lineHeight: 0.9, color: theme.colors.ink }}>
+                  MINGGU<br />INI
                 </div>
               </BrutalBox>
             </SnapIn>
-          ))}
-        </AbsoluteFill>
-      )}
+          )}
 
-      {/* 290-370: 3 angka kunci */}
-      {f >= 290 && f < 370 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 26 }}>
-          <Shockwave delay={290} size={900} />
-          <SnapIn delay={290} from="top">
-            <BrutalTag bg={theme.colors.pink}>★ KEY NUMBERS</BrutalTag>
-          </SnapIn>
-          {f < 320 && (
-            <SnapIn delay={300} from="right" rotate={-3}>
-              <BrutalBox bg={theme.colors.pink} padding="16px 32px" shadow={12}>
-                <div style={{ fontFamily: theme.fonts.display, fontSize: 130, color: theme.colors.white, lineHeight: 1 }}>Rp18.400</div>
-                <div style={{ fontFamily: theme.fonts.mono, fontSize: 16, fontWeight: 700, color: theme.colors.white, letterSpacing: "0.15em", marginTop: 8 }}>RUPIAH / USD</div>
+          {/* "INDONESIA BERGERAK DI 3 GARIS" 70-119 (VO: "...bergerak di tiga garis sekaligus") */}
+          {f >= 70 && (
+            <SnapIn delay={70} from="bottom" rotate={2}>
+              <BrutalBox bg={theme.colors.lime} padding="20px 36px" shadow={12}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 90,
+                  textAlign: "center", lineHeight: 1, color: theme.colors.ink }}>
+                  INDONESIA<br />BERGERAK<br />DI 3 GARIS
+                </div>
               </BrutalBox>
             </SnapIn>
           )}
-          {f >= 320 && f < 345 && (
-            <SnapIn delay={320} from="left" rotate={2}>
-              <BrutalBox bg={theme.colors.lime} padding="16px 32px" shadow={12}>
-                <Counter from={0} to={170} delay={320} duration={25}
-                  style={{ fontFamily: theme.fonts.display, fontSize: 200, lineHeight: 1 }} />
-                <div style={{ fontFamily: theme.fonts.mono, fontSize: 16, fontWeight: 700, letterSpacing: "0.15em", marginTop: 8 }}>PERSONEL KESEHATAN</div>
-              </BrutalBox>
-            </SnapIn>
-          )}
-          {f >= 345 && (
-            <SnapIn delay={345} from="bottom" rotate={-2}>
-              <Starburst delay={345} color={theme.colors.yellow} />
-              <BrutalBox bg={theme.colors.yellow} padding="16px 32px" shadow={12}>
-                <div style={{ fontFamily: theme.fonts.display, fontSize: 180, lineHeight: 1 }}>5.4<span style={{ fontSize: 100 }}>%</span></div>
-                <div style={{ fontFamily: theme.fonts.mono, fontSize: 16, fontWeight: 700, letterSpacing: "0.15em", marginTop: 8 }}>ADB 2026 · REVISI NAIK</div>
+
+          {/* Date pill 20-119 */}
+          {f < 119 && (
+            <SnapIn delay={20} from="bottom">
+              <BrutalBox bg={theme.colors.white} rotate={2} padding="12px 24px">
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 22, fontWeight: 700,
+                  letterSpacing: "0.15em" }}>11 — 17 DES 2026</div>
               </BrutalBox>
             </SnapIn>
           )}
         </AbsoluteFill>
       )}
 
-      {/* 370-450: 2 pertanyaan */}
-      {f >= 370 && (
-        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 30 }}>
-          <SnapIn delay={370} from="top">
-            <BrutalTag bg={theme.colors.yellow}>? PERTANYAAN</BrutalTag>
+      {/* ===== BEAT 2: 119-215 — "politik, uang, dan masa depan teknologi" ===== */}
+      {f >= 119 && f < 215 && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center",
+          flexDirection: "column", gap: 20 }}>
+          <SnapIn delay={119} from="top">
+            <div style={{ fontFamily: theme.fonts.mono, fontSize: 20, fontWeight: 700,
+              letterSpacing: "0.3em" }}>— SEKTOR —</div>
           </SnapIn>
-          <SnapIn delay={380} from="left" rotate={-2}>
-            <BrutalBox bg={theme.colors.lime} padding="14px 28px" shadow={10}>
-              <div style={{ fontFamily: theme.fonts.display, fontSize: 80, lineHeight: 1 }}>SIAPA WAPRES?</div>
+          {/* "politik" ~119-145 */}
+          <SnapIn delay={119} from="left" rotate={-2}>
+            <BrutalBox bg={theme.colors.lime} padding="16px 28px" shadow={8} style={{ width: 820 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 64, color: theme.colors.ink }}>POLITIK</div>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 28, fontWeight: 700 }}>01</div>
+              </div>
             </BrutalBox>
           </SnapIn>
-          <SnapIn delay={410} from="right" rotate={2}>
-            <BrutalBox bg={theme.colors.pink} padding="14px 28px" shadow={10}>
-              <div style={{ fontFamily: theme.fonts.display, fontSize: 80, lineHeight: 1, color: theme.colors.white }}>Rp18.400?</div>
+          {/* "uang" ~145-175 */}
+          <SnapIn delay={145} from="left" rotate={1.5}>
+            <BrutalBox bg={theme.colors.blue} padding="16px 28px" shadow={8} style={{ width: 820 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 64, color: theme.colors.white }}>UANG</div>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 28, fontWeight: 700, color: theme.colors.white }}>02</div>
+              </div>
+            </BrutalBox>
+          </SnapIn>
+          {/* "teknologi" ~175-215 */}
+          <SnapIn delay={175} from="left" rotate={-1.5}>
+            <BrutalBox bg={theme.colors.yellow} padding="16px 28px" shadow={8} style={{ width: 820 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 64, color: theme.colors.ink }}>TEKNOLOGI</div>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 28, fontWeight: 700 }}>03</div>
+              </div>
+            </BrutalBox>
+          </SnapIn>
+        </AbsoluteFill>
+      )}
+
+      {/* ===== BEAT 3: 215-327 — "Dan satu pertanyaan menggantung, siapa yang akan duduk" ===== */}
+      {f >= 215 && f < 327 && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center",
+          flexDirection: "column", gap: 26 }}>
+          <Shockwave delay={215} size={700} color={theme.colors.pink} />
+          {/* "satu pertanyaan menggantung" 215-270 */}
+          <SnapIn delay={215} from="top">
+            <BrutalTag bg={theme.colors.pink} size={22} rotate={-3}>? SATU PERTANYAAN</BrutalTag>
+          </SnapIn>
+          {/* "siapa yang akan duduk" 270-327 */}
+          {f < 270 && (
+            <SnapIn delay={220} from="bottom" rotate={-3}>
+              <BrutalBox bg={theme.colors.pink} padding="20px 40px" shadow={12}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 180,
+                  color: theme.colors.white, lineHeight: 1 }}>???</div>
+              </BrutalBox>
+            </SnapIn>
+          )}
+          {f >= 270 && (
+            <SnapIn delay={270} from="bottom" rotate={1}>
+              <BrutalBox bg={theme.colors.lime} padding="24px 40px" shadow={12}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 90,
+                  textAlign: "center", lineHeight: 1, color: theme.colors.ink }}>
+                  SIAPA YANG<br />AKAN DUDUK?
+                </div>
+              </BrutalBox>
+            </SnapIn>
+          )}
+        </AbsoluteFill>
+      )}
+
+      {/* ===== BEAT 4: 327-417 — "di kursi Wapres, dan seberapa dalam tekanan yang" ===== */}
+      {f >= 327 && f < 417 && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center",
+          flexDirection: "column", gap: 18 }}>
+          {/* "di kursi Wapres" 327-360 */}
+          <SnapIn delay={327} from="left" rotate={-2}>
+            <BrutalBox bg={theme.colors.lime} padding="14px 28px" shadow={10}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 80,
+                lineHeight: 1, color: theme.colors.ink }}>KURSI WAPRES</div>
+            </BrutalBox>
+          </SnapIn>
+          {/* "dan seberapa dalam tekanan" 360-417 — Sugiono vs Andi */}
+          {f >= 360 && (
+            <SnapIn delay={360} from="right" rotate={2}>
+              <BrutalBox bg={theme.colors.white} padding="14px 24px" shadow={8}>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 20, fontWeight: 700,
+                  letterSpacing: "0.1em" }}>SUGIONO</div>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 40, color: theme.colors.ink }}>VS</div>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 20, fontWeight: 700,
+                  letterSpacing: "0.1em" }}>ANDI AMRAN</div>
+              </BrutalBox>
+            </SnapIn>
+          )}
+          {f >= 385 && (
+            <SnapIn delay={385} from="bottom" rotate={-2}>
+              <BrutalTag bg={theme.colors.pink} size={22}>↑ TEKANAN</BrutalTag>
+            </SnapIn>
+          )}
+        </AbsoluteFill>
+      )}
+
+      {/* ===== BEAT 5: 417-450 — "harus ditanggung rupiah?" ===== */}
+      {f >= 417 && (
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center",
+          flexDirection: "column", gap: 22 }}>
+          <Starburst delay={425} color={theme.colors.yellow} count={16} />
+          <SnapIn delay={417} from="scale" rotate={-2}>
+            <BrutalBox bg={theme.colors.pink} padding="16px 32px" shadow={14}>
+              <Counter from={0} to={18400} delay={420} duration={20} prefix="Rp"
+                style={{ fontFamily: theme.fonts.display, fontSize: 160,
+                  color: theme.colors.white, letterSpacing: "-0.03em", lineHeight: 1 }} />
             </BrutalBox>
           </SnapIn>
           <SnapIn delay={440} from="bottom">
-            <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.2em" }}>— JAWABAN DI AKHIR</div>
+            <BrutalTag bg={theme.colors.yellow} size={22}>RUPIAH / USD?</BrutalTag>
           </SnapIn>
         </AbsoluteFill>
       )}

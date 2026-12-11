@@ -71,6 +71,18 @@ jobs:
       - name: Type-check (fail fast)
         run: npx tsc --noEmit
 
+      - name: Verify voiceover
+        run: |
+          if [ ! -f public/vo/narration.wav ]; then
+            echo "::error::VO tidak ditemukan di public/vo/narration.wav"
+            echo "Commit file VO atau komentari baris VO di AudioLayer.tsx"
+            exit 1
+          fi
+          echo "VO OK:"
+          ls -lh public/vo/narration.wav
+          ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1 public/vo/narration.wav
+
       - name: Render stills (verification)
         run: |
           mkdir -p out
