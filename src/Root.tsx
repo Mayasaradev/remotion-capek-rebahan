@@ -10,7 +10,7 @@ import { Scene06Closing } from "./scenes/Scene06Closing";
 import { AudioLayer } from "./AudioLayer";
 
 const DUR = [450, 840, 1125, 735, 510, 600];
-const START = DUR.reduce<number[]>((a, d, i) => { a.push(i===0 ? 0 : a[i-1]+DUR[i-1]); return a; }, []);
+const START = DUR.reduce<number[]>((a, d, i) => { a.push(i === 0 ? 0 : a[i - 1] + DUR[i - 1]); return a; }, []);
 
 export const WeeklyRecap: React.FC = () => (
   <AbsoluteFill>

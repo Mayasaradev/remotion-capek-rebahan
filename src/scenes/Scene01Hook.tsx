@@ -2,110 +2,142 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { theme } from "../theme";
 import { SceneFrame } from "../components/SceneFrame";
-import { Entrance } from "../components/Entrance";
+import { BrutalBox, BrutalTag, BrutalStamp, SnapIn, useWobble, ChevronStripe } from "../components/Brutal";
 import { WordReveal } from "../components/WordReveal";
 import { Counter } from "../components/Counter";
-import { SunRays, FloatingDots, ShineSweep, Shockwave, StarBurst, TickerTape } from "../components/extras";
+import { Shockwave, Starburst, GridDots, BurstLines } from "../components/extras";
 
 export const Scene01Hook: React.FC = () => {
   const f = useCurrentFrame();
+  const w1 = useWobble(0, 0.5);
+
   return (
-    <SceneFrame>
-      <SunRays size={1200} opacity={0.15} />
-      <FloatingDots count={24} />
-      <TickerTape text="SATU MINGGU · SATU TARIKAN NAPAS" speed={2.2} />
+    <SceneFrame sceneNum="01" sceneLabel="HOOK" sceneColor={theme.colors.lime}>
+      <GridDots />
+      <BurstLines color={theme.colors.ink} opacity={0.08} />
 
       {/* 0-90: MINGGU INI */}
       {f < 90 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center", flexDirection:"column" }}>
-          <Entrance delay={0} y={80} scale={0.7} config={theme.spring.bouncy}>
-            <ShineSweep delay={10} duration={60}>
-              <div style={{ fontFamily:theme.fonts.display, fontSize:170, letterSpacing:"-0.03em",
-                lineHeight:0.95, color: theme.colors.ink }}>MINGGU<br/>INI</div>
-            </ShineSweep>
-          </Entrance>
-          <Entrance delay={45} y={30}>
-            <div style={{ marginTop:30, padding:"10px 24px", borderRadius:999,
-              background: theme.colors.primary, color:"#fff",
-              fontFamily:theme.fonts.display, fontSize:26, letterSpacing:"0.4em" }}>
-              11 — 17 DES 2026
-            </div>
-          </Entrance>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 30 }}>
+          <SnapIn delay={0} from="top">
+            <BrutalTag bg={theme.colors.pink} rotate={-4}>● WEEKLY RECAP · EP 01</BrutalTag>
+          </SnapIn>
+          <SnapIn delay={6} from="bottom" rotate={-5}>
+            <BrutalBox bg={theme.colors.lime} rotate={w1} padding="24px 40px" shadow={12}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 190, letterSpacing: "-0.02em", lineHeight: 0.9, color: theme.colors.ink }}>MINGGU<br />INI</div>
+            </BrutalBox>
+          </SnapIn>
+          <SnapIn delay={30} from="bottom">
+            <BrutalBox bg={theme.colors.white} rotate={2} padding="12px 24px">
+              <div style={{ fontFamily: theme.fonts.mono, fontSize: 22, fontWeight: 700, letterSpacing: "0.15em" }}>11 — 17 DES 2026</div>
+            </BrutalBox>
+          </SnapIn>
+          <SnapIn delay={45} from="bottom">
+            <ChevronStripe count={5} size={30} />
+          </SnapIn>
         </AbsoluteFill>
       )}
 
       {/* 90-180: INDONESIA BERGERAK */}
       {f >= 90 && f < 180 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center" }}>
-          <WordReveal text="INDONESIA BERGERAK" delay={90} per={6}
-            highlight="BERGERAK" highlightColor={theme.colors.primary}
-            style={{ fontFamily:theme.fonts.display, fontSize:130, justifyContent:"center",
-              textAlign:"center", letterSpacing:"-0.02em", width:"100%", color: theme.colors.ink }} />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 20 }}>
+          <SnapIn delay={90} from="left">
+            <BrutalTag bg={theme.colors.yellow}>◆ TOP STORIES</BrutalTag>
+          </SnapIn>
+          <WordReveal
+            text="INDONESIA BERGERAK"
+            delay={110}
+            per={5}
+            highlight="BERGERAK"
+            highlightBg={theme.colors.lime}
+            style={{ fontFamily: theme.fonts.display, fontSize: 130, justifyContent: "center", textAlign: "center", letterSpacing: "-0.02em", lineHeight: 1 }}
+          />
+          <SnapIn delay={170} from="bottom">
+            <BrutalBox bg={theme.colors.white} padding="10px 20px" shadow={4}>
+              <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.15em" }}>3 GARIS · SATU NAPAS</div>
+            </BrutalBox>
+          </SnapIn>
         </AbsoluteFill>
       )}
 
       {/* 180-290: 3 pilar */}
       {f >= 180 && f < 290 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center", flexDirection:"column", gap:50 }}>
-          <Entrance delay={180} y={30}>
-            <div style={{ fontSize:26, letterSpacing:"0.4em", color:theme.colors.textDim }}>TIGA GARIS</div>
-          </Entrance>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 20 }}>
+          <SnapIn delay={180} from="top">
+            <div style={{ fontFamily: theme.fonts.mono, fontSize: 20, fontWeight: 700, letterSpacing: "0.3em" }}>— SEKTOR —</div>
+          </SnapIn>
           {[
-            { l:"POLITIK",   c:theme.colors.primary },
-            { l:"UANG",      c:theme.colors.accent },
-            { l:"TEKNOLOGI", c:theme.colors.accent2 },
+            { label: "POLITIK", bg: theme.colors.lime, num: "01" },
+            { label: "UANG", bg: theme.colors.blue, num: "02", text: theme.colors.white },
+            { label: "TEKNOLOGI", bg: theme.colors.yellow, num: "03" },
           ].map((o, i) => (
-            <Entrance key={o.l} delay={200+i*10} y={40} scale={0.7}>
-              <div style={{ padding:"22px 60px", border:`3px solid ${o.c}`,
-                borderRadius:999, fontFamily:theme.fonts.display, fontSize:44,
-                letterSpacing:"0.06em", background: `${o.c}18`,
-                color: theme.colors.ink,
-                boxShadow: `0 12px 30px -10px ${o.c}66` }}>{o.l}</div>
-            </Entrance>
+            <SnapIn key={o.label} delay={200 + i * 12} from="left" rotate={i % 2 === 0 ? -2 : 2}>
+              <BrutalBox bg={o.bg} padding="16px 28px" shadow={8} style={{ width: 820 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ fontFamily: theme.fonts.display, fontSize: 64, color: o.text ?? theme.colors.ink, letterSpacing: "-0.01em" }}>{o.label}</div>
+                  <div style={{ fontFamily: theme.fonts.mono, fontSize: 28, fontWeight: 700, color: o.text ?? theme.colors.ink }}>{o.num}</div>
+                </div>
+              </BrutalBox>
+            </SnapIn>
           ))}
         </AbsoluteFill>
       )}
 
-      {/* 290-370: flash angka kunci */}
+      {/* 290-370: 3 angka kunci */}
       {f >= 290 && f < 370 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center" }}>
-          <Shockwave delay={290} color={theme.colors.danger} />
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 26 }}>
+          <Shockwave delay={290} size={900} />
+          <SnapIn delay={290} from="top">
+            <BrutalTag bg={theme.colors.pink}>★ KEY NUMBERS</BrutalTag>
+          </SnapIn>
           {f < 320 && (
-            <Entrance delay={290} y={40} scale={0.5} config={theme.spring.bouncy}>
-              <div style={{ fontFamily:theme.fonts.display, fontSize:200,
-                color:theme.colors.danger, letterSpacing:"-0.03em" }}>Rp18.400</div>
-            </Entrance>
+            <SnapIn delay={300} from="right" rotate={-3}>
+              <BrutalBox bg={theme.colors.pink} padding="16px 32px" shadow={12}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 130, color: theme.colors.white, lineHeight: 1 }}>Rp18.400</div>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 16, fontWeight: 700, color: theme.colors.white, letterSpacing: "0.15em", marginTop: 8 }}>RUPIAH / USD</div>
+              </BrutalBox>
+            </SnapIn>
           )}
           {f >= 320 && f < 345 && (
-            <Entrance delay={320} y={40} scale={0.5} config={theme.spring.bouncy}>
-              <Counter from={0} to={170} delay={320} duration={25}
-                style={{ fontFamily:theme.fonts.display, fontSize:300, color:theme.colors.accent }} />
-            </Entrance>
+            <SnapIn delay={320} from="left" rotate={2}>
+              <BrutalBox bg={theme.colors.lime} padding="16px 32px" shadow={12}>
+                <Counter from={0} to={170} delay={320} duration={25}
+                  style={{ fontFamily: theme.fonts.display, fontSize: 200, lineHeight: 1 }} />
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 16, fontWeight: 700, letterSpacing: "0.15em", marginTop: 8 }}>PERSONEL KESEHATAN</div>
+              </BrutalBox>
+            </SnapIn>
           )}
           {f >= 345 && (
-            <Entrance delay={345} y={40} scale={0.5} config={theme.spring.bouncy}>
-              <StarBurst delay={345} />
-              <div style={{ fontFamily:theme.fonts.display, fontSize:280, color:theme.colors.gold,
-                letterSpacing:"-0.03em" }}>1</div>
-            </Entrance>
+            <SnapIn delay={345} from="bottom" rotate={-2}>
+              <Starburst delay={345} color={theme.colors.yellow} />
+              <BrutalBox bg={theme.colors.yellow} padding="16px 32px" shadow={12}>
+                <div style={{ fontFamily: theme.fonts.display, fontSize: 180, lineHeight: 1 }}>5.4<span style={{ fontSize: 100 }}>%</span></div>
+                <div style={{ fontFamily: theme.fonts.mono, fontSize: 16, fontWeight: 700, letterSpacing: "0.15em", marginTop: 8 }}>ADB 2026 · REVISI NAIK</div>
+              </BrutalBox>
+            </SnapIn>
           )}
         </AbsoluteFill>
       )}
 
-      {/* 370-450: pertanyaan */}
+      {/* 370-450: 2 pertanyaan */}
       {f >= 370 && (
-        <AbsoluteFill style={{ flexDirection:"column", justifyContent:"center",
-          alignItems:"center", gap:40 }}>
-          <Entrance delay={370} y={40}>
-            <div style={{ fontFamily:theme.fonts.display, fontSize:70, textAlign:"center" }}>
-              Siapa <span style={{ color:theme.colors.primary }}>WAPRES</span>?
-            </div>
-          </Entrance>
-          <Entrance delay={410} y={40}>
-            <div style={{ fontFamily:theme.fonts.display, fontSize:70, textAlign:"center" }}>
-              Rupiah <span style={{ color:theme.colors.danger }}>Rp18.400</span>?
-            </div>
-          </Entrance>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 30 }}>
+          <SnapIn delay={370} from="top">
+            <BrutalTag bg={theme.colors.yellow}>? PERTANYAAN</BrutalTag>
+          </SnapIn>
+          <SnapIn delay={380} from="left" rotate={-2}>
+            <BrutalBox bg={theme.colors.lime} padding="14px 28px" shadow={10}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 80, lineHeight: 1 }}>SIAPA WAPRES?</div>
+            </BrutalBox>
+          </SnapIn>
+          <SnapIn delay={410} from="right" rotate={2}>
+            <BrutalBox bg={theme.colors.pink} padding="14px 28px" shadow={10}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 80, lineHeight: 1, color: theme.colors.white }}>Rp18.400?</div>
+            </BrutalBox>
+          </SnapIn>
+          <SnapIn delay={440} from="bottom">
+            <div style={{ fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.2em" }}>— JAWABAN DI AKHIR</div>
+          </SnapIn>
         </AbsoluteFill>
       )}
     </SceneFrame>

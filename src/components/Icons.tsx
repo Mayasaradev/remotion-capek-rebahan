@@ -1,64 +1,74 @@
 import React from "react";
 import { theme } from "../theme";
+
 export const TrophyIcon: React.FC<{ progress: number; size?: number }> = ({ progress, size = 200 }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100">
-    <path d="M30 15 H70 V35 A20 20 0 0 1 30 35 Z" fill={theme.colors.gold} opacity={progress}
-      style={{ filter: `drop-shadow(0 0 20px ${theme.colors.gold}88)` }} />
-    <path d="M20 20 Q30 20 30 35 Q20 35 20 20" fill={theme.colors.gold} opacity={progress*0.7} />
-    <path d="M80 20 Q70 20 70 35 Q80 35 80 20" fill={theme.colors.gold} opacity={progress*0.7} />
-    <rect x={44} y={52} width={12} height={20} fill={theme.colors.gold} opacity={progress} />
-    <rect x={32} y={72} width={36} height={8} rx={3} fill={theme.colors.gold} opacity={progress} />
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ opacity: progress }}>
+    <path d="M28 15 H72 V38 A22 22 0 0 1 28 38 Z" fill={theme.colors.yellow}
+      stroke={theme.colors.ink} strokeWidth={5} />
+    <path d="M18 22 Q28 22 28 38 Q18 38 18 22" fill={theme.colors.ink} />
+    <path d="M82 22 Q72 22 72 38 Q82 38 82 22" fill={theme.colors.ink} />
+    <rect x={44} y={52} width={12} height={22} fill={theme.colors.ink} />
+    <rect x={28} y={72} width={44} height={10} fill={theme.colors.yellow}
+      stroke={theme.colors.ink} strokeWidth={4} />
+    <rect x={20} y={82} width={60} height={8} fill={theme.colors.ink} />
   </svg>
 );
-export const FootballIcon: React.FC<{ progress: number; size?: number }> = ({ progress, size = 140 }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100">
-    <circle cx={50} cy={50} r={40} fill={theme.colors.text} opacity={progress*0.9} />
-    <circle cx={50} cy={50} r={40} fill="none" stroke="#000" strokeWidth={2} opacity={progress} />
-    <circle cx={50} cy={50} r={12} fill="#000" opacity={progress} />
-    {[0, 72, 144, 216, 288].map((a, i) => (
-      <polygon key={i} points="50,50" fill="#000" opacity={progress}
-        transform={`rotate(${a} 50 50) translate(0 -30)`}
-        style={{ opacity: progress * 0.8 }} />
-    ))}
+
+export const FootballIcon: React.FC<{ progress: number; size?: number }> = ({ progress, size = 120 }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ opacity: progress }}>
+    <circle cx={50} cy={50} r={44} fill={theme.colors.white} stroke={theme.colors.ink} strokeWidth={5} />
+    <polygon points="50,32 64,42 60,58 40,58 36,42" fill={theme.colors.ink} />
+    <polygon points="50,10 58,20 50,26 42,20" fill={theme.colors.ink} />
+    <polygon points="82,32 84,44 76,48 74,38" fill={theme.colors.ink} />
+    <polygon points="82,68 72,72 66,64 74,58" fill={theme.colors.ink} />
+    <polygon points="18,68 26,58 34,64 28,72" fill={theme.colors.ink} />
+    <polygon points="18,32 26,38 24,48 16,44" fill={theme.colors.ink} />
   </svg>
 );
-export const GasPumpIcon: React.FC<{ progress: number; size?: number }> = ({ progress, size = 140 }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100">
-    <rect x={20} y={25} width={40} height={60} rx={6} fill={theme.colors.success} opacity={progress} />
-    <rect x={28} y={35} width={24} height={14} fill={theme.colors.bg} opacity={progress} />
-    <path d="M60 35 Q75 35 75 55 V75" stroke={theme.colors.success} strokeWidth={6} fill="none" opacity={progress} strokeLinecap="round" />
-  </svg>
-);
-export const LockIcon: React.FC<{ progress: number; color?: string; size?: number }> =
-({ progress, color = theme.colors.success, size = 120 }) => (
-  <svg width={size} height={size} viewBox="0 0 100 100">
-    <path d="M25 45 V30 A25 25 0 0 1 75 30 V45" stroke={color} strokeWidth={8} fill="none"
-      strokeDasharray={Math.PI*25} strokeDashoffset={Math.PI*25*(1-progress)} />
-    <rect x={20} y={45} width={60} height={45} rx={8} fill={color} opacity={progress}
-      style={{ filter: `drop-shadow(0 0 14px ${color}88)` }} />
-    <circle cx={50} cy={65} r={5} fill={theme.colors.bg} opacity={progress} />
-  </svg>
-);
+
 export const BrainIcon: React.FC<{ progress: number; scanY?: number; size?: number }> =
-({ progress, scanY = 0, size = 260 }) => (
+({ progress, scanY = 0, size = 280 }) => (
+  <div style={{ background: theme.colors.white, border: theme.border, boxShadow: theme.shadow,
+    padding: 16, display: "inline-block" }}>
+    <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: "block", opacity: progress }}>
+      <ellipse cx={50} cy={50} rx={38} ry={32} fill={theme.colors.lime}
+        stroke={theme.colors.ink} strokeWidth={4} />
+      <path d="M50 20 V80 M28 38 Q50 32 72 38 M28 50 Q50 44 72 50 M28 62 Q50 56 72 62"
+        stroke={theme.colors.ink} strokeWidth={3} fill="none" />
+      <line x1={10} y1={scanY} x2={90} y2={scanY}
+        stroke={theme.colors.pink} strokeWidth={5} />
+    </svg>
+  </div>
+);
+
+export const LockIcon: React.FC<{ progress: number; size?: number; color?: string }> =
+({ progress, size = 140, color = theme.colors.lime }) => (
   <svg width={size} height={size} viewBox="0 0 100 100">
-    <ellipse cx={50} cy={50} rx={35} ry={30} fill="none" stroke={theme.colors.accent} strokeWidth={2} opacity={progress} />
-    <path d="M50 20 V80 M30 35 Q50 30 70 35 M30 50 Q50 45 70 50 M30 65 Q50 60 70 65"
-      stroke={theme.colors.accent} strokeWidth={2} fill="none" opacity={progress*0.6} />
-    <line x1={10} y1={scanY} x2={90} y2={scanY} stroke={theme.colors.primary} strokeWidth={2}
-      opacity={progress*0.8} style={{ filter: `drop-shadow(0 0 6px ${theme.colors.glow})` }} />
+    <path d="M28 48 V32 A22 22 0 0 1 72 32 V48"
+      stroke={theme.colors.ink} strokeWidth={9} fill="none"
+      strokeDasharray={100} strokeDashoffset={100 * (1 - progress)} />
+    <rect x={22} y={48} width={56} height={42} fill={color}
+      stroke={theme.colors.ink} strokeWidth={5} opacity={progress} />
+    <rect x={44} y={62} width={12} height={18} fill={theme.colors.ink} opacity={progress} />
   </svg>
 );
-export const Corner: React.FC<{ position: "tl"|"tr"|"bl"|"br"; color?: string; size?: number }> =
-({ position, color = theme.colors.primary, size = 60 }) => {
-  const map = { tl: "0deg", tr: "90deg", br: "180deg", bl: "270deg" } as const;
-  const corner = { tl: { top:40, left:40 }, tr: { top:40, right:40 },
-    bl: { bottom:40, left:40 }, br: { bottom:40, right:40 } }[position];
-  return <div style={{ position: "absolute", ...corner, width: size, height: size,
-    transform: `rotate(${map[position]})`, pointerEvents: "none", opacity: 0.5 }}>
-    <svg viewBox="0 0 60 60" width={size} height={size}>
-      <path d="M0 30 L0 0 L30 0" stroke={color} strokeWidth={2} fill="none" />
-      <circle cx={0} cy={0} r={4} fill={color} />
-    </svg>
-  </div>;
-};
+
+export const GasPumpIcon: React.FC<{ progress: number; size?: number }> = ({ progress, size = 140 }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ opacity: progress }}>
+    <rect x={18} y={22} width={44} height={66} fill={theme.colors.lime}
+      stroke={theme.colors.ink} strokeWidth={5} />
+    <rect x={26} y={34} width={28} height={16} fill={theme.colors.ink} />
+    <path d="M62 34 Q78 34 78 55 V80" stroke={theme.colors.ink}
+      strokeWidth={7} fill="none" strokeLinecap="square" />
+    <rect x={72} y={76} width={12} height={12} fill={theme.colors.ink} />
+  </svg>
+);
+
+export const EyeIcon: React.FC<{ progress: number; size?: number }> = ({ progress, size = 240 }) => (
+  <svg width={size} height={size * 0.62} viewBox="0 0 100 62" style={{ opacity: progress }}>
+    <ellipse cx={50} cy={31} rx={44} ry={26} fill={theme.colors.white}
+      stroke={theme.colors.ink} strokeWidth={5} />
+    <circle cx={50} cy={31} r={16} fill={theme.colors.ink} />
+    <circle cx={50} cy={31} r={6} fill={theme.colors.lime} />
+  </svg>
+);

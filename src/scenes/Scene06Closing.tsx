@@ -2,81 +2,74 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { theme } from "../theme";
 import { SceneFrame } from "../components/SceneFrame";
-import { Entrance } from "../components/Entrance";
+import { BrutalBox, BrutalTag, SnapIn, useWobble, ChevronStripe } from "../components/Brutal";
 import { Counter } from "../components/Counter";
-import { SunRays, PulseRing, Shockwave, StarBurst, FloatingDots, SlideLine, PaperTexture } from "../components/extras";
+import { Starburst, Shockwave, BurstLines, GridDots } from "../components/extras";
 
-const QuestionCard: React.FC<{ delay: number; index: number; question: React.ReactNode; color: string }> =
-({ delay, index, question, color }) => (
-  <Entrance delay={delay} y={30}>
-    <div style={{ display:"flex", alignItems:"center", gap:28, marginBottom:30 }}>
-      <div style={{ width:76, height:76, borderRadius:"50%",
-        border:`3px solid ${color}`,
-        display:"flex", alignItems:"center", justifyContent:"center",
-        fontFamily:theme.fonts.display, fontSize:38, color,
-        background: `${color}10` }}>{index}</div>
-      <div style={{ fontFamily:theme.fonts.display, fontSize:64, letterSpacing:"-0.02em",
-        color: theme.colors.ink, lineHeight:1 }}>{question}</div>
-    </div>
-  </Entrance>
+const QCard: React.FC<{ delay: number; index: number; question: React.ReactNode; bg: string; rotate: number }> =
+({ delay, index, question, bg, rotate }) => (
+  <SnapIn delay={delay} from="left" rotate={rotate}>
+    <BrutalBox bg={bg} padding="16px 24px" shadow={8} style={{ width: 860 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <div style={{ width: 64, height: 64, background: theme.colors.ink, color: bg, border: "3px solid #0A0A0A", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.fonts.display, fontSize: 34, flexShrink: 0 }}>{index}</div>
+        <div style={{ fontFamily: theme.fonts.display, fontSize: 60, lineHeight: 1 }}>{question}</div>
+      </div>
+    </BrutalBox>
+  </SnapIn>
 );
 
 export const Scene06Closing: React.FC = () => {
   const f = useCurrentFrame();
+  const w = useWobble(0, 0.6);
+
   return (
-    <SceneFrame>
-      <PaperTexture />
-      <FloatingDots count={20} />
+    <SceneFrame sceneNum="06" sceneLabel="CLOSING" sceneColor={theme.colors.pink}>
+      <GridDots color={theme.colors.pink} />
+      <BurstLines color={theme.colors.ink} count={16} opacity={0.1} />
 
-      {/* 0-120: angka 3 */}
       {f < 120 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center",
-          flexDirection:"column", gap:20 }}>
-          <SunRays size={1000} opacity={0.18} />
-          <Shockwave delay={20} color={theme.colors.primary} />
-          <PulseRing color={theme.colors.primary} maxSize={900} count={3} />
-          <Counter from={0} to={3} delay={0} duration={40}
-            style={{ fontFamily:theme.fonts.display, fontSize:360, color:theme.colors.primary,
-              letterSpacing:"-0.03em", lineHeight:1 }} />
-          <Entrance delay={60} y={20}>
-            <div style={{ fontFamily:theme.fonts.display, fontSize:54,
-              color:theme.colors.textDim, letterSpacing:"0.3em" }}>PERTANYAAN</div>
-          </Entrance>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 22 }}>
+          <Shockwave delay={20} size={900} color={theme.colors.pink} />
+          <SnapIn delay={0} from="scale" rotate={-4}>
+            <BrutalBox bg={theme.colors.lime} padding="16px 40px" shadow={14} rotate={w}>
+              <Counter from={0} to={3} delay={0} duration={35}
+                style={{ fontFamily: theme.fonts.display, fontSize: 340, lineHeight: 1, display: "block" }} />
+            </BrutalBox>
+          </SnapIn>
+          <SnapIn delay={60} from="bottom">
+            <BrutalTag bg={theme.colors.white} size={26}>PERTANYAAN</BrutalTag>
+          </SnapIn>
         </AbsoluteFill>
       )}
 
-      {/* 120-510: 3 pertanyaan */}
       {f >= 120 && f < 510 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center" }}>
-          <div style={{ width:"100%", maxWidth:960 }}>
-            <QuestionCard delay={120} index={1} color={theme.colors.primary}
-              question={<>SIAPA<br/><span style={{ color:theme.colors.primary }}>WAPRES</span>?</>} />
-            <QuestionCard delay={270} index={2} color={theme.colors.danger}
-              question={<>RUPIAH<br/><span style={{ color:theme.colors.danger }}>&lt; 18.000</span>?</>} />
-            <QuestionCard delay={420} index={3} color={theme.colors.accent}
-              question={<>AI & <span style={{ color:theme.colors.accent }}>PIKIRAN</span>?</>} />
-          </div>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 24 }}>
+          <SnapIn delay={120} from="top">
+            <BrutalTag bg={theme.colors.pink}>▸ MERINGKAS</BrutalTag>
+          </SnapIn>
+          <QCard delay={140} index={1} bg={theme.colors.lime} rotate={-1.5}
+            question={<>SIAPA<br /><span style={{ color: theme.colors.pink }}>WAPRES</span>?</>} />
+          <QCard delay={280} index={2} bg={theme.colors.pink} rotate={1.5}
+            question={<span style={{ color: theme.colors.white }}>RUPIAH &lt; 18.000?</span>} />
+          <QCard delay={420} index={3} bg={theme.colors.blue} rotate={-1}
+            question={<span style={{ color: theme.colors.white }}>AI & PIKIRAN?</span>} />
         </AbsoluteFill>
       )}
 
-      {/* 510-600: SUBSCRIBE */}
       {f >= 510 && (
-        <AbsoluteFill style={{ justifyContent:"center", alignItems:"center",
-          flexDirection:"column", gap:40 }}>
-          <StarBurst delay={520} color={theme.colors.accent2} count={20} />
-          <SunRays size={1100} opacity={0.22} />
-          <Entrance delay={510} y={40}>
-            <div style={{ fontSize:30, color:theme.colors.textDim, letterSpacing:"0.3em",
-              fontFamily: theme.fonts.display }}>
-              KOMENTAR DI BAWAH
-            </div>
-          </Entrance>
-          <Entrance delay={540} y={50} scale={0.6} config={theme.spring.bouncy}>
-            <div style={{ fontFamily:theme.fonts.display, fontSize:150, letterSpacing:"-0.02em",
-              color:theme.colors.primary, textAlign:"center", lineHeight:1 }}>
-              SUBSCRIBE
-            </div>
-          </Entrance>
+        <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 30 }}>
+          <Starburst delay={520} color={theme.colors.yellow} count={20} />
+          <SnapIn delay={510} from="top">
+            <BrutalTag bg={theme.colors.white} size={20}>▼ KOMENTAR DI BAWAH</BrutalTag>
+          </SnapIn>
+          <SnapIn delay={540} from="scale" rotate={-3}>
+            <BrutalBox bg={theme.colors.lime} padding="20px 40px" shadow={14} rotate={w}>
+              <div style={{ fontFamily: theme.fonts.display, fontSize: 150, letterSpacing: "-0.02em", lineHeight: 1, textAlign: "center" }}>SUBSCRIBE</div>
+            </BrutalBox>
+          </SnapIn>
+          <SnapIn delay={580} from="bottom">
+            <ChevronStripe count={5} size={34} />
+          </SnapIn>
         </AbsoluteFill>
       )}
     </SceneFrame>
