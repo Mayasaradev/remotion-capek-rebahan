@@ -2,9 +2,14 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { theme } from "../theme";
 
-/* Burst lines: sinar tebal tanpa blur */
-export const BurstLines: React.FC<{ size?: number; color?: string; count?: number; rotateSpeed?: number }> =
-({ size = 1000, color = theme.colors.ink, count = 16, rotateSpeed = 0.15 }) => {
+/* BurstLines — sinar tebal, opacity bisa diatur */
+export const BurstLines: React.FC<{
+  size?: number;
+  color?: string;
+  count?: number;
+  rotateSpeed?: number;
+  opacity?: number;
+}> = ({ size = 1000, color = theme.colors.ink, count = 16, rotateSpeed = 0.15, opacity = 0.12 }) => {
   const f = useCurrentFrame();
   return (
     <div style={{ position: "absolute", width: size, height: size,
@@ -14,7 +19,7 @@ export const BurstLines: React.FC<{ size?: number; color?: string; count?: numbe
         <div key={i} style={{
           position: "absolute", left: "50%", top: "50%",
           width: 4, height: size * 0.5, marginLeft: -2,
-          background: color, opacity: 0.12,
+          background: color, opacity,
           transformOrigin: "50% 0", transform: `rotate(${i * (360 / count)}deg)`,
         }} />
       ))}
@@ -22,7 +27,7 @@ export const BurstLines: React.FC<{ size?: number; color?: string; count?: numbe
   );
 };
 
-/* Grid dots: titik yang berdenyut di grid */
+/* GridDots — titik berdenyut di grid */
 export const GridDots: React.FC<{ color?: string; size?: number }> =
 ({ color = theme.colors.pink, size = 6 }) => {
   const f = useCurrentFrame();
@@ -43,9 +48,10 @@ export const GridDots: React.FC<{ color?: string; size?: number }> =
   );
 };
 
-/* Starburst: bintang kotak meledak */
-export const Starburst: React.FC<{ delay: number; color?: string; count?: number; size?: number }> =
-({ delay, color = theme.colors.yellow, count = 14, size = 260 }) => {
+/* Starburst — kotak kecil meledak keluar */
+export const Starburst: React.FC<{
+  delay: number; color?: string; count?: number; size?: number;
+}> = ({ delay, color = theme.colors.yellow, count = 14, size = 260 }) => {
   const f = useCurrentFrame();
   const local = f - delay;
   if (local < 0 || local > 40) return null;
@@ -69,7 +75,7 @@ export const Starburst: React.FC<{ delay: number; color?: string; count?: number
   );
 };
 
-/* Shockwave: kotak border mengembang */
+/* Shockwave — border kotak mengembang */
 export const Shockwave: React.FC<{ delay: number; color?: string; size?: number }> =
 ({ delay, color = theme.colors.ink, size = 800 }) => {
   const f = useCurrentFrame();
@@ -84,7 +90,7 @@ export const Shockwave: React.FC<{ delay: number; color?: string; size?: number 
   );
 };
 
-/* Sticker: tile rotate */
+/* Sticker — label rotate */
 export const Sticker: React.FC<{
   bg?: string; rotate?: number; text?: string; children?: React.ReactNode;
 }> = ({ bg = theme.colors.lime, rotate = -8, text, children }) => (
@@ -103,7 +109,7 @@ export const Sticker: React.FC<{
   }}>{children ?? text}</div>
 );
 
-/* TickerTape */
+/* TickerTape — running text */
 export const TickerTape: React.FC<{ text: string; speed?: number; bg?: string }> =
 ({ text, speed = 2.5, bg = theme.colors.ink }) => {
   const f = useCurrentFrame();
@@ -114,15 +120,14 @@ export const TickerTape: React.FC<{ text: string; speed?: number; bg?: string }>
       fontFamily: theme.fonts.mono, fontSize: 18, fontWeight: 700, letterSpacing: "0.25em",
       display: "flex", alignItems: "center", pointerEvents: "none",
       borderTop: theme.border }}>
-      <div style={{ whiteSpace: "nowrap", transform: `translateX(${offset}px)`,
-        paddingLeft: 20 }}>
+      <div style={{ whiteSpace: "nowrap", transform: `translateX(${offset}px)`, paddingLeft: 20 }}>
         {text} · {text} · {text} · {text} · {text} · {text} ·
       </div>
     </div>
   );
 };
 
-/* CornerReg: register mark */
+/* CornerReg — register marks di pojok */
 export const CornerReg: React.FC<{ pos: "tl" | "tr" | "bl" | "br" }> = ({ pos }) => {
   const map = {
     tl: { top: 60, left: 60, borderTop: "3px solid #0A0A0A", borderLeft: "3px solid #0A0A0A" },
