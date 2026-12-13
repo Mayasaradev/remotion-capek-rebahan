@@ -18,7 +18,7 @@ import { Meaning } from "./scenes/Meaning";
 import { Engineering } from "./scenes/Engineering";
 import { Closing } from "./scenes/Closing";
 import { GridPaper } from "./components";
-import { FPS, WIDTH, HEIGHT } from "./constants";
+import { FPS, WIDTH, HEIGHT, VO_DURATION_SEC } from "./constants";
 import { SCENE, DURATION_FRAMES } from "./scenes/timeline";
 import { theme } from "./theme";
 
@@ -43,7 +43,14 @@ const SCENES = [
 const IdroidFilm: React.FC = () => (
   <AbsoluteFill style={{ background: theme.colors.paper }}>
     <GridPaper />
-    <Audio src={staticFile("audio/mix.wav")} />
+
+    {/* Audio stack — ducking by static levels:
+        VO at 1.0, ambient+SFX bed at 0.35 (= ~-9 dB).
+        Ambient in mix.wav already at 0.30 gain → effective 0.10 under VO (~-20 dB).
+        SFX peaks at 0.7 in mix.wav → effective 0.245 → reads above bed, below VO. */}
+    <Audio src={staticFile("vo.wav")} volume={1.0} />
+    <Audio src={staticFile("audio/mix.wav")} volume={0.35} />
+
     {SCENES.map(({ key, comp: C }) => {
       const s = SCENE[key];
       return (

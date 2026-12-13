@@ -6,7 +6,8 @@
     "studio": "remotion studio src/index.ts",
     "render:draft": "remotion render src/index.ts Idroid out/draft.mp4 --codec=h264 --crf=23 --overwrite",
     "render:final": "remotion render src/index.ts Idroid out/final.mp4 --codec=h264 --crf=16 --image-format=png --overwrite",
-    "still:test": "remotion still src/index.ts Test out/test.png --frame=0 --overwrite"
+    "still:test": "remotion still src/index.ts Test out/test.png --frame=0 --overwrite",
+    "poster": "remotion still src/index.ts Idroid out/poster.png --frame=90 --overwrite"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

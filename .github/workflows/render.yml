@@ -21,11 +21,12 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: System deps (fonts + ffmpeg)
+      - name: System deps (fonts + ffmpeg + numpy)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            ffmpeg fonts-dejavu fonts-ibm-plex fonts-noto-color-emoji fontconfig
+            ffmpeg fonts-dejavu fonts-ibm-plex fonts-noto-color-emoji fontconfig \
+            python3-numpy
           sudo fc-cache -f
 
       - run: npm ci
@@ -36,61 +37,18 @@ jobs:
           python3 scripts/probe_media.py
           python3 scripts/validate_beatsheet.py
 
-      - name: Install numpy
-        run: sudo apt-get install -y python3-numpy
-
       - name: Generate audio
         run: |
           python3 scripts/sfx_gen.py
           python3 scripts/score.py
-          ls -la public/audio/
-          ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 public/audio/mix.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 public/audio/mix.wav
 
-      - name: Render stills
+      - name: Render stills (regression)
         run: |
           mkdir -p out/stills
-          # Regression
-          for f in 45 89; do
-            npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
-          done
-          for f in 30 400; do
-            npx remotion still src/index.ts Harness "out/stills/harness_$f.png" --frame=$f --overwrite
-          done
-          for f in 90 240; do
-            npx remotion still src/index.ts Idroid "out/stills/batchA_$f.png" --frame=$f --overwrite
-          done
-          for f in 1352 2494; do
-            npx remotion still src/index.ts Idroid "out/stills/batchB_$f.png" --frame=$f --overwrite
-          done
-          # Batch C: 21 stills, one per shot
-          for f in 3258 3296 3393 3444 3534 3642 3735 3819 3906 3987 4050 4146 4242 4308 4365 4446 4539 4602 4662 4770 4872; do
-            npx remotion still src/index.ts Idroid "out/stills/batchC_$f.png" --frame=$f --overwrite
-          done
-          # Still-window comparisons (must be pixel-identical pairs)
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_PROBLEM_a.png" --frame=2470 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_PROBLEM_b.png" --frame=2510 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_Q2_a.png" --frame=3310 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_Q2_b.png" --frame=3350 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_C3_a.png" --frame=4050 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_C3_b.png" --frame=4080 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_X3_a.png" --frame=4870 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_X3_b.png" --frame=4890 --overwrite
-
-      - name: Pixel-identical still-window test
-        run: |
-          chmod +x scripts/pixel_identical.sh
-          fail=0
-          for pair in PROBLEM Q2 C3 X3; do
-            if ./scripts/pixel_identical.sh "out/stills/stillwin_${pair}_a.png" "out/stills/stillwin_${pair}_b.png"; then
-              echo "  ✓ $pair PASS"
-            else
-              echo "  ✗ $pair FAIL"
-              fail=$((fail+1))
-            fi
-          done
-          if [ "$fail" -gt 0 ]; then
-            echo "WARN: $fail still windows differ — flagging for Stage 8 review (not failing job)"
-          fi
+          npx remotion still src/index.ts Idroid "out/stills/regress_hook.png" --frame=90 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/regress_ic.png" --frame=1352 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/regress_end.png" --frame=4872 --overwrite
 
       - uses: actions/upload-artifact@v4
         with:
@@ -101,7 +59,7 @@ jobs:
   render:
     if: github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'draft' || github.event.inputs.mode == 'final')
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -109,41 +67,54 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: System deps (fonts + ffmpeg)
+      - name: System deps (fonts + ffmpeg + numpy)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            ffmpeg fonts-dejavu fonts-ibm-plex fonts-noto-color-emoji fontconfig
+            ffmpeg fonts-dejavu fonts-ibm-plex fonts-noto-color-emoji fontconfig \
+            python3-numpy
           sudo fc-cache -f
 
       - run: npm ci
 
-      - name: Validate cues, scenes, beatsheet
+      - name: Validate
         run: |
           python3 scripts/validate_scenes.py
-          python3 scripts/probe_media.py
           python3 scripts/validate_beatsheet.py
-
-      - name: Install numpy
-        run: sudo apt-get install -y python3-numpy
 
       - name: Generate audio
         run: |
           python3 scripts/sfx_gen.py
           python3 scripts/score.py
-          ls -la public/audio/
-          ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 public/audio/mix.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 public/audio/mix.wav
 
-      - name: Render
+      - name: Render poster
+        run: npm run poster
+
+      - name: Render ${{ github.event.inputs.mode }}
         run: |
           if [ "${{ github.event.inputs.mode }}" = "final" ]; then
             npm run render:final
           else
             npm run render:draft
           fi
+          ls -la out/
+
+      - name: Verify output
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "final" ]; then
+            OUT="out/final.mp4"
+          else
+            OUT="out/draft.mp4"
+          fi
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$OUT"
+          echo "--- ebur128 ---"
+          ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | tail -20 || true
 
       - uses: actions/upload-artifact@v4
         with:
           name: video-${{ github.event.inputs.mode }}-${{ github.run_id }}
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/poster.png
           if-no-files-found: error

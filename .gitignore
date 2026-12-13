@@ -3,3 +3,7 @@ out
 .DS_Store
 *.log
 .remotion
+
+# generated audio (regen tiap workflow run)
+public/audio/mix_raw.wav
+public/audio/mix.wav
