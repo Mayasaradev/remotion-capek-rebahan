@@ -53,7 +53,7 @@ jobs:
         run: |
           mkdir -p out/stills
           npx remotion still src/index.ts Idroid "out/stills/regress_hook.png" --frame=60 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/regress_mid.png" --frame=2600 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/regress_mid.png" --frame=2715 --overwrite
           npx remotion still src/index.ts Idroid "out/stills/regress_end.png" --frame=4950 --overwrite
 
       - uses: actions/upload-artifact@v4
