@@ -39,12 +39,18 @@ jobs:
       - name: Render stills
         run: |
           mkdir -p out/stills
-          for f in 0 15 45 89; do
+          for f in 45 89; do
             npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
           done
-          for f in 30 120 260 400 480 530; do
+          for f in 30 400; do
             npx remotion still src/index.ts Harness "out/stills/harness_$f.png" --frame=$f --overwrite
           done
+          # Batch A: HOOK + REVEAL + WHAT — one still per shot (14)
+          for f in 6 21 51 90 153 240 324 396 468 558 630 744 864 966; do
+            npx remotion still src/index.ts Idroid "out/stills/batchA_$f.png" --frame=$f --overwrite
+          done
+          # Boundary check: first frame of placeholder (batch B)
+          npx remotion still src/index.ts Idroid "out/stills/batchB_placeholder.png" --frame=1500 --overwrite
 
       - uses: actions/upload-artifact@v4
         with:
