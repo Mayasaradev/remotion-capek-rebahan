@@ -13,7 +13,7 @@ jobs:
   stills:
     if: github.event_name == 'push' || github.event.inputs.mode == 'stills'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,11 +39,11 @@ jobs:
         run: |
           mkdir -p out/stills
           for f in 0 15 45 89; do
-            echo "--- Test frame $f ---"
             npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
           done
-          echo "--- Idroid end frame (DURATION wiring check) ---"
-          npx remotion still src/index.ts Idroid "out/stills/idroid_end.png" --frame=4900 --overwrite
+          for f in 30 120 260 400 480 530; do
+            npx remotion still src/index.ts Harness "out/stills/harness_$f.png" --frame=$f --overwrite
+          done
 
       - uses: actions/upload-artifact@v4
         with:

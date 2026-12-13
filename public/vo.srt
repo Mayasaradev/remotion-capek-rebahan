@@ -1,0 +1,223 @@
+1
+00:00:00,420 --> 00:00:02,640
+(Disalin oleh TurboScribe. Tingkatkan ke Tanpa Batas untuk menghapus pesan ini.) Bagaimana jika iPhone bisa berjalan tanpa iPhone?
+
+2
+00:00:03,380 --> 00:00:07,039
+Bagaimana jika sistem operasi iOS bisa dijalankan langsung
+
+3
+00:00:07,039 --> 00:00:08,020
+di perangkat Android?
+
+4
+00:00:09,080 --> 00:00:12,680
+Kedengarannya mustahil, namun ada sebuah proyek open source
+
+5
+00:00:12,680 --> 00:00:14,300
+yang sedang mencoba mewujudkannya.
+
+6
+00:00:14,960 --> 00:00:19,020
+Namanya adalah Idroid, sebuah proyek yang dikembangkan oleh
+
+7
+00:00:19,020 --> 00:00:19,480
+Tian.
+
+8
+00:00:20,060 --> 00:00:23,600
+Tapi tunggu dulu, ini bukan emulator iPhone biasa.
+
+9
+00:00:23,600 --> 00:00:27,580
+Idroid mencoba menjalankan perangkat lunak iOS di atas
+
+10
+00:00:27,580 --> 00:00:31,600
+lingkungan Android berbasis Linux tanpa menggunakan emulasi CPU
+
+11
+00:00:31,600 --> 00:00:33,500
+tradisional maupun mesin virtual.
+
+12
+00:00:34,440 --> 00:00:35,940
+Lalu, bagaimana caranya?
+
+13
+00:00:36,900 --> 00:00:40,660
+Jawabannya terletak pada sesuatu yang disebut lapisan kompatibilitas.
+
+14
+00:00:41,460 --> 00:00:44,420
+Di pusat proyek ini terdapat komponen bernama iColonel.
+
+15
+00:00:45,100 --> 00:00:48,320
+Tugasnya adalah menangkap sejumlah sistem call dari proses
+
+16
+00:00:48,320 --> 00:00:52,400
+iOS, kemudian menyediakan implementasi yang kompatibel dengan lingkungan
+
+17
+00:00:52,400 --> 00:00:52,720
+Linux.
+
+18
+00:00:53,580 --> 00:00:57,740
+Sedarhananya, iColonel bertindak seperti penerjemah antara dua dunia
+
+19
+00:00:57,740 --> 00:00:59,080
+sistem operasi yang berbeda.
+
+20
+00:00:59,360 --> 00:01:02,340
+Tapi menerjemahkan sistem call saja tidak cukup.
+
+21
+00:01:03,160 --> 00:01:05,480
+Bagaimana dengan aplikasi yang berjalan di dalamnya?
+
+22
+00:01:06,100 --> 00:01:09,700
+Idroid menggunakan proses linuk sungguhan untuk menjalankan program
+
+23
+00:01:09,700 --> 00:01:10,120
+iOS.
+
+24
+00:01:10,960 --> 00:01:14,240
+Proyek ini juga mengelola memori bersama, komunikasi antar
+
+25
+00:01:14,240 --> 00:01:17,840
+proses, mach ports, dan berbagai mekanisme internal sistem
+
+26
+00:01:17,840 --> 00:01:18,360
+operasi.
+
+27
+00:01:19,020 --> 00:01:21,240
+Namun, masih ada satu masalah besar.
+
+28
+00:01:21,240 --> 00:01:23,320
+Bagaimana dengan grafis?
+
+29
+00:01:23,920 --> 00:01:27,480
+iOS menggunakan teknologi grafis milik Apple bernama Metal.
+
+30
+00:01:28,080 --> 00:01:31,640
+Sementara itu, Android umumnya menggunakan Vulkan sebagai salah
+
+31
+00:01:31,640 --> 00:01:33,020
+satu antar muka grafisnya.
+
+32
+00:01:33,600 --> 00:01:35,600
+Bagaimana keduanya bisa saling memahami?
+
+33
+00:01:36,340 --> 00:01:39,880
+Idroid mencoba menjembat taninya melalui lapisan penerjemah grafis
+
+34
+00:01:39,880 --> 00:01:42,360
+yang mengubah operasi Metal menjadi operasi Vulkan.
+
+35
+00:01:43,020 --> 00:01:45,940
+Dengan kata lain, mereka mencoba membuat dua ekosistem
+
+36
+00:01:45,940 --> 00:01:47,740
+grafis yang berbeda bekerja bersama.
+
+37
+00:01:47,740 --> 00:01:51,740
+Lalu, apakah semua aplikasi iOS bisa berjalan di
+
+38
+00:01:51,740 --> 00:01:51,960
+Android?
+
+39
+00:01:52,920 --> 00:01:53,360
+Belum.
+
+40
+00:01:54,040 --> 00:01:57,280
+Proyek ini masih memiliki sejumlah keterbatasan, mulai dari
+
+41
+00:01:57,280 --> 00:02:02,160
+kompatibilitas aplikasi, jaringan, persyaratan perangkat keras, hingga dukungan
+
+42
+00:02:02,160 --> 00:02:02,600
+grafis.
+
+43
+00:02:03,080 --> 00:02:06,980
+Bahkan aplikasi App Store yang trend kripsi menghadirkan
+
+44
+00:02:06,980 --> 00:02:08,180
+tantangan tersendiri.
+
+45
+00:02:08,759 --> 00:02:13,140
+Karena berhasil menjalankan satu aplikasi bukan berarti seluruh
+
+46
+00:02:13,140 --> 00:02:15,100
+ekosistem iOS sudah kompatibel.
+
+47
+00:02:15,940 --> 00:02:18,200
+Lalu, mengapa proyek ini menarik?
+
+48
+00:02:18,800 --> 00:02:21,920
+Karena Idroid menunjukkan sesuatu yang luar biasa.
+
+49
+00:02:22,440 --> 00:02:25,360
+Sistem operasi tidak selalu harus menjadi dunia yang
+
+50
+00:02:25,360 --> 00:02:26,020
+terisolasi.
+
+51
+00:02:26,520 --> 00:02:29,840
+Dengan rekayasa perangkat lunak yang cukup kompleks, batasan
+
+52
+00:02:29,840 --> 00:02:33,540
+antara dua platform yang berbeda ternyata bisa dijembatani.
+
+53
+00:02:34,140 --> 00:02:36,960
+Dan mungkin pertanyaan yang lebih menarik, bukan lagi
+
+54
+00:02:36,960 --> 00:02:41,000
+apakah iOS bisa berjalan di Android, melayangkan batas
+
+55
+00:02:41,000 --> 00:02:44,020
+teknologi apa lagi yang bisa ditembus oleh para
+
+56
+00:02:44,020 --> 00:02:45,180
+engineer berikutnya?

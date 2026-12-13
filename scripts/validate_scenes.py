@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate cues ↔ scenes consistency. Exit 1 on any error."""
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -59,7 +60,7 @@ for s in scenes_sorted:
 last_end = scenes_sorted[-1]["_end"]
 print()
 print(f"Last scene end: {last_end:.3f}s")
-print(f"Expected DURATION: {round((last_end + 2.0) * 30)} frames @30fps")
+print(f"Expected DURATION: {math.ceil((last_end + 2.0) * 30)} frames @30fps")
 
 if errors:
     print("\nERRORS:", file=sys.stderr)
