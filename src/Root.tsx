@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition, AbsoluteFill, Sequence } from "remotion";
+import { Composition, AbsoluteFill, Sequence, Audio, staticFile } from "remotion";
 import { Test } from "./scenes/Test";
 import { Harness } from "./scenes/Harness";
 import { Hook } from "./scenes/Hook";
@@ -43,6 +43,7 @@ const SCENES = [
 const IdroidFilm: React.FC = () => (
   <AbsoluteFill style={{ background: theme.colors.paper }}>
     <GridPaper />
+    <Audio src={staticFile("audio/mix.wav")} />
     {SCENES.map(({ key, comp: C }) => {
       const s = SCENE[key];
       return (

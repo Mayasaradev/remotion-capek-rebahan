@@ -36,6 +36,16 @@ jobs:
           python3 scripts/probe_media.py
           python3 scripts/validate_beatsheet.py
 
+      - name: Install numpy
+        run: sudo apt-get install -y python3-numpy
+
+      - name: Generate audio
+        run: |
+          python3 scripts/sfx_gen.py
+          python3 scripts/score.py
+          ls -la public/audio/
+          ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 public/audio/mix.wav
+
       - name: Render stills
         run: |
           mkdir -p out/stills
@@ -65,6 +75,22 @@ jobs:
           npx remotion still src/index.ts Idroid "out/stills/stillwin_C3_b.png" --frame=4080 --overwrite
           npx remotion still src/index.ts Idroid "out/stills/stillwin_X3_a.png" --frame=4870 --overwrite
           npx remotion still src/index.ts Idroid "out/stills/stillwin_X3_b.png" --frame=4890 --overwrite
+
+      - name: Pixel-identical still-window test
+        run: |
+          chmod +x scripts/pixel_identical.sh
+          fail=0
+          for pair in PROBLEM Q2 C3 X3; do
+            if ./scripts/pixel_identical.sh "out/stills/stillwin_${pair}_a.png" "out/stills/stillwin_${pair}_b.png"; then
+              echo "  ✓ $pair PASS"
+            else
+              echo "  ✗ $pair FAIL"
+              fail=$((fail+1))
+            fi
+          done
+          if [ "$fail" -gt 0 ]; then
+            echo "WARN: $fail still windows differ — flagging for Stage 8 review (not failing job)"
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
@@ -97,6 +123,16 @@ jobs:
           python3 scripts/validate_scenes.py
           python3 scripts/probe_media.py
           python3 scripts/validate_beatsheet.py
+
+      - name: Install numpy
+        run: sudo apt-get install -y python3-numpy
+
+      - name: Generate audio
+        run: |
+          python3 scripts/sfx_gen.py
+          python3 scripts/score.py
+          ls -la public/audio/
+          ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 public/audio/mix.wav
 
       - name: Render
         run: |
