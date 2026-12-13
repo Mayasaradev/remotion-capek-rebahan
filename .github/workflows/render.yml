@@ -30,23 +30,20 @@ jobs:
 
       - run: npm ci
 
-      - name: Probe VO
+      - name: Validate cues & scenes
         run: |
-          if [ -f public/vo.wav ]; then
-            ffprobe -v error -show_entries format=duration -of csv=p=0 public/vo.wav || true
-          else
-            echo "WARN: public/vo.wav tidak ada di repo"
-          fi
+          python3 scripts/validate_scenes.py
+          python3 scripts/probe_media.py
 
       - name: Render stills
         run: |
           mkdir -p out/stills
-          # Test = 90 frame, jadi 0..89. Pakai fraksi durasi supaya aman kalau durasi berubah.
-          LAST=89
-          for f in 0 15 45 $LAST; do
-            echo "--- frame $f ---"
+          for f in 0 15 45 89; do
+            echo "--- Test frame $f ---"
             npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
           done
+          echo "--- Idroid end frame (DURATION wiring check) ---"
+          npx remotion still src/index.ts Idroid "out/stills/idroid_end.png" --frame=4900 --overwrite
 
       - uses: actions/upload-artifact@v4
         with:
@@ -73,6 +70,11 @@ jobs:
           sudo fc-cache -f
 
       - run: npm ci
+
+      - name: Validate cues & scenes
+        run: |
+          python3 scripts/validate_scenes.py
+          python3 scripts/probe_media.py
 
       - name: Render
         run: |

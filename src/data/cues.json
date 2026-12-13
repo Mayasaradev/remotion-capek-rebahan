@@ -1,0 +1,394 @@
+[
+  {
+    "id": 1,
+    "start": 0.42,
+    "end": 2.64,
+    "dur": 2.22,
+    "text": "Bagaimana jika iPhone bisa berjalan tanpa iPhone?"
+  },
+  {
+    "id": 2,
+    "start": 3.38,
+    "end": 7.039,
+    "dur": 3.659,
+    "text": "Bagaimana jika sistem operasi iOS bisa dijalankan langsung"
+  },
+  {
+    "id": 3,
+    "start": 7.039,
+    "end": 8.02,
+    "dur": 0.981,
+    "text": "di perangkat Android?"
+  },
+  {
+    "id": 4,
+    "start": 9.08,
+    "end": 12.68,
+    "dur": 3.6,
+    "text": "Kedengarannya mustahil, namun ada sebuah proyek open source"
+  },
+  {
+    "id": 5,
+    "start": 12.68,
+    "end": 14.3,
+    "dur": 1.62,
+    "text": "yang sedang mencoba mewujudkannya."
+  },
+  {
+    "id": 6,
+    "start": 14.96,
+    "end": 19.02,
+    "dur": 4.06,
+    "text": "Namanya adalah Idroid, sebuah proyek yang dikembangkan oleh"
+  },
+  {
+    "id": 7,
+    "start": 19.02,
+    "end": 19.48,
+    "dur": 0.46,
+    "text": "Tian."
+  },
+  {
+    "id": 8,
+    "start": 20.06,
+    "end": 23.6,
+    "dur": 3.54,
+    "text": "Tapi tunggu dulu, ini bukan emulator iPhone biasa."
+  },
+  {
+    "id": 9,
+    "start": 23.6,
+    "end": 27.58,
+    "dur": 3.98,
+    "text": "Idroid mencoba menjalankan perangkat lunak iOS di atas"
+  },
+  {
+    "id": 10,
+    "start": 27.58,
+    "end": 31.6,
+    "dur": 4.02,
+    "text": "lingkungan Android berbasis Linux tanpa menggunakan emulasi CPU"
+  },
+  {
+    "id": 11,
+    "start": 31.6,
+    "end": 33.5,
+    "dur": 1.9,
+    "text": "tradisional maupun mesin virtual."
+  },
+  {
+    "id": 12,
+    "start": 34.44,
+    "end": 35.94,
+    "dur": 1.5,
+    "text": "Lalu, bagaimana caranya?"
+  },
+  {
+    "id": 13,
+    "start": 36.9,
+    "end": 40.66,
+    "dur": 3.76,
+    "text": "Jawabannya terletak pada sesuatu yang disebut lapisan kompatibilitas."
+  },
+  {
+    "id": 14,
+    "start": 41.46,
+    "end": 44.42,
+    "dur": 2.96,
+    "text": "Di pusat proyek ini terdapat komponen bernama iColonel."
+  },
+  {
+    "id": 15,
+    "start": 45.1,
+    "end": 48.32,
+    "dur": 3.22,
+    "text": "Tugasnya adalah menangkap sejumlah sistem call dari proses"
+  },
+  {
+    "id": 16,
+    "start": 48.32,
+    "end": 52.4,
+    "dur": 4.08,
+    "text": "iOS, kemudian menyediakan implementasi yang kompatibel dengan lingkungan"
+  },
+  {
+    "id": 17,
+    "start": 52.4,
+    "end": 52.72,
+    "dur": 0.32,
+    "text": "Linux."
+  },
+  {
+    "id": 18,
+    "start": 53.58,
+    "end": 57.74,
+    "dur": 4.16,
+    "text": "Sedarhananya, iColonel bertindak seperti penerjemah antara dua dunia"
+  },
+  {
+    "id": 19,
+    "start": 57.74,
+    "end": 59.08,
+    "dur": 1.34,
+    "text": "sistem operasi yang berbeda."
+  },
+  {
+    "id": 20,
+    "start": 59.36,
+    "end": 62.34,
+    "dur": 2.98,
+    "text": "Tapi menerjemahkan sistem call saja tidak cukup."
+  },
+  {
+    "id": 21,
+    "start": 63.16,
+    "end": 65.48,
+    "dur": 2.32,
+    "text": "Bagaimana dengan aplikasi yang berjalan di dalamnya?"
+  },
+  {
+    "id": 22,
+    "start": 66.1,
+    "end": 69.7,
+    "dur": 3.6,
+    "text": "Idroid menggunakan proses linuk sungguhan untuk menjalankan program"
+  },
+  {
+    "id": 23,
+    "start": 69.7,
+    "end": 70.12,
+    "dur": 0.42,
+    "text": "iOS."
+  },
+  {
+    "id": 24,
+    "start": 70.96,
+    "end": 74.24,
+    "dur": 3.28,
+    "text": "Proyek ini juga mengelola memori bersama, komunikasi antar"
+  },
+  {
+    "id": 25,
+    "start": 74.24,
+    "end": 77.84,
+    "dur": 3.6,
+    "text": "proses, mach ports, dan berbagai mekanisme internal sistem"
+  },
+  {
+    "id": 26,
+    "start": 77.84,
+    "end": 78.36,
+    "dur": 0.52,
+    "text": "operasi."
+  },
+  {
+    "id": 27,
+    "start": 79.02,
+    "end": 81.24,
+    "dur": 2.22,
+    "text": "Namun, masih ada satu masalah besar."
+  },
+  {
+    "id": 28,
+    "start": 81.24,
+    "end": 83.32,
+    "dur": 2.08,
+    "text": "Bagaimana dengan grafis?"
+  },
+  {
+    "id": 29,
+    "start": 83.92,
+    "end": 87.48,
+    "dur": 3.56,
+    "text": "iOS menggunakan teknologi grafis milik Apple bernama Metal."
+  },
+  {
+    "id": 30,
+    "start": 88.08,
+    "end": 91.64,
+    "dur": 3.56,
+    "text": "Sementara itu, Android umumnya menggunakan Vulkan sebagai salah"
+  },
+  {
+    "id": 31,
+    "start": 91.64,
+    "end": 93.02,
+    "dur": 1.38,
+    "text": "satu antar muka grafisnya."
+  },
+  {
+    "id": 32,
+    "start": 93.6,
+    "end": 95.6,
+    "dur": 2.0,
+    "text": "Bagaimana keduanya bisa saling memahami?"
+  },
+  {
+    "id": 33,
+    "start": 96.34,
+    "end": 99.88,
+    "dur": 3.54,
+    "text": "Idroid mencoba menjembat taninya melalui lapisan penerjemah grafis"
+  },
+  {
+    "id": 34,
+    "start": 99.88,
+    "end": 102.36,
+    "dur": 2.48,
+    "text": "yang mengubah operasi Metal menjadi operasi Vulkan."
+  },
+  {
+    "id": 35,
+    "start": 103.02,
+    "end": 105.94,
+    "dur": 2.92,
+    "text": "Dengan kata lain, mereka mencoba membuat dua ekosistem"
+  },
+  {
+    "id": 36,
+    "start": 105.94,
+    "end": 107.74,
+    "dur": 1.8,
+    "text": "grafis yang berbeda bekerja bersama."
+  },
+  {
+    "id": 37,
+    "start": 107.74,
+    "end": 111.74,
+    "dur": 4.0,
+    "text": "Lalu, apakah semua aplikasi iOS bisa berjalan di"
+  },
+  {
+    "id": 38,
+    "start": 111.74,
+    "end": 111.96,
+    "dur": 0.22,
+    "text": "Android?"
+  },
+  {
+    "id": 39,
+    "start": 112.92,
+    "end": 113.36,
+    "dur": 0.44,
+    "text": "Belum."
+  },
+  {
+    "id": 40,
+    "start": 114.04,
+    "end": 117.28,
+    "dur": 3.24,
+    "text": "Proyek ini masih memiliki sejumlah keterbatasan, mulai dari"
+  },
+  {
+    "id": 41,
+    "start": 117.28,
+    "end": 122.16,
+    "dur": 4.88,
+    "text": "kompatibilitas aplikasi, jaringan, persyaratan perangkat keras, hingga dukungan"
+  },
+  {
+    "id": 42,
+    "start": 122.16,
+    "end": 122.6,
+    "dur": 0.44,
+    "text": "grafis."
+  },
+  {
+    "id": 43,
+    "start": 123.08,
+    "end": 126.98,
+    "dur": 3.9,
+    "text": "Bahkan aplikasi App Store yang trend kripsi menghadirkan"
+  },
+  {
+    "id": 44,
+    "start": 126.98,
+    "end": 128.18,
+    "dur": 1.2,
+    "text": "tantangan tersendiri."
+  },
+  {
+    "id": 45,
+    "start": 128.759,
+    "end": 133.14,
+    "dur": 4.381,
+    "text": "Karena berhasil menjalankan satu aplikasi bukan berarti seluruh"
+  },
+  {
+    "id": 46,
+    "start": 133.14,
+    "end": 135.1,
+    "dur": 1.96,
+    "text": "ekosistem iOS sudah kompatibel."
+  },
+  {
+    "id": 47,
+    "start": 135.94,
+    "end": 138.2,
+    "dur": 2.26,
+    "text": "Lalu, mengapa proyek ini menarik?"
+  },
+  {
+    "id": 48,
+    "start": 138.8,
+    "end": 141.92,
+    "dur": 3.12,
+    "text": "Karena Idroid menunjukkan sesuatu yang luar biasa."
+  },
+  {
+    "id": 49,
+    "start": 142.44,
+    "end": 145.36,
+    "dur": 2.92,
+    "text": "Sistem operasi tidak selalu harus menjadi dunia yang"
+  },
+  {
+    "id": 50,
+    "start": 145.36,
+    "end": 146.02,
+    "dur": 0.66,
+    "text": "terisolasi."
+  },
+  {
+    "id": 51,
+    "start": 146.52,
+    "end": 149.84,
+    "dur": 3.32,
+    "text": "Dengan rekayasa perangkat lunak yang cukup kompleks, batasan"
+  },
+  {
+    "id": 52,
+    "start": 149.84,
+    "end": 153.54,
+    "dur": 3.7,
+    "text": "antara dua platform yang berbeda ternyata bisa dijembatani."
+  },
+  {
+    "id": 53,
+    "start": 154.14,
+    "end": 156.96,
+    "dur": 2.82,
+    "text": "Dan mungkin pertanyaan yang lebih menarik, bukan lagi"
+  },
+  {
+    "id": 54,
+    "start": 156.96,
+    "end": 161.0,
+    "dur": 4.04,
+    "text": "apakah iOS bisa berjalan di Android, melayangkan batas"
+  },
+  {
+    "id": 55,
+    "start": 161.0,
+    "end": 164.02,
+    "dur": 3.02,
+    "text": "teknologi apa lagi yang bisa ditembus oleh para"
+  },
+  {
+    "id": 56,
+    "start": 164.02,
+    "end": 165.18,
+    "dur": 1.16,
+    "text": "engineer berikutnya?"
+  }
+]

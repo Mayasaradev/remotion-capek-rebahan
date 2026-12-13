@@ -1,0 +1,17 @@
+[
+  { "id": "HOOK",          "title": "iPhone tanpa iPhone",       "cues": [1, 2, 3] },
+  { "id": "REVEAL",        "title": "Idroid by Tian",            "cues": [4, 5, 6, 7] },
+  { "id": "WHAT",          "title": "Bukan emulator",            "cues": [8, 9, 10, 11] },
+  { "id": "LAYER_INTRO",   "title": "Lapisan kompatibilitas",    "cues": [12, 13] },
+  { "id": "ICOLONEL",      "title": "iColonel",                  "cues": [14, 15, 16, 17, 18, 19] },
+  { "id": "PROCESS",       "title": "Proses Linux",              "cues": [20, 21, 22, 23, 24, 25, 26] },
+  { "id": "PROBLEM",       "title": "Grafis?",                   "cues": [27, 28] },
+  { "id": "METAL_VULKAN",  "title": "Metal vs Vulkan",           "cues": [29, 30, 31, 32] },
+  { "id": "BRIDGE",        "title": "Terjemahan grafis",         "cues": [33, 34, 35, 36] },
+  { "id": "QUESTION",      "title": "Semua app?",                "cues": [37, 38, 39] },
+  { "id": "LIMITS",        "title": "Keterbatasan",              "cues": [40, 41, 42, 43, 44] },
+  { "id": "CAVEAT",        "title": "Satu app ≠ ekosistem",      "cues": [45, 46] },
+  { "id": "MEANING",       "title": "OS tidak terisolasi",       "cues": [47, 48, 49, 50] },
+  { "id": "ENGINEERING",   "title": "Rekayasa jembatani",        "cues": [51, 52] },
+  { "id": "CLOSING",       "title": "Batas berikutnya",          "cues": [53, 54, 55, 56] }
+]
