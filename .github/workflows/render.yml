@@ -30,10 +30,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Validate cues & scenes
+      - name: Validate cues, scenes, beatsheet
         run: |
           python3 scripts/validate_scenes.py
           python3 scripts/probe_media.py
+          python3 scripts/validate_beatsheet.py
 
       - name: Render stills
         run: |
@@ -71,10 +72,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Validate cues & scenes
+      - name: Validate cues, scenes, beatsheet
         run: |
           python3 scripts/validate_scenes.py
           python3 scripts/probe_media.py
+          python3 scripts/validate_beatsheet.py
 
       - name: Render
         run: |
