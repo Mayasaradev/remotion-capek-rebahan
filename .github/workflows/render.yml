@@ -39,25 +39,32 @@ jobs:
       - name: Render stills
         run: |
           mkdir -p out/stills
+          # Regression
           for f in 45 89; do
             npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
           done
           for f in 30 400; do
             npx remotion still src/index.ts Harness "out/stills/harness_$f.png" --frame=$f --overwrite
           done
-          # Batch A (kept trimmed — 4 key frames)
-          for f in 90 240 468 744; do
+          for f in 90 240; do
             npx remotion still src/index.ts Idroid "out/stills/batchA_$f.png" --frame=$f --overwrite
           done
-          # Batch B: 24 stills, one per shot
-          for f in 1096 1164 1222 1352 1432 1522 1652 1762 1862 1970 2138 2258 2346 2418 2494 2620 2714 2776 2866 2998 3080 3152 3218; do
+          for f in 1352 2494; do
             npx remotion still src/index.ts Idroid "out/stills/batchB_$f.png" --frame=$f --overwrite
           done
-          # Still window check (PROBLEM 2460-2520) — two samples inside window
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_2470.png" --frame=2470 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/stillwin_2510.png" --frame=2510 --overwrite
-          # Boundary check: placeholder batch C
-          npx remotion still src/index.ts Idroid "out/stills/batchC_placeholder.png" --frame=3300 --overwrite
+          # Batch C: 21 stills, one per shot
+          for f in 3258 3296 3393 3444 3534 3642 3735 3819 3906 3987 4050 4146 4242 4308 4365 4446 4539 4602 4662 4770 4872; do
+            npx remotion still src/index.ts Idroid "out/stills/batchC_$f.png" --frame=$f --overwrite
+          done
+          # Still-window comparisons (must be pixel-identical pairs)
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_PROBLEM_a.png" --frame=2470 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_PROBLEM_b.png" --frame=2510 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_Q2_a.png" --frame=3310 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_Q2_b.png" --frame=3350 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_C3_a.png" --frame=4050 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_C3_b.png" --frame=4080 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_X3_a.png" --frame=4870 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/stillwin_X3_b.png" --frame=4890 --overwrite
 
       - uses: actions/upload-artifact@v4
         with:

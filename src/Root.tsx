@@ -11,7 +11,13 @@ import { Process } from "./scenes/Process";
 import { Problem } from "./scenes/Problem";
 import { MetalVulkan } from "./scenes/MetalVulkan";
 import { Bridge } from "./scenes/Bridge";
-import { GridPaper, Placeholder } from "./components";
+import { Question } from "./scenes/Question";
+import { Limits } from "./scenes/Limits";
+import { Caveat } from "./scenes/Caveat";
+import { Meaning } from "./scenes/Meaning";
+import { Engineering } from "./scenes/Engineering";
+import { Closing } from "./scenes/Closing";
+import { GridPaper } from "./components";
 import { FPS, WIDTH, HEIGHT } from "./constants";
 import { SCENE, DURATION_FRAMES } from "./scenes/timeline";
 import { theme } from "./theme";
@@ -26,6 +32,12 @@ const SCENES = [
   { key: "PROBLEM", comp: Problem },
   { key: "METAL_VULKAN", comp: MetalVulkan },
   { key: "BRIDGE", comp: Bridge },
+  { key: "QUESTION", comp: Question },
+  { key: "LIMITS", comp: Limits },
+  { key: "CAVEAT", comp: Caveat },
+  { key: "MEANING", comp: Meaning },
+  { key: "ENGINEERING", comp: Engineering },
+  { key: "CLOSING", comp: Closing },
 ] as const;
 
 const IdroidFilm: React.FC = () => (
@@ -39,9 +51,6 @@ const IdroidFilm: React.FC = () => (
         </Sequence>
       );
     })}
-    <Sequence from={SCENE.QUESTION.start} durationInFrames={DURATION_FRAMES - SCENE.QUESTION.start}>
-      <Placeholder text="batch C · stage 7" />
-    </Sequence>
   </AbsoluteFill>
 );
 
