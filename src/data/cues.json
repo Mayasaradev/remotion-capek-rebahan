@@ -1,394 +1,394 @@
 [
   {
-    "id": 1,
-    "start": 0.42,
-    "end": 2.64,
+    "start": 0.0,
+    "end": 2.22,
+    "text": "Bagaimana jika iPhone bisa berjalan tanpa iPhone?",
     "dur": 2.22,
-    "text": "Bagaimana jika iPhone bisa berjalan tanpa iPhone?"
+    "id": 1
   },
   {
-    "id": 2,
-    "start": 3.38,
-    "end": 7.039,
+    "start": 2.96,
+    "end": 6.619,
+    "text": "Bagaimana jika sistem operasi iOS bisa dijalankan langsung",
     "dur": 3.659,
-    "text": "Bagaimana jika sistem operasi iOS bisa dijalankan langsung"
+    "id": 2
   },
   {
-    "id": 3,
-    "start": 7.039,
-    "end": 8.02,
+    "start": 6.619,
+    "end": 7.6,
+    "text": "di perangkat Android?",
     "dur": 0.981,
-    "text": "di perangkat Android?"
+    "id": 3
   },
   {
-    "id": 4,
-    "start": 9.08,
-    "end": 12.68,
+    "start": 8.66,
+    "end": 12.26,
+    "text": "Kedengarannya mustahil, namun ada sebuah proyek open source",
     "dur": 3.6,
-    "text": "Kedengarannya mustahil, namun ada sebuah proyek open source"
+    "id": 4
   },
   {
-    "id": 5,
-    "start": 12.68,
-    "end": 14.3,
+    "start": 12.26,
+    "end": 13.88,
+    "text": "yang sedang mencoba mewujudkannya.",
     "dur": 1.62,
-    "text": "yang sedang mencoba mewujudkannya."
+    "id": 5
   },
   {
-    "id": 6,
-    "start": 14.96,
-    "end": 19.02,
+    "start": 14.54,
+    "end": 18.6,
+    "text": "Namanya adalah Idroid, sebuah proyek yang dikembangkan oleh",
     "dur": 4.06,
-    "text": "Namanya adalah Idroid, sebuah proyek yang dikembangkan oleh"
+    "id": 6
   },
   {
-    "id": 7,
-    "start": 19.02,
-    "end": 19.48,
+    "start": 18.6,
+    "end": 19.06,
+    "text": "Tian.",
     "dur": 0.46,
-    "text": "Tian."
+    "id": 7
   },
   {
-    "id": 8,
-    "start": 20.06,
-    "end": 23.6,
+    "start": 19.64,
+    "end": 23.18,
+    "text": "Tapi tunggu dulu, ini bukan emulator iPhone biasa.",
     "dur": 3.54,
-    "text": "Tapi tunggu dulu, ini bukan emulator iPhone biasa."
+    "id": 8
   },
   {
-    "id": 9,
-    "start": 23.6,
-    "end": 27.58,
+    "start": 23.18,
+    "end": 27.16,
+    "text": "Idroid mencoba menjalankan perangkat lunak iOS di atas",
     "dur": 3.98,
-    "text": "Idroid mencoba menjalankan perangkat lunak iOS di atas"
+    "id": 9
   },
   {
-    "id": 10,
-    "start": 27.58,
-    "end": 31.6,
+    "start": 27.16,
+    "end": 31.18,
+    "text": "lingkungan Android berbasis Linux tanpa menggunakan emulasi CPU",
     "dur": 4.02,
-    "text": "lingkungan Android berbasis Linux tanpa menggunakan emulasi CPU"
+    "id": 10
   },
   {
-    "id": 11,
-    "start": 31.6,
-    "end": 33.5,
+    "start": 31.18,
+    "end": 33.08,
+    "text": "tradisional maupun mesin virtual.",
     "dur": 1.9,
-    "text": "tradisional maupun mesin virtual."
+    "id": 11
   },
   {
-    "id": 12,
-    "start": 34.44,
-    "end": 35.94,
+    "start": 34.02,
+    "end": 35.52,
+    "text": "Lalu, bagaimana caranya?",
     "dur": 1.5,
-    "text": "Lalu, bagaimana caranya?"
+    "id": 12
   },
   {
-    "id": 13,
-    "start": 36.9,
-    "end": 40.66,
+    "start": 36.48,
+    "end": 40.24,
+    "text": "Jawabannya terletak pada sesuatu yang disebut lapisan kompatibilitas.",
     "dur": 3.76,
-    "text": "Jawabannya terletak pada sesuatu yang disebut lapisan kompatibilitas."
+    "id": 13
   },
   {
-    "id": 14,
-    "start": 41.46,
-    "end": 44.42,
+    "start": 41.04,
+    "end": 44.0,
+    "text": "Di pusat proyek ini terdapat komponen bernama iColonel.",
     "dur": 2.96,
-    "text": "Di pusat proyek ini terdapat komponen bernama iColonel."
+    "id": 14
   },
   {
-    "id": 15,
-    "start": 45.1,
-    "end": 48.32,
+    "start": 44.68,
+    "end": 47.9,
+    "text": "Tugasnya adalah menangkap sejumlah sistem call dari proses",
     "dur": 3.22,
-    "text": "Tugasnya adalah menangkap sejumlah sistem call dari proses"
+    "id": 15
   },
   {
-    "id": 16,
-    "start": 48.32,
-    "end": 52.4,
+    "start": 47.9,
+    "end": 51.98,
+    "text": "iOS, kemudian menyediakan implementasi yang kompatibel dengan lingkungan",
     "dur": 4.08,
-    "text": "iOS, kemudian menyediakan implementasi yang kompatibel dengan lingkungan"
+    "id": 16
   },
   {
-    "id": 17,
-    "start": 52.4,
-    "end": 52.72,
+    "start": 51.98,
+    "end": 52.3,
+    "text": "Linux.",
     "dur": 0.32,
-    "text": "Linux."
+    "id": 17
   },
   {
-    "id": 18,
-    "start": 53.58,
-    "end": 57.74,
+    "start": 53.16,
+    "end": 57.32,
+    "text": "Sedarhananya, iColonel bertindak seperti penerjemah antara dua dunia",
     "dur": 4.16,
-    "text": "Sedarhananya, iColonel bertindak seperti penerjemah antara dua dunia"
+    "id": 18
   },
   {
-    "id": 19,
-    "start": 57.74,
-    "end": 59.08,
+    "start": 57.32,
+    "end": 58.66,
+    "text": "sistem operasi yang berbeda.",
     "dur": 1.34,
-    "text": "sistem operasi yang berbeda."
+    "id": 19
   },
   {
-    "id": 20,
-    "start": 59.36,
-    "end": 62.34,
+    "start": 58.94,
+    "end": 61.92,
+    "text": "Tapi menerjemahkan sistem call saja tidak cukup.",
     "dur": 2.98,
-    "text": "Tapi menerjemahkan sistem call saja tidak cukup."
+    "id": 20
   },
   {
-    "id": 21,
-    "start": 63.16,
-    "end": 65.48,
+    "start": 62.74,
+    "end": 65.06,
+    "text": "Bagaimana dengan aplikasi yang berjalan di dalamnya?",
     "dur": 2.32,
-    "text": "Bagaimana dengan aplikasi yang berjalan di dalamnya?"
+    "id": 21
   },
   {
-    "id": 22,
-    "start": 66.1,
+    "start": 65.68,
+    "end": 69.28,
+    "text": "Idroid menggunakan proses linuk sungguhan untuk menjalankan program",
+    "dur": 3.6,
+    "id": 22
+  },
+  {
+    "start": 69.28,
     "end": 69.7,
-    "dur": 3.6,
-    "text": "Idroid menggunakan proses linuk sungguhan untuk menjalankan program"
-  },
-  {
-    "id": 23,
-    "start": 69.7,
-    "end": 70.12,
+    "text": "iOS.",
     "dur": 0.42,
-    "text": "iOS."
+    "id": 23
   },
   {
-    "id": 24,
-    "start": 70.96,
-    "end": 74.24,
+    "start": 70.54,
+    "end": 73.82,
+    "text": "Proyek ini juga mengelola memori bersama, komunikasi antar",
     "dur": 3.28,
-    "text": "Proyek ini juga mengelola memori bersama, komunikasi antar"
+    "id": 24
   },
   {
-    "id": 25,
-    "start": 74.24,
-    "end": 77.84,
+    "start": 73.82,
+    "end": 77.42,
+    "text": "proses, mach ports, dan berbagai mekanisme internal sistem",
     "dur": 3.6,
-    "text": "proses, mach ports, dan berbagai mekanisme internal sistem"
+    "id": 25
   },
   {
-    "id": 26,
-    "start": 77.84,
-    "end": 78.36,
+    "start": 77.42,
+    "end": 77.94,
+    "text": "operasi.",
     "dur": 0.52,
-    "text": "operasi."
+    "id": 26
   },
   {
-    "id": 27,
-    "start": 79.02,
-    "end": 81.24,
+    "start": 78.6,
+    "end": 80.82,
+    "text": "Namun, masih ada satu masalah besar.",
     "dur": 2.22,
-    "text": "Namun, masih ada satu masalah besar."
+    "id": 27
   },
   {
-    "id": 28,
-    "start": 81.24,
-    "end": 83.32,
+    "start": 80.82,
+    "end": 82.9,
+    "text": "Bagaimana dengan grafis?",
     "dur": 2.08,
-    "text": "Bagaimana dengan grafis?"
+    "id": 28
   },
   {
-    "id": 29,
-    "start": 83.92,
-    "end": 87.48,
+    "start": 83.5,
+    "end": 87.06,
+    "text": "iOS menggunakan teknologi grafis milik Apple bernama Metal.",
     "dur": 3.56,
-    "text": "iOS menggunakan teknologi grafis milik Apple bernama Metal."
+    "id": 29
   },
   {
-    "id": 30,
-    "start": 88.08,
-    "end": 91.64,
+    "start": 87.66,
+    "end": 91.22,
+    "text": "Sementara itu, Android umumnya menggunakan Vulkan sebagai salah",
     "dur": 3.56,
-    "text": "Sementara itu, Android umumnya menggunakan Vulkan sebagai salah"
+    "id": 30
   },
   {
-    "id": 31,
-    "start": 91.64,
-    "end": 93.02,
+    "start": 91.22,
+    "end": 92.6,
+    "text": "satu antar muka grafisnya.",
     "dur": 1.38,
-    "text": "satu antar muka grafisnya."
+    "id": 31
   },
   {
-    "id": 32,
-    "start": 93.6,
-    "end": 95.6,
+    "start": 93.18,
+    "end": 95.18,
+    "text": "Bagaimana keduanya bisa saling memahami?",
     "dur": 2.0,
-    "text": "Bagaimana keduanya bisa saling memahami?"
+    "id": 32
   },
   {
-    "id": 33,
-    "start": 96.34,
-    "end": 99.88,
+    "start": 95.92,
+    "end": 99.46,
+    "text": "Idroid mencoba menjembat taninya melalui lapisan penerjemah grafis",
     "dur": 3.54,
-    "text": "Idroid mencoba menjembat taninya melalui lapisan penerjemah grafis"
+    "id": 33
   },
   {
-    "id": 34,
-    "start": 99.88,
-    "end": 102.36,
+    "start": 99.46,
+    "end": 101.94,
+    "text": "yang mengubah operasi Metal menjadi operasi Vulkan.",
     "dur": 2.48,
-    "text": "yang mengubah operasi Metal menjadi operasi Vulkan."
+    "id": 34
   },
   {
-    "id": 35,
-    "start": 103.02,
-    "end": 105.94,
+    "start": 102.6,
+    "end": 105.52,
+    "text": "Dengan kata lain, mereka mencoba membuat dua ekosistem",
     "dur": 2.92,
-    "text": "Dengan kata lain, mereka mencoba membuat dua ekosistem"
+    "id": 35
   },
   {
-    "id": 36,
-    "start": 105.94,
-    "end": 107.74,
+    "start": 105.52,
+    "end": 107.32,
+    "text": "grafis yang berbeda bekerja bersama.",
     "dur": 1.8,
-    "text": "grafis yang berbeda bekerja bersama."
+    "id": 36
   },
   {
-    "id": 37,
-    "start": 107.74,
-    "end": 111.74,
+    "start": 107.32,
+    "end": 111.32,
+    "text": "Lalu, apakah semua aplikasi iOS bisa berjalan di",
     "dur": 4.0,
-    "text": "Lalu, apakah semua aplikasi iOS bisa berjalan di"
+    "id": 37
   },
   {
-    "id": 38,
-    "start": 111.74,
-    "end": 111.96,
+    "start": 111.32,
+    "end": 111.54,
+    "text": "Android?",
     "dur": 0.22,
-    "text": "Android?"
+    "id": 38
   },
   {
-    "id": 39,
-    "start": 112.92,
-    "end": 113.36,
+    "start": 112.5,
+    "end": 112.94,
+    "text": "Belum.",
     "dur": 0.44,
-    "text": "Belum."
+    "id": 39
   },
   {
-    "id": 40,
-    "start": 114.04,
-    "end": 117.28,
+    "start": 113.62,
+    "end": 116.86,
+    "text": "Proyek ini masih memiliki sejumlah keterbatasan, mulai dari",
     "dur": 3.24,
-    "text": "Proyek ini masih memiliki sejumlah keterbatasan, mulai dari"
+    "id": 40
   },
   {
-    "id": 41,
-    "start": 117.28,
-    "end": 122.16,
+    "start": 116.86,
+    "end": 121.74,
+    "text": "kompatibilitas aplikasi, jaringan, persyaratan perangkat keras, hingga dukungan",
     "dur": 4.88,
-    "text": "kompatibilitas aplikasi, jaringan, persyaratan perangkat keras, hingga dukungan"
+    "id": 41
   },
   {
-    "id": 42,
-    "start": 122.16,
-    "end": 122.6,
+    "start": 121.74,
+    "end": 122.18,
+    "text": "grafis.",
     "dur": 0.44,
-    "text": "grafis."
+    "id": 42
   },
   {
-    "id": 43,
-    "start": 123.08,
-    "end": 126.98,
+    "start": 122.66,
+    "end": 126.56,
+    "text": "Bahkan aplikasi App Store yang trend kripsi menghadirkan",
     "dur": 3.9,
-    "text": "Bahkan aplikasi App Store yang trend kripsi menghadirkan"
+    "id": 43
   },
   {
-    "id": 44,
-    "start": 126.98,
-    "end": 128.18,
+    "start": 126.56,
+    "end": 127.76,
+    "text": "tantangan tersendiri.",
     "dur": 1.2,
-    "text": "tantangan tersendiri."
+    "id": 44
   },
   {
-    "id": 45,
-    "start": 128.759,
-    "end": 133.14,
+    "start": 128.339,
+    "end": 132.72,
+    "text": "Karena berhasil menjalankan satu aplikasi bukan berarti seluruh",
     "dur": 4.381,
-    "text": "Karena berhasil menjalankan satu aplikasi bukan berarti seluruh"
+    "id": 45
   },
   {
-    "id": 46,
-    "start": 133.14,
-    "end": 135.1,
+    "start": 132.72,
+    "end": 134.68,
+    "text": "ekosistem iOS sudah kompatibel.",
     "dur": 1.96,
-    "text": "ekosistem iOS sudah kompatibel."
+    "id": 46
   },
   {
-    "id": 47,
-    "start": 135.94,
-    "end": 138.2,
+    "start": 135.52,
+    "end": 137.78,
+    "text": "Lalu, mengapa proyek ini menarik?",
     "dur": 2.26,
-    "text": "Lalu, mengapa proyek ini menarik?"
+    "id": 47
   },
   {
-    "id": 48,
-    "start": 138.8,
-    "end": 141.92,
+    "start": 138.38,
+    "end": 141.5,
+    "text": "Karena Idroid menunjukkan sesuatu yang luar biasa.",
     "dur": 3.12,
-    "text": "Karena Idroid menunjukkan sesuatu yang luar biasa."
+    "id": 48
   },
   {
-    "id": 49,
-    "start": 142.44,
-    "end": 145.36,
+    "start": 142.02,
+    "end": 144.94,
+    "text": "Sistem operasi tidak selalu harus menjadi dunia yang",
     "dur": 2.92,
-    "text": "Sistem operasi tidak selalu harus menjadi dunia yang"
+    "id": 49
   },
   {
-    "id": 50,
-    "start": 145.36,
-    "end": 146.02,
+    "start": 144.94,
+    "end": 145.6,
+    "text": "terisolasi.",
     "dur": 0.66,
-    "text": "terisolasi."
+    "id": 50
   },
   {
-    "id": 51,
-    "start": 146.52,
-    "end": 149.84,
+    "start": 146.1,
+    "end": 149.42,
+    "text": "Dengan rekayasa perangkat lunak yang cukup kompleks, batasan",
     "dur": 3.32,
-    "text": "Dengan rekayasa perangkat lunak yang cukup kompleks, batasan"
+    "id": 51
   },
   {
-    "id": 52,
-    "start": 149.84,
-    "end": 153.54,
+    "start": 149.42,
+    "end": 153.12,
+    "text": "antara dua platform yang berbeda ternyata bisa dijembatani.",
     "dur": 3.7,
-    "text": "antara dua platform yang berbeda ternyata bisa dijembatani."
+    "id": 52
   },
   {
-    "id": 53,
-    "start": 154.14,
-    "end": 156.96,
+    "start": 153.72,
+    "end": 156.54,
+    "text": "Dan mungkin pertanyaan yang lebih menarik, bukan lagi",
     "dur": 2.82,
-    "text": "Dan mungkin pertanyaan yang lebih menarik, bukan lagi"
+    "id": 53
   },
   {
-    "id": 54,
-    "start": 156.96,
-    "end": 161.0,
+    "start": 156.54,
+    "end": 160.58,
+    "text": "apakah iOS bisa berjalan di Android, melayangkan batas",
     "dur": 4.04,
-    "text": "apakah iOS bisa berjalan di Android, melayangkan batas"
+    "id": 54
   },
   {
-    "id": 55,
-    "start": 161.0,
-    "end": 164.02,
+    "start": 160.58,
+    "end": 163.6,
+    "text": "teknologi apa lagi yang bisa ditembus oleh para",
     "dur": 3.02,
-    "text": "teknologi apa lagi yang bisa ditembus oleh para"
+    "id": 55
   },
   {
-    "id": 56,
-    "start": 164.02,
-    "end": 165.18,
+    "start": 163.6,
+    "end": 164.76,
+    "text": "engineer berikutnya?",
     "dur": 1.16,
-    "text": "engineer berikutnya?"
+    "id": 56
   }
 ]

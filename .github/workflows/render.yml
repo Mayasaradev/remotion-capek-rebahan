@@ -31,7 +31,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Validate cues, scenes, beatsheet
+      - name: Validate
         run: |
           python3 scripts/validate_scenes.py
           python3 scripts/probe_media.py
@@ -43,12 +43,18 @@ jobs:
           python3 scripts/score.py
           ffprobe -v error -show_entries format=duration -of csv=p=0 public/audio/mix.wav
 
-      - name: Render stills (regression)
+      - name: Generate audio
+        run: |
+          python3 scripts/sfx_gen.py
+          python3 scripts/score.py
+          ffprobe -v error -show_entries format=duration -of csv=p=0 public/audio/mix.wav
+
+      - name: Render regression stills
         run: |
           mkdir -p out/stills
-          npx remotion still src/index.ts Idroid "out/stills/regress_hook.png" --frame=90 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/regress_ic.png" --frame=1352 --overwrite
-          npx remotion still src/index.ts Idroid "out/stills/regress_end.png" --frame=4872 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/regress_hook.png" --frame=60 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/regress_mid.png" --frame=2600 --overwrite
+          npx remotion still src/index.ts Idroid "out/stills/regress_end.png" --frame=4950 --overwrite
 
       - uses: actions/upload-artifact@v4
         with:

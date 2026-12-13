@@ -1,104 +1,105 @@
 {
-  "version": 1,
+  "version": 2,
   "fps": 30,
   "framesPerBeat": 18,
   "framesPerBar": 72,
-  "durationInFrames": 5016,
+  "durationInFrames": 5003,
   "scenes": [
-    { "id": "HOOK", "start": 0, "end": 270, "shots": [
-      {"id":"H0","start":0,"dur":12,"payoff":"hard-cut","content":"iPhone"},
-      {"id":"H1","start":12,"dur":18,"payoff":"copy-shift","content":"iPhone / tanpa"},
-      {"id":"H2","start":30,"dur":42,"payoff":"hard-cut","content":"iPhone tanpa iPhone?"},
-      {"id":"H3","start":72,"dur":36,"payoff":"lime-arrival","content":"iOS di Android?"},
-      {"id":"H4","start":108,"dur":90,"payoff":"hard-cut","content":"Bagaimana bisa?"},
-      {"id":"H5","start":198,"dur":72,"payoff":"hard-cut","content":"IDROID wordmark"}
+    { "id": "HOOK", "start": 0, "end": 260, "shots": [
+      {"id":"H1a","start":0,  "dur":15,"payoff":"hard-cut",   "content":"iPhone flash"},
+      {"id":"H1b","start":15, "dur":15,"payoff":"invert",      "content":"iPhone inverted"},
+      {"id":"H1c","start":30, "dur":15,"payoff":"copy-shift",  "content":"tanpa"},
+      {"id":"H1d","start":45, "dur":44,"payoff":"hard-cut",    "content":"iPhone tanpa iPhone?"},
+      {"id":"H2", "start":89, "dur":71,"payoff":"hard-cut",    "content":"iOS dijalankan langsung"},
+      {"id":"H3", "start":160,"dur":39,"payoff":"copy-shift",  "content":"di Android"},
+      {"id":"H4", "start":199,"dur":61,"payoff":"hard-cut",    "content":"iOS di Android hold"}
     ]},
-    { "id": "REVEAL", "start": 270, "end": 594, "shots": [
-      {"id":"R1","start":270,"dur":108,"payoff":"scale-jump","content":"NAMANYA IDROID"},
-      {"id":"R2","start":378,"dur":36,"payoff":"lime-arrival","content":"OPEN SOURCE"},
-      {"id":"R3","start":414,"dur":108,"payoff":"invert","content":"oleh Tian"},
-      {"id":"R4","start":522,"dur":72,"payoff":"copy-shift","content":"BUKAN emulator"}
+    { "id": "REVEAL", "start": 260, "end": 589, "shots": [
+      {"id":"R1","start":260,"dur":108,"payoff":"scale-jump",  "content":"NAMANYA IDROID"},
+      {"id":"R2","start":368,"dur":36, "payoff":"lime-arrival","content":"OPEN SOURCE"},
+      {"id":"R3","start":404,"dur":108,"payoff":"invert",      "content":"Tian dark"},
+      {"id":"R4","start":512,"dur":77, "payoff":"copy-shift",  "content":"BUKAN emulator biasa"}
     ]},
-    { "id": "WHAT", "start": 594, "end": 1026, "shots": [
-      {"id":"W1","start":594,"dur":72,"payoff":"hard-cut","content":"iOS di atas Linux"},
-      {"id":"W2","start":666,"dur":156,"payoff":"lime-arrival","content":"tanpa emulasi CPU"},
-      {"id":"W3","start":822,"dur":84,"payoff":"hard-cut","content":"tanpa VM"},
-      {"id":"W4","start":906,"dur":120,"payoff":"copy-shift","content":"Lalu, bagaimana?"}
+    { "id": "WHAT", "start": 589, "end": 1021, "shots": [
+      {"id":"W1","start":589, "dur":72, "payoff":"hard-cut",    "content":"iOS di atas Linux"},
+      {"id":"W2","start":661, "dur":156,"payoff":"lime-arrival","content":"emulasi CPU struck"},
+      {"id":"W3","start":817, "dur":84, "payoff":"hard-cut",    "content":"mesin virtual struck"},
+      {"id":"W4","start":901, "dur":120,"payoff":"copy-shift",  "content":"Lalu bagaimana? → lapisan kompatibilitas"}
     ]},
-    { "id": "LAYER_INTRO", "start": 1026, "end": 1242, "shots": [
-      {"id":"L1","start":1026,"dur":108,"payoff":"hard-cut","content":"LAPISAN KOMPATIBILITAS"},
-      {"id":"L2","start":1134,"dur":48,"payoff":"scale-jump","content":"iOS -> Layer -> Linux"},
-      {"id":"L3","start":1182,"dur":60,"payoff":"hard-cut","content":"iColonel peek"}
+    { "id": "LAYER_INTRO", "start": 1021, "end": 1231, "shots": [
+      {"id":"L1","start":1021,"dur":108,"payoff":"hard-cut",  "content":"lapisan kompatibilitas"},
+      {"id":"L2","start":1129,"dur":48, "payoff":"scale-jump","content":"iOS→Layer→Linux"},
+      {"id":"L3","start":1177,"dur":54, "payoff":"hard-cut",  "content":"iColonel peek"}
     ]},
-    { "id": "ICOLONEL", "start": 1242, "end": 1782, "shots": [
-      {"id":"I1","start":1242,"dur":150,"payoff":"hard-cut","content":"DI PUSAT: iColonel"},
-      {"id":"I2","start":1392,"dur":60,"payoff":"lime-arrival","content":"syscall capture list"},
-      {"id":"I3","start":1452,"dur":90,"payoff":"hard-cut","content":"implementasi Linux"},
-      {"id":"I4","start":1542,"dur":150,"payoff":"copy-shift","content":"penerjemah dua dunia"},
-      {"id":"I5","start":1692,"dur":90,"payoff":"hard-cut","content":"terjemahan saja tak cukup"}
+    { "id": "ICOLONEL", "start": 1231, "end": 1768, "shots": [
+      {"id":"I1","start":1231,"dur":150,"payoff":"scale-jump","content":"iColonel dark box"},
+      {"id":"I2","start":1381,"dur":60, "payoff":"lime-arrival","content":"syscall list"},
+      {"id":"I3","start":1441,"dur":90, "payoff":"hard-cut",  "content":"diimplementasikan di Linux"},
+      {"id":"I4","start":1531,"dur":150,"payoff":"copy-shift","content":"penerjemah dua dunia"},
+      {"id":"I5","start":1681,"dur":87, "payoff":"hard-cut",  "content":"terjemahan syscall → TIDAK CUKUP"}
     ]},
-    { "id": "PROCESS", "start": 1782, "end": 2376, "shots": [
-      {"id":"P1","start":1782,"dur":108,"payoff":"hard-cut","content":"bagaimana dengan aplikasi?"},
-      {"id":"P2","start":1890,"dur":108,"payoff":"copy-shift","content":"proses Linux sungguhan"},
-      {"id":"P3","start":1998,"dur":180,"payoff":"hard-cut","content":"memory / IPC / mach ports"},
-      {"id":"P4","start":2178,"dur":108,"payoff":"lime-arrival","content":"mekanisme internal OS"},
-      {"id":"P5","start":2286,"dur":90,"payoff":"hard-cut","content":"masih ada satu masalah"}
+    { "id": "PROCESS", "start": 1768, "end": 2358, "shots": [
+      {"id":"P1","start":1768,"dur":108,"payoff":"hard-cut","content":"lalu, bagaimana dengan aplikasinya?"},
+      {"id":"P2","start":1876,"dur":108,"payoff":"copy-shift","content":"proses Linux sungguhan"},
+      {"id":"P3","start":1984,"dur":180,"payoff":"hard-cut","content":"memory / IPC / mach ports"},
+      {"id":"P4","start":2164,"dur":108,"payoff":"lime-arrival","content":"mekanisme internal OS"},
+      {"id":"P5","start":2272,"dur":86, "payoff":"hard-cut","content":"tapi ada satu masalah besar"}
     ]},
-    { "id": "PROBLEM", "start": 2376, "end": 2520, "shots": [
-      {"id":"PR1","start":2376,"dur":48,"payoff":"scale-jump","content":"GRAFIS?"},
-      {"id":"PR2","start":2424,"dur":96,"payoff":"hard-cut","content":"GRAFIS? hold"}
+    { "id": "PROBLEM", "start": 2358, "end": 2505, "shots": [
+      {"id":"PR1","start":2358,"dur":48,"payoff":"scale-jump","content":"GRAFIS? masuk"},
+      {"id":"PR2","start":2406,"dur":99,"payoff":"hard-cut","content":"GRAFIS? hold"}
     ]},
-    { "id": "METAL_VULKAN", "start": 2520, "end": 2898, "shots": [
-      {"id":"M1","start":2520,"dur":144,"payoff":"hard-cut","content":"Apple Metal"},
-      {"id":"M2","start":2664,"dur":72,"payoff":"hard-cut","content":"Android Vulkan"},
-      {"id":"M3","start":2736,"dur":60,"payoff":"scale-jump","content":"VS"},
-      {"id":"M4","start":2796,"dur":102,"payoff":"hard-cut","content":"saling memahami?"}
+    { "id": "METAL_VULKAN", "start": 2505, "end": 2878, "shots": [
+      {"id":"M1","start":2505,"dur":144,"payoff":"hard-cut","content":"Metal dark box"},
+      {"id":"M2","start":2649,"dur":72, "payoff":"hard-cut","content":"Vulkan paper box"},
+      {"id":"M3","start":2721,"dur":60, "payoff":"scale-jump","content":"Metal VS Vulkan"},
+      {"id":"M4","start":2781,"dur":97, "payoff":"hard-cut","content":"bagaimana keduanya bisa saling paham?"}
     ]},
-    { "id": "BRIDGE", "start": 2898, "end": 3240, "shots": [
-      {"id":"B1","start":2898,"dur":132,"payoff":"hard-cut","content":"Idroid menjembatani"},
-      {"id":"B2","start":3030,"dur":72,"payoff":"lime-arrival","content":"Metal -> Vulkan"},
-      {"id":"B3","start":3102,"dur":66,"payoff":"copy-shift","content":"dua ekosistem bersama"},
-      {"id":"B4","start":3168,"dur":72,"payoff":"hard-cut","content":"semua app bisa?"}
+    { "id": "BRIDGE", "start": 2878, "end": 3220, "shots": [
+      {"id":"B1","start":2878,"dur":132,"payoff":"hard-cut","content":"idroid menjembatani"},
+      {"id":"B2","start":3010,"dur":72, "payoff":"lime-arrival","content":"Metal → Vulkan flow"},
+      {"id":"B3","start":3082,"dur":66, "payoff":"copy-shift","content":"dua ekosistem berbeda bersama"},
+      {"id":"B4","start":3148,"dur":72, "payoff":"hard-cut","content":"semua aplikasi bisa?"}
     ]},
-    { "id": "QUESTION", "start": 3240, "end": 3420, "shots": [
-      {"id":"Q1","start":3240,"dur":36,"payoff":"hard-cut","content":"SEMUA aplikasi?"},
-      {"id":"Q2","start":3276,"dur":90,"payoff":"hard-cut","content":"BELUM."},
-      {"id":"Q3","start":3366,"dur":54,"payoff":"copy-shift","content":"masih terbatas"}
+    { "id": "QUESTION", "start": 3220, "end": 3409, "shots": [
+      {"id":"Q1","start":3220,"dur":36,"payoff":"hard-cut","content":"SEMUA aplikasi?"},
+      {"id":"Q2","start":3256,"dur":90,"payoff":"hard-cut","content":"BELUM."},
+      {"id":"Q3","start":3346,"dur":63,"payoff":"copy-shift","content":"masih terbatas"}
     ]},
-    { "id": "LIMITS", "start": 3420, "end": 3852, "shots": [
-      {"id":"L1","start":3420,"dur":48,"payoff":"hard-cut","content":"kompatibilitas aplikasi"},
-      {"id":"L2","start":3468,"dur":132,"payoff":"hard-cut","content":"jaringan"},
-      {"id":"L3","start":3600,"dur":84,"payoff":"hard-cut","content":"hardware"},
-      {"id":"L4","start":3684,"dur":102,"payoff":"lime-arrival","content":"dukungan grafis"},
-      {"id":"L5","start":3786,"dur":66,"payoff":"hard-cut","content":"App Store + kripto"}
+    { "id": "LIMITS", "start": 3409, "end": 3850, "shots": [
+      {"id":"L1","start":3409,"dur":48, "payoff":"hard-cut","content":"stack 1"},
+      {"id":"L2","start":3457,"dur":132,"payoff":"hard-cut","content":"stack 2"},
+      {"id":"L3","start":3589,"dur":84, "payoff":"hard-cut","content":"stack 3"},
+      {"id":"L4","start":3673,"dur":102,"payoff":"lime-arrival","content":"stack 4 + grafis highlighted"},
+      {"id":"L5","start":3775,"dur":75, "payoff":"hard-cut","content":"stack 5 full"}
     ]},
-    { "id": "CAVEAT", "start": 3852, "end": 4086, "shots": [
-      {"id":"C1","start":3852,"dur":108,"payoff":"copy-shift","content":"satu app != ekosistem"},
-      {"id":"C2","start":3960,"dur":54,"payoff":"hard-cut","content":"trend kripto != semua"},
-      {"id":"C3","start":4014,"dur":72,"payoff":"hard-cut","content":"satu app bukan satu ekosistem"}
+    { "id": "CAVEAT", "start": 3850, "end": 4066, "shots": [
+      {"id":"C1","start":3850,"dur":108,"payoff":"hard-cut","content":"1 app ≠ seluruh ekosistem"},
+      {"id":"C2","start":3958,"dur":54, "payoff":"hard-cut","content":"trend kripto ≠ seluruh ekosistem"},
+      {"id":"C3","start":4012,"dur":54, "payoff":"copy-shift","content":"satu app bukan satu ekosistem"}
     ]},
-    { "id": "MEANING", "start": 4086, "end": 4392, "shots": [
-      {"id":"MM1","start":4086,"dur":120,"payoff":"hard-cut","content":"mengapa menarik?"},
-      {"id":"MM2","start":4206,"dur":72,"payoff":"copy-shift","content":"OS tidak terisolasi"},
-      {"id":"MM3","start":4278,"dur":60,"payoff":"hard-cut","content":"rekayasa kompleks"},
-      {"id":"MM4","start":4338,"dur":54,"payoff":"lime-arrival","content":"batas bisa dijembatani"}
+    { "id": "MEANING", "start": 4066, "end": 4383, "shots": [
+      {"id":"MM1","start":4066,"dur":120,"payoff":"hard-cut","content":"mengapa menarik?"},
+      {"id":"MM2","start":4186,"dur":72, "payoff":"copy-shift","content":"sistem operasi tidak selalu terisolasi"},
+      {"id":"MM3","start":4258,"dur":60, "payoff":"hard-cut","content":"kompleks"},
+      {"id":"MM4","start":4318,"dur":65, "payoff":"lime-arrival","content":"bisa dijembatani"}
     ]},
-    { "id": "ENGINEERING", "start": 4392, "end": 4626, "shots": [
-      {"id":"E1","start":4392,"dur":108,"payoff":"copy-shift","content":"bukan lagi apakah iOS bisa"},
-      {"id":"E2","start":4500,"dur":78,"payoff":"hard-cut","content":"batas apa lagi?"},
-      {"id":"E3","start":4578,"dur":48,"payoff":"scale-jump","content":"para engineer berikutnya"}
+    { "id": "ENGINEERING", "start": 4383, "end": 4612, "shots": [
+      {"id":"E1","start":4383,"dur":108,"payoff":"copy-shift","content":"apakah iOS bisa di Android (dim)"},
+      {"id":"E2","start":4491,"dur":78, "payoff":"hard-cut","content":"batas apa lagi?"},
+      {"id":"E3","start":4569,"dur":43, "payoff":"scale-jump","content":"engineer berikutnya"}
     ]},
-    { "id": "CLOSING", "start": 4626, "end": 5016, "shots": [
-      {"id":"X1","start":4626,"dur":72,"payoff":"hard-cut","content":"ikuti untuk next"},
-      {"id":"X2","start":4698,"dur":144,"payoff":"lime-arrival","content":"IDROID open source CTA"},
-      {"id":"X3","start":4842,"dur":174,"payoff":"hard-cut","content":"tech brand end card"}
+    { "id": "CLOSING", "start": 4612, "end": 5003, "shots": [
+      {"id":"X1","start":4612,"dur":72, "payoff":"hard-cut","content":"batas berikutnya"},
+      {"id":"X2","start":4684,"dur":144,"payoff":"lime-arrival","content":"IDROID lime + follow"},
+      {"id":"X3","start":4828,"dur":175,"payoff":"hard-cut","content":"end card IDROID ink"}
     ]}
   ],
   "stills": [
-    {"start":234,"end":270,"note":"before wordmark pop"},
-    {"start":2460,"end":2520,"note":"GRAFIS? hold"},
-    {"start":3306,"end":3360,"note":"BELUM hold"},
-    {"start":4040,"end":4086,"note":"after app store note"},
-    {"start":4860,"end":4900,"note":"CTA hold"}
+    {"start":220,"end":260,"note":"H4 hold"},
+    {"start":2430,"end":2505,"note":"PR2 hold"},
+    {"start":3316,"end":3346,"note":"Q2 BELUM hold"},
+    {"start":4036,"end":4066,"note":"C3 hold"},
+    {"start":4870,"end":5003,"note":"X3 end card hold"}
   ]
 }
