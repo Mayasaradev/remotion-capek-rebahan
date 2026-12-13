@@ -1,29 +1,35 @@
+import { Easing } from "remotion";
+
 export const theme = {
   colors: {
-    bg: "#F5F2E8",      // cream paper
-    ink: "#0A0A0A",     // pure black
-    lime: "#C6FF3D",    // hero accent
-    limeDim: "#A8DC1A",
-    pink: "#FF3366",
-    blue: "#0066FF",
-    yellow: "#FFD60A",
-    white: "#FFFFFF",
-    gray: "#8A8578",
-    gridLine: "rgba(10,10,10,0.08)",
+    ink: "#0A0A0A",
+    paper: "#F2EFE6",
+    paperAlt: "#E5E0D3",
+    lime: "#C6F135",
+    accent: "#FF4D2E",
+    textDim: "#6B6B63",
+    grid: "rgba(10,10,10,0.08)",
   },
   fonts: {
-    display: '"Anton", "Impact", sans-serif',
-    body: '"Inter", "Helvetica Neue", sans-serif',
-    mono: '"Space Mono", "Courier New", monospace',
+    display: "Clash Display",
+    body: "Inter",
+    mono: "JetBrains Mono",
+  },
+  ease: {
+    out: Easing.bezier(0.16, 1, 0.3, 1),
+    inOut: Easing.bezier(0.83, 0, 0.17, 1),
+    in: Easing.bezier(0.7, 0, 0.84, 0),
+    snap: Easing.bezier(0.2, 0, 0, 1),
   },
   spring: {
-    snap: { damping: 20, stiffness: 350, mass: 0.5 },
-    pop: { damping: 14, stiffness: 280, mass: 0.6 },
-    settle: { damping: 30, stiffness: 200, mass: 0.8 },
+    snappy: { damping: 14, stiffness: 160, mass: 0.6 },
+    smooth: { damping: 20, stiffness: 90, mass: 1 },
+    bouncy: { damping: 11, stiffness: 170, mass: 0.7 },
   },
-  // Neo-brutalist helpers
-  border: "4px solid #0A0A0A",
-  shadow: "8px 8px 0 #0A0A0A",
-  shadowSm: "4px 4px 0 #0A0A0A",
-  shadowLg: "12px 12px 0 #0A0A0A",
+  brutalism: {
+    border: 4,
+    shadowOffset: 8,
+    radius: 0,
+    grid: { cols: 12, gutter: 24, margin: 64 },
+  },
 } as const;

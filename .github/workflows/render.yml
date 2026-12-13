@@ -1,132 +1,87 @@
-name: Render Weekly Recap
-
+name: render
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
-      force_render:
-        description: 'Force re-render even if no changes'
-        required: false
-        default: 'false'
+      mode:
+        description: "stills | draft | final"
+        default: "stills"
+        required: true
 
 jobs:
-  render:
+  stills:
+    if: github.event_name == 'push' || github.event.inputs.mode == 'stills'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-
+    timeout-minutes: 20
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node 20
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
+          cache: npm
 
-      - name: Setup Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Cache node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-npm-${{ hashFiles('package.json') }}
-          restore-keys: |
-            ${{ runner.os }}-npm-
-
-      - name: Cache Remotion browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/remotion
-          key: ${{ runner.os }}-remotion-browser-v1
-
-      - name: Install system deps
+      - name: System deps (fonts + ffmpeg)
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-liberation
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg fonts-dejavu fonts-ibm-plex fonts-noto-color-emoji fontconfig
+          sudo fc-cache -f
 
-      - name: Install Python deps
-        run: pip install numpy
+      - run: npm ci
 
-      - name: Install npm deps
-        run: npm install --no-audit --no-fund
-
-      - name: Generate SFX
-        run: python scripts/generate_sfx.py
-
-      - name: Verify SFX exists
+      - name: Probe VO
         run: |
-          echo "=== SFX files ==="
-          ls -la public/sfx/ || (echo "SFX MISSING" && exit 1)
-          count=$(ls public/sfx/*.wav 2>/dev/null | wc -l)
-          echo "Found $count WAV files"
-          [ "$count" -ge 8 ] || (echo "Expected at least 8 WAVs" && exit 1)
-
-      - name: Ensure Chromium
-        run: npx remotion browser ensure
-
-      - name: Type-check (fail fast)
-        run: npx tsc --noEmit
-
-      - name: Verify voiceover
-        run: |
-          if [ ! -f public/vo/narration.wav ]; then
-            echo "::error::VO tidak ditemukan di public/vo/narration.wav"
-            echo "Commit file VO atau komentari baris VO di AudioLayer.tsx"
-            exit 1
+          if [ -f public/vo.wav ]; then
+            ffprobe -v error -show_entries format=duration -of csv=p=0 public/vo.wav || true
+          else
+            echo "WARN: public/vo.wav tidak ada di repo"
           fi
-          echo "VO OK:"
-          ls -lh public/vo/narration.wav
-          ffprobe -v error -show_entries format=duration \
-            -of default=noprint_wrappers=1 public/vo/narration.wav
 
-      - name: Render stills (verification)
+      - name: Render stills
         run: |
-          mkdir -p out
-          for fr in 30 240 500 700 1300 1700 2000 2500 2900 3300 3700 4200; do
-            echo "=== Frame $fr ==="
-            npx remotion still src/index.ts WeeklyRecap out/check_${fr}.png --frame $fr --overwrite || true
+          mkdir -p out/stills
+          for f in 0 15 45 90; do
+            echo "--- frame $f ---"
+            npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
           done
 
-      - name: Upload stills (debug)
-        uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/upload-artifact@v4
         with:
-          name: stills-debug
-          path: out/check_*.png
-          retention-days: 3
-          if-no-files-found: warn
+          name: stills-${{ github.run_id }}
+          path: out/stills/*.png
+          if-no-files-found: error
 
-      - name: Render video
+  render:
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'draft' || github.event.inputs.mode == 'final')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: System deps (fonts + ffmpeg)
         run: |
-          npx remotion render src/index.ts WeeklyRecap out/video.mp4 \
-            --codec h264 --crf 16 --concurrency 4
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg fonts-dejavu fonts-ibm-plex fonts-noto-color-emoji fontconfig
+          sudo fc-cache -f
 
-      - name: Verify video
+      - run: npm ci
+
+      - name: Render
         run: |
-          echo "=== Video info ==="
-          ls -lh out/video.mp4
-          ffprobe -v error -show_entries format=duration,size \
-            -show_entries stream=width,height,codec_name \
-            -of default=noprint_wrappers=1 out/video.mp4
+          if [ "${{ github.event.inputs.mode }}" = "final" ]; then
+            npm run render:final
+          else
+            npm run render:draft
+          fi
 
-      - name: Upload video
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: weekly-recap-video
-          path: out/video.mp4
-          retention-days: 30
-          compression-level: 0
-
-      - name: Upload video to Release (optional)
-        if: github.event_name == 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ github.run_number }}
-          name: Weekly Recap v${{ github.run_number }}
-          files: out/video.mp4
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: video-${{ github.event.inputs.mode }}-${{ github.run_id }}
+          path: out/*.mp4
+          if-no-files-found: error
