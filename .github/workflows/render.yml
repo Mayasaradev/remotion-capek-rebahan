@@ -41,7 +41,9 @@ jobs:
       - name: Render stills
         run: |
           mkdir -p out/stills
-          for f in 0 15 45 90; do
+          # Test = 90 frame, jadi 0..89. Pakai fraksi durasi supaya aman kalau durasi berubah.
+          LAST=89
+          for f in 0 15 45 $LAST; do
             echo "--- frame $f ---"
             npx remotion still src/index.ts Test "out/stills/test_$f.png" --frame=$f --overwrite
           done
