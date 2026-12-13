@@ -15,3 +15,6 @@ export { HardCut } from "./HardCut";
 export { Strike } from "./Strike";
 export { Center } from "./Center";
 export { Placeholder } from "./Placeholder";
+export { Arrow } from "./Arrow";
+export { FlowDiagram } from "./FlowDiagram";
+export type { FlowNode } from "./FlowDiagram";
