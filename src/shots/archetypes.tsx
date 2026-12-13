@@ -92,7 +92,7 @@ export const LabeledText: React.FC<{
 // ============ 3. DarkBox ============
 export const DarkBox: React.FC<{
   text: string;
-  fill?: "ink" | "lime" | "accent";
+  fill?: "ink" | "lime" | "accent" | "paper";
   textColor?: "ink" | "lime" | "paper";
   crosshair?: boolean;
   label?: string;
@@ -102,7 +102,7 @@ export const DarkBox: React.FC<{
   const p = spring({ frame, fps, config: theme.spring.bouncy });
   const s = interpolate(p, [0, 1], [0.85, 1]);
   const op = interpolate(p, [0, 0.4], [0, 1], { extrapolateRight: "clamp" });
-  const fillColor = fill === "ink" ? theme.colors.ink : fill === "accent" ? theme.colors.accent : theme.colors.lime;
+  const fillColor = fill === "ink" ? theme.colors.ink : fill === "accent" ? theme.colors.accent : fill === "paper" ? theme.colors.paper : theme.colors.lime;
   const fg = textColor === "lime" ? theme.colors.lime : textColor === "paper" ? theme.colors.paper : theme.colors.ink;
   return (
     <div style={{ ...CENTER, gap: theme.space.s5 }}>
